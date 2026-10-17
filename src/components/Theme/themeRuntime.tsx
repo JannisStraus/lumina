@@ -4,13 +4,15 @@ import type {
   ComponentThemeOverride,
   ComponentThemeOverrides,
 } from "./componentThemeTypes";
-import type { ResolvedThemeColors, ThemeBaseMode } from "./themeTypes";
+import type { ResolvedThemeColors, ThemeBaseMode, ThemeTokens } from "./themeTypes";
 
 /** 子树和 Portal 之间传递的完整视觉主题快照。 */
 export interface VisualThemeSnapshot {
   colorScheme: ThemeBaseMode;
   intensity: number;
   colors: ResolvedThemeColors;
+  /** 通用留白配置，随组件子树和 Portal 传递。 */
+  spacingTokens?: ThemeTokens;
 }
 
 /** 当前组件所属 Portal 需要复制的主题属性。 */

@@ -314,6 +314,7 @@ const SectionTheme: React.FC<SectionCtx> = () => (
       </>
     }
     demos={[
+      { id: "unified-contract", title: "静态嵌套深色", description: "只设置 data-theme 也会在当前作用域重新计算阴影与禁用颜色；muted 用于辅助信息，subtle 仅用于占位和弱提示。", code: "<div data-theme=\"dark\" style={{padding:\"var(--gap-6)\",background:\"var(--bg)\",borderRadius:\"var(--r-md)\"}}><Row><Button>深色按钮</Button><Input placeholder=\"深色输入\"/></Row></div>", render: () => (<Row><div data-theme="dark" style={{padding:"var(--gap-6)",background:"var(--bg)",borderRadius:"var(--r-md)"}}><Row><Button>深色按钮</Button><Input placeholder="深色输入"/></Row></div></Row>) },
       {
         id: "basic",
         title: "基础用法",
@@ -417,6 +418,31 @@ t.setTokens({
   "shadow-scale": "1.15",
   "shadow-float-scale": "1.25",
 });`,
+      },
+      {
+        id: "spacing-system",
+        title: "通用间距与内边距",
+        description: "库内留白 = 原有尺寸 × spacing-scale × 分类倍率，默认倍率均为 1；不改变控件高度、字号和阴影。组件精确长度覆盖倍率结果，实例 style 优先。阴影安全区独立配置，定位、隐藏节点和图形几何不参与留白缩放。",
+        span: 2,
+        code: `<ThemeProvider target="scope"
+  tokens={{ "spacing-scale": "0.8", "padding-scale": "0.75", "gap-scale": "0.75" }}
+  components={{ Button: { tokens: { paddingX: "10px", paddingY: "2px", gap: "4px" } } }}>
+  <Card title="可配置留白" bodyLayout="stack">
+    <Input placeholder="输入框继承全局留白倍率" />
+    <Button icon="check">按钮使用类型配置</Button>
+    <Button theme={{ tokens: { paddingX: "24px" } }}>实例单独覆盖</Button>
+  </Card>
+</ThemeProvider>`,
+        render: () => (
+          <ThemeProvider target="scope" tokens={{ "spacing-scale": "0.8", "padding-scale": "0.75", "gap-scale": "0.75" }}
+            components={{ Button: { tokens: { paddingX: "10px", paddingY: "2px", gap: "4px" } } }}>
+            <Card title="可配置留白" bodyLayout="stack">
+              <Input placeholder="输入框继承全局留白倍率" />
+              <Button icon="check">按钮使用类型配置</Button>
+              <Button theme={{ tokens: { paddingX: "24px" } }}>实例单独覆盖</Button>
+            </Card>
+          </ThemeProvider>
+        ),
       },
       {
         id: "presets",
@@ -526,7 +552,7 @@ applyTheme(document.documentElement, {
           {
             prop: "tokens",
             description: "任意 CSS 变量覆写;推荐用语义阴影 token 和 shadow-scale(0.2-3) / shadow-float-scale(0.2-4) 控制阴影系统",
-            type: "Record<string, string>",
+            type: "ThemeTokens",
           },
           { prop: "themes", description: "命名自定义模式 preset", type: "Record<string, ThemePreset>" },
           { prop: "LUMINA_THEME_PRESETS", description: "可复用的 light/dark/porcelain/graphite/ember/assistant 内置预设", type: "Record<BuiltInLuminaThemePresetKey, ThemePreset>" },
@@ -558,6 +584,20 @@ applyTheme(document.documentElement, {
           { prop: "setDensity / setIntensity / setRadius / setFont / setTokens / setThemes", description: "对应字段的 setter", type: "-" },
           { prop: "update(cfg)", description: "浅合并多字段", type: "(cfg: Partial<ThemeConfig>) => void" },
           { prop: "reset()", description: "重置到初始 props", type: "() => void" },
+        ],
+      },
+      {
+        title: "间距配置 ThemeSpacingTokens",
+        rows: [
+          { prop: "spacing-scale", description: "整体留白倍率；与 padding-scale / gap-scale / margin-scale 相乘，0 表示收起可缩放留白", type: "string", default: "1" },
+          { prop: "padding-scale / gap-scale / margin-scale", description: "分别控制内边距、flex/grid 间隔、内容外间距；支持全局 tokens 和组件短 tokens", type: "string", default: "1" },
+          { prop: "ctrl-pad-x / ctrl-pad-x-sm / ctrl-pad-x-lg", description: "普通、小型、大型控件的水平内边距基值，按当前密度回退；继续参与倍率计算", type: "CSS length", default: "18px / 12px / 24px" },
+          { prop: "ctrl-pad-y", description: "按钮垂直内边距基值；不会改变 size / density 决定的高度，图标按钮保持方形", type: "CSS length", default: "0px" },
+          { prop: "overlay-body-padding", description: "Modal / Drawer 正文安全区的精确长度；独立于倍率，未设置时保留拟态阴影所需空间", type: "CSS length" },
+          { prop: "组件 tokens.padding / paddingX / paddingY", description: "根表面精确内边距，覆盖倍率结果；Button、Input、Card、Surface、Select、Modal 等支持；完整 padding 优先于轴向值", type: "CSS padding / length" },
+          { prop: "组件 tokens.itemPadding / itemPaddingX / itemPaddingY", description: "Table、Tabs、Select、List 等内部内容项的精确内边距", type: "CSS padding / length" },
+          { prop: "组件 tokens.gap / itemGap / bodyPadding", description: "主内容间隔；Form 的标签与控件间隔；Modal / Drawer 的正文安全区。使用对应组件支持的插槽", type: "CSS length" },
+          { prop: "作用范围", description: "库内布局响应倍率，业务自行设置的 style / gap / padding 不自动缩放；保留箭头预留空间、滑块刻度、图形几何与隐藏节点。self 主题仅作用于当前组件，subtree 主题继续向后代及 Portal 传递", type: "-" },
         ],
       },
       {

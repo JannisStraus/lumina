@@ -21,6 +21,8 @@ export interface TextareaProps
   /** Convenience value callback for Lumina-style code. */
   onValueChange?: (value: string, event: React.ChangeEvent<HTMLTextAreaElement>) => void;
   invalid?: boolean;
+  /** 字号与内边距尺寸；行数仍由 rows 控制。 */
+  size?: "sm" | "md" | "lg";
   /** Show a × button in the top-right corner to clear the value. */
   allowClear?: boolean;
   /** Max length — forwarded to the native textarea. */
@@ -41,6 +43,8 @@ const TextareaBase = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       onChange,
       onValueChange,
       invalid,
+      size = "md",
+      "aria-invalid": ariaInvalid,
       allowClear,
       maxLength,
       showCount,
@@ -90,7 +94,7 @@ const TextareaBase = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       onValueChange?.("", synthetic);
     };
 
-    const cls = ["textarea", invalid && "invalid", className].filter(Boolean).join(" ");
+    const cls = ["textarea", size, invalid && "invalid", className].filter(Boolean).join(" ");
     const showClear = !!allowClear && !!currentValue && !disabled;
     const count = currentValue ? currentValue.length : 0;
 
@@ -120,6 +124,7 @@ const TextareaBase = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
                 defaultValue={isControlled ? undefined : defaultValue}
                 onChange={handleChange}
                 maxLength={maxLength}
+                aria-invalid={ariaInvalid ?? (invalid || undefined)}
                 {...rest}
                 style={{ ...themeState.styles.input, ...style }}
               />

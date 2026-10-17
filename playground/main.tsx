@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "lumina/styles";
+import "./base.css";
 import { App } from "./App";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

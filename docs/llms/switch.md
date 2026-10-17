@@ -10,6 +10,14 @@ import { Switch } from "@fangxinyan/lumina";
 
 ## 示例
 
+### 统一尺寸与状态
+
+统一尺寸与主题变量，实例样式仍优先。
+
+```tsx
+<Switch size="sm" label="SM"/><Switch size="md" label="MD"/><Switch size="lg" label="LG"/>
+```
+
 ### 基础用法
 
 ```tsx
@@ -79,7 +87,7 @@ checkedChildren / unCheckedChildren 在轨道内显示简短文字(如 ON/OFF)�
 | label | `ReactNode` | — | 右侧文案 |
 | checkedChildren | `ReactNode` | — | 轨道内选中状态文本/图标 |
 | unCheckedChildren | `ReactNode` | — | 轨道内未选中状态文本/图标 |
-| size | `"sm" | "md"` | `"md"` | 尺寸 |
+| size | `"sm" | "md" | "lg"` | `"md"` | 尺寸 |
 | name / value | `string` | — | 原生表单字段名与开启时提交的值 |
 | required / form | `boolean / string` | — | 原生必填约束与关联 form id |
 | invalid | `boolean` | `false` | 错误态，可由 Form.Item 自动注入 |

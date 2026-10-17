@@ -317,7 +317,7 @@ const SectionImage: React.FC<SectionCtx> = () => {
             { prop: "columns", description: "固定列数,不传则自动填充", type: "number" },
             { prop: "itemHeight", description: "默认图片高度", type: "number", default: "130" },
             { prop: "minItemWidth", description: "自动填充时的最小列宽", type: "number | string", default: "160" },
-            { prop: "gap", description: "网格间距", type: "number | string", default: "14" },
+            { prop: "gap", description: "网格间距；未传时以 14px 为基值响应全局和组件间距倍率，显式值优先", type: "number | string", default: "14px × 留白倍率" },
             { prop: "imageProps", description: "批量传给每个 Image 的属性", type: "ImageProps" },
           ],
         },

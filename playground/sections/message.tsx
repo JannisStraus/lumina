@@ -13,6 +13,7 @@ const SectionMessage: React.FC<SectionCtx> = () => (
       </>
     }
     demos={[
+      { id: "unified-contract", title: "统一语义色属性", description: "配置对象使用 tone；旧 type 保留兼容，开发环境只提示一次。", code: "<Button onClick={() => message.open({ tone: \"danger\", content: \"请检查填写内容\" })}>危险提示</Button>", render: () => (<Row><Button onClick={() => message.open({ tone: "danger", content: "请检查填写内容" })}>危险提示</Button></Row>) },
       {
         id: "basic",
         title: "四种语义",
@@ -105,6 +106,7 @@ message.dismissByKey(7);`,
       {
         title: "message.*",
         rows: [
+          {"prop":"tone","description":"统一语义色；优先于 type，danger 对应旧 error","type":"\"info\" | \"success\" | \"warning\" | \"danger\"","default":"\"info\""},
           { prop: "info / success / warning / warn / error", description: "语义消息；第二参数为数字时表示时长，否则表示标题；第三参数为关闭回调", type: "(content | config, duration | title?, onClose?) => id" },
           { prop: "open(config) / show(config)", description: "完整配置 API；相同 key 更新原消息", type: "(config: MessageConfig) => id" },
           { prop: "dismissById(id)", description: "按内部返回 id 精确关闭", type: "(id: number) => void" },
@@ -118,7 +120,7 @@ message.dismissByKey(7);`,
         rows: [
           { prop: "content / message", description: "消息正文；message 是 content 的别名", type: "ReactNode" },
           { prop: "title", description: "正文上方的可选标题", type: "ReactNode" },
-          { prop: "type", description: "语义类型", type: `"info" | "success" | "warning" | "error"`, default: `"info"` },
+          { prop: "type", description: "已弃用的语义类型别名；新代码使用 tone，error 对应 danger", type: `"info" | "success" | "warning" | "error"`, default: `"info"` },
           { prop: "duration", description: "自动关闭时间(ms)，0 表示常驻", type: "number", default: "3200" },
           { prop: "key", description: "稳定业务键；同 key 调用会更新并重置计时器", type: "React.Key" },
           { prop: "onClose", description: "自动关闭、手动关闭或 clear 时执行一次", type: "() => void" },

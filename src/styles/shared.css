@@ -1,3 +1,4 @@
+@import "./base.css";
 /* lumina — 跨组件共享 keyframes */
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes fadeIn { from { opacity: 0; } }

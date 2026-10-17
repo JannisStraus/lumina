@@ -10,6 +10,12 @@ import { ColorPicker, type ColorPickerTriggerElement } from "@fangxinyan/lumina"
 
 ## 示例
 
+### 校验错误
+
+```tsx
+<ColorPicker invalid aria-label="校验错误颜色" />
+```
+
 ### 基础用法
 
 非受控用法,点击色块弹出面板。
@@ -66,6 +72,7 @@ presets 传入十六进制数组,面板底部会渲染一排色块。
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| invalid | `boolean` | `false` | 错误态，同时输出 aria-invalid；显式 ARIA 属性优先 |
 | value / defaultValue | `string` | `"#845ef7"` | 十六进制颜色 |
 | onChange | `(hex: string) => void` | — | 每次变化触发(拖拽 / 输入 / 预设点击) |
 | onChangeComplete | `(hex: string) => void` | — | 拖拽/输入结束触发 |

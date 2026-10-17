@@ -42,14 +42,14 @@
   background: var(--lmn-splitter-accent-soft, var(--accent-soft));
 }
 .splitter-handle:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--lmn-splitter-accent-glow, var(--accent-glow));
+  box-shadow: var(--lmn-splitter-focus-ring, var(--focus-ring));
   border-radius: var(--r-xs);
 }
 
 .splitter-handle-grip {
   display: block;
   background: var(--lmn-splitter-divider, var(--divider));
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   transition: background var(--dur-fast) var(--ease);
 }
 .splitter.horizontal > .splitter-handle > .splitter-handle-grip {

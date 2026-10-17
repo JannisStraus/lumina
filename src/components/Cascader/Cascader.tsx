@@ -50,6 +50,10 @@ export interface CascaderProps
   onChange?: (path: string[], selectedOptions?: CascaderOption[]) => void;
   placeholder?: string;
   disabled?: boolean;
+  /** 控件高度尺寸。 */
+  size?: "sm" | "md" | "lg";
+  /** 表单校验错误态，同时输出 aria-invalid。 */
+  invalid?: boolean;
   /** Show a clear button. */
   allowClear?: boolean;
   onClear?: () => void;
@@ -116,6 +120,8 @@ const CascaderBase = React.forwardRef<HTMLDivElement, CascaderProps>(({
   onChange,
   placeholder = "请选择",
   disabled,
+  size = "md",
+  invalid = false,
   allowClear,
   onClear,
   changeOnSelect,
@@ -285,7 +291,7 @@ const CascaderBase = React.forwardRef<HTMLDivElement, CascaderProps>(({
   } as React.CSSProperties;
 
   return (
-    <div ref={setTriggerRef} className={`cascader ${open ? "open" : ""} ${className}`} {...rest}>
+    <div ref={setTriggerRef} className={`cascader ${size} ${invalid ? "invalid" : ""} ${disabled ? "disabled" : ""} ${open ? "open" : ""} ${className}`} {...rest}>
       <button
         type="button"
         className={`cascader-trigger ${labels.length === 0 ? "placeholder" : ""}`}
@@ -307,7 +313,7 @@ const CascaderBase = React.forwardRef<HTMLDivElement, CascaderProps>(({
         id={fieldId}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        aria-invalid={ariaInvalid}
+        aria-invalid={ariaInvalid ?? (invalid || undefined)}
         aria-required={ariaRequired}
         aria-describedby={ariaDescribedBy}
         aria-expanded={open}

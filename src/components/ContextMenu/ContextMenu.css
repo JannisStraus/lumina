@@ -1,14 +1,14 @@
 /* ============ ContextMenu ============ */
 .context-menu {
-  z-index: 5000;
-  padding: 6px;
+  z-index: var(--z-dropdown);
+  padding: var(--lmn-context-menu-padding, var(--lmn-context-menu-padding-y, calc(6px * var(--lmn-context-menu-spacing-scale, var(--spacing-scale)) * var(--lmn-context-menu-padding-scale, var(--padding-scale)))) var(--lmn-context-menu-padding-x, calc(6px * var(--lmn-context-menu-spacing-scale, var(--spacing-scale)) * var(--lmn-context-menu-padding-scale, var(--padding-scale)))));
   background: var(--lmn-context-menu-bg, var(--bg));
   border-radius: var(--r-md);
   box-shadow: var(--lmn-context-menu-neu-shadow-float, var(--neu-shadow-float));
   border: 1px solid var(--lmn-context-menu-divider, var(--divider));
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: var(--lmn-context-menu-gap, calc(1px * var(--lmn-context-menu-spacing-scale, var(--spacing-scale)) * var(--lmn-context-menu-gap-scale, var(--gap-scale))));
   animation: menuIn var(--dur-fast) var(--ease);
   max-height: calc(100vh - 24px);
   overflow-y: auto;
@@ -18,14 +18,14 @@
   display: grid;
   grid-template-columns: 18px 1fr auto;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
+  gap: var(--lmn-context-menu-gap, calc(8px * var(--lmn-context-menu-spacing-scale, var(--spacing-scale)) * var(--lmn-context-menu-gap-scale, var(--gap-scale))));
+  padding: var(--lmn-context-menu-item-padding, var(--lmn-context-menu-item-padding-y, calc(6px * var(--lmn-context-menu-spacing-scale, var(--spacing-scale)) * var(--lmn-context-menu-padding-scale, var(--padding-scale)))) var(--lmn-context-menu-item-padding-x, calc(10px * var(--lmn-context-menu-spacing-scale, var(--spacing-scale)) * var(--lmn-context-menu-padding-scale, var(--padding-scale)))));
   min-height: 28px;
   border: none;
   background: transparent;
   box-shadow: none;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--lmn-context-menu-fg, var(--fg));
   text-align: left;
   border-radius: var(--r-sm);
@@ -63,14 +63,17 @@
 
 .context-menu-shortcut {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--lmn-context-menu-fg-subtle, var(--fg-subtle));
-  padding-left: 12px;
+  padding-left: calc(12px * var(--lmn-context-menu-spacing-scale, var(--spacing-scale)) * var(--lmn-context-menu-padding-scale, var(--padding-scale)));
 }
-.context-menu-item.active:not(:disabled) .context-menu-shortcut { color: inherit; opacity: 0.8; }
+.context-menu-item.active:not(:disabled) .context-menu-shortcut { color: inherit; }
 
 .context-menu-divider {
   height: 1px;
   background: var(--lmn-context-menu-divider, var(--divider));
-  margin: 4px 4px;
+  margin: calc(4px * var(--lmn-context-menu-spacing-scale, var(--spacing-scale)) * var(--lmn-context-menu-margin-scale, var(--margin-scale))) calc(4px * var(--lmn-context-menu-spacing-scale, var(--spacing-scale)) * var(--lmn-context-menu-margin-scale, var(--margin-scale)));
 }
+
+/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
+.context-menu-item:focus-visible { outline: 2px solid var(--lmn-context-menu-accent, var(--accent)); outline-offset: 2px; }

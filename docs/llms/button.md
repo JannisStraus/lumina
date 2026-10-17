@@ -10,6 +10,14 @@ import { Button, IconButton } from "@fangxinyan/lumina";
 
 ## 示例
 
+### 实色主按钮与柔和变体
+
+primary 为实色强调底，soft 保留原先的柔和强调效果；xs 适合行内操作。
+
+```tsx
+<Button size="xs">XS</Button><Button variant="primary">主操作</Button><Button variant="soft">柔和强调</Button>
+```
+
 ### 基础按钮
 
 四种风格:主要、默认、幽灵、危险。
@@ -76,8 +84,9 @@ IconButton 是 Button 的方形图标专用封装;Button 在只有 icon 时也�
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| variant | `"default" | "primary" | "ghost" | "danger"` | `"default"` | 按钮风格 |
-| size | `"sm" | "md" | "lg"` | `"md"` | 按钮尺寸 |
+| variant | `"default" | "primary" | "soft" | "ghost" | "danger"` | `"default"` | 按钮风格 |
+| size | `"xs" | "sm" | "md" | "lg"` | `"md"` | 按钮尺寸 |
+| theme.tokens.paddingX / paddingY / gap | `CSS length` | — | 精确设置水平内边距、垂直内边距与图文间隔；覆盖全局倍率。也可用 padding 简写覆盖两轴，实例 style 优先；图标按钮保持方形 |
 | icon | `IconName | ReactNode` | — | 前置图标,可传内置图标名或自定义节点 |
 | trailingIcon | `IconName | ReactNode` | — | 后置图标,可传内置图标名或自定义节点 |
 | iconOnly | `boolean` | `自动` | 渲染为纯图标方形按钮 |
@@ -94,8 +103,8 @@ IconButton 是 Button 的方形图标专用封装;Button 在只有 icon 时也�
 | --- | --- | --- | --- |
 | icon \* | `IconName | ReactNode` | — | 按钮图标,可传内置图标名或自定义节点 |
 | tip | `string` | — | 原生悬浮提示,也会作为缺省 aria-label |
-| variant | `"default" | "primary" | "ghost" | "danger"` | `"default"` | 按钮风格 |
-| size | `"sm" | "md" | "lg"` | `"md"` | 按钮尺寸 |
+| variant | `"default" | "primary" | "soft" | "ghost" | "danger"` | `"default"` | 按钮风格 |
+| size | `"xs" | "sm" | "md" | "lg"` | `"md"` | 按钮尺寸 |
 | loading | `boolean` | `false` | 加载态 |
 | disabled | `boolean` | `false` | 禁用 |
 

@@ -39,6 +39,8 @@ export interface AutoCompleteProps
   options: AutoCompleteOption[];
   placeholder?: string;
   disabled?: boolean;
+  /** 表单校验错误态，透传给内部 Input。 */
+  invalid?: boolean;
   allowClear?: boolean;
   /** Override the default substring filter. `false` keeps every option. */
   filterOption?: boolean | ((input: string, option: AutoCompleteOption) => boolean);
@@ -82,6 +84,7 @@ export const AutoComplete = React.forwardRef<HTMLInputElement, AutoCompleteProps
       options,
       placeholder,
       disabled,
+      invalid = false,
       allowClear,
       filterOption = true,
       notFoundContent = "暂无匹配结果",
@@ -236,6 +239,8 @@ export const AutoComplete = React.forwardRef<HTMLInputElement, AutoCompleteProps
                 id={id}
                 name={name}
                 size={size}
+                invalid={invalid}
+                aria-invalid={rest["aria-invalid"] ?? (invalid || undefined)}
                 value={text}
                 placeholder={placeholder}
                 disabled={disabled}

@@ -82,6 +82,7 @@ const InputBase = React.forwardRef<HTMLInputElement, InputProps>(
       onTrailingIconClick,
       size = "md",
       invalid,
+      "aria-invalid": ariaInvalid,
       disabled,
       allowClear,
       maxLength,
@@ -243,6 +244,7 @@ const InputBase = React.forwardRef<HTMLInputElement, InputProps>(
                 placeholder={placeholder}
                 disabled={disabled}
                 maxLength={maxLength}
+                aria-invalid={ariaInvalid ?? (invalid || undefined)}
                 {...rest}
                 style={{ ...themeState.styles.input, ...style }}
               />

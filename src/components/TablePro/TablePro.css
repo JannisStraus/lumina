@@ -9,37 +9,37 @@
 .table-card .table-wrap.joined { border-radius: 0; }
 .table-card .table-pagination {
   margin-top: 0;
-  padding: 6px 16px;
+  padding: calc(6px * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-padding-scale, var(--padding-scale))) calc(16px * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-padding-scale, var(--padding-scale)));
   border-top: 1px solid var(--lmn-table-pro-divider, var(--divider));
   background: transparent;
 }
 .table-toolbar {
   display: flex;
   align-items: center;
-  gap: var(--gap-3);
-  padding: 14px 16px;
+  gap: var(--lmn-table-pro-gap, calc(var(--gap-3) * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-gap-scale, var(--gap-scale))));
+  padding: var(--lmn-table-pro-padding, var(--lmn-table-pro-padding-y, calc(14px * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-padding-scale, var(--padding-scale)))) var(--lmn-table-pro-padding-x, calc(16px * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-padding-scale, var(--padding-scale)))));
   border-bottom: 1px solid var(--lmn-table-pro-divider, var(--divider));
 }
 .table-toolbar .table-title {
-  font-size: 14px;
+  font-size: var(--fs-lg);
   font-weight: 600;
-  margin-right: 8px;
+  margin-right: calc(8px * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-margin-scale, var(--margin-scale)));
 }
 .table-toolbar-main {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10px * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-gap-scale, var(--gap-scale)));
   min-width: 0;
 }
 .table-toolbar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8px * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-gap-scale, var(--gap-scale)));
   flex-shrink: 0;
 }
 .table-footer {
-  padding: 10px 16px;
+  padding: calc(10px * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-padding-scale, var(--padding-scale))) calc(16px * var(--lmn-table-pro-spacing-scale, var(--spacing-scale)) * var(--lmn-table-pro-padding-scale, var(--padding-scale)));
   border-top: 1px solid var(--lmn-table-pro-divider, var(--divider));
   background: transparent;
 }

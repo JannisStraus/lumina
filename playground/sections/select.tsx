@@ -700,7 +700,7 @@ useEffect(() => {
             { prop: "listHeight", description: "菜单选项滚动区域最大高度", type: "number", default: "260" },
             { prop: "popupStyle", description: "Portal 菜单内联样式，可覆盖宽度或高度", type: "CSSProperties" },
             { prop: "size", description: "尺寸", type: `"sm" | "md" | "lg"`, default: `"md"` },
-            { prop: "invalid", description: "错误态", type: "boolean", default: "false" },
+            { prop: "invalid", description: "错误态，同时输出 aria-invalid；显式 ARIA 属性优先", type: "boolean", default: "false" },
             { prop: "disabled", description: "禁用", type: "boolean", default: "false" },
           ],
         },

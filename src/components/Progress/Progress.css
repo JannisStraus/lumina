@@ -1,38 +1,34 @@
 /* ============ Progress ============ */
 .progress {
   --progress-fill: var(--lmn-progress-accent, var(--accent));
-  --progress-fill-glow: var(--lmn-progress-accent-glow, var(--accent-glow));
   --progress-inset: 2px;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--lmn-progress-gap, calc(6px * var(--lmn-progress-spacing-scale, var(--spacing-scale)) * var(--lmn-progress-gap-scale, var(--gap-scale))));
 }
 .progress.sm { --progress-inset: 1px; }
 .progress.lg { --progress-inset: 2px; }
 .progress.success {
   --progress-fill: var(--lmn-progress-success, var(--success));
-  --progress-fill-glow: color-mix(in oklch, var(--lmn-progress-success, var(--success)) 35%, transparent);
 }
 .progress.warning {
   --progress-fill: var(--lmn-progress-warning, var(--warning));
-  --progress-fill-glow: color-mix(in oklch, var(--lmn-progress-warning, var(--warning)) 35%, transparent);
 }
 .progress.danger {
   --progress-fill: var(--lmn-progress-danger, var(--danger));
-  --progress-fill-glow: color-mix(in oklch, var(--lmn-progress-danger, var(--danger)) 35%, transparent);
 }
 .progress-label {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--lmn-progress-fg-muted, var(--fg-muted));
 }
 .progress-label .v { font-family: var(--font-mono); }
 .progress-track {
   width: 100%;
   height: 10px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   padding: var(--progress-inset);
   box-sizing: border-box;
   background: linear-gradient(
@@ -57,11 +53,7 @@
     color-mix(in oklch, var(--progress-fill) 84%, var(--lmn-progress-shadow-dark, var(--shadow-dark))) 100%
   );
   box-shadow:
-    inset 1px 1px 2px color-mix(in oklch, var(--progress-fill) 18%, var(--lmn-progress-shadow-dark, var(--shadow-dark))),
-    inset -1px -1px 2px color-mix(in oklch, var(--progress-fill) 14%, var(--lmn-progress-shadow-light, var(--shadow-light))),
-    1px 1px 4px color-mix(in oklch, var(--progress-fill) 16%, var(--lmn-progress-shadow-dark, var(--shadow-dark))),
-    -1px -1px 4px color-mix(in oklch, var(--progress-fill) 10%, var(--lmn-progress-shadow-light, var(--shadow-light))),
-    0 0 10px var(--progress-fill-glow);
+    inset 1px 1px 2px color-mix(in oklch, var(--progress-fill) 18%, var(--lmn-progress-shadow-dark, var(--shadow-dark))), inset -1px -1px 2px color-mix(in oklch, var(--progress-fill) 14%, var(--lmn-progress-shadow-light, var(--shadow-light))), 1px 1px 4px color-mix(in oklch, var(--progress-fill) 16%, var(--lmn-progress-shadow-dark, var(--shadow-dark))), -1px -1px 4px color-mix(in oklch, var(--progress-fill) 10%, var(--lmn-progress-shadow-light, var(--shadow-light)));
   transition: width var(--dur-slow) var(--ease), box-shadow var(--dur) var(--ease);
   overflow: hidden;
 }

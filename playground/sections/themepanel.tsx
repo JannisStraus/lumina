@@ -3,6 +3,9 @@ import {
   Button,
   Card,
   Input,
+  Form,
+  Select,
+  Table,
   Surface,
   Tag,
   ThemePanel,
@@ -62,6 +65,30 @@ const ThemePanelWorkspace: React.FC<ThemePanelWorkspaceProps> = ({ panel, previe
 const ThemePanelDemo: React.FC = () => (
   <ThemeProvider target="scope" as="div">
     <ThemePanelWorkspace panel={<ThemePanel />} preview={<PreviewContent />} />
+  </ThemeProvider>
+);
+
+/** 同时展示控件内边距、表单间隔、表格行留白和浮层选项的配置效果。 */
+const SpacingManagerDemo: React.FC = () => (
+  <ThemeProvider target="scope" storageKey="lumina:spacing-demo">
+    <ThemePanelWorkspace
+      height={760}
+      panel={<ThemePanel sections={["spacing", "advanced"]} title="间距管理" description="配置在当前预览区域生效" />}
+      preview={
+        <Card title="任务设置" bodyLayout="stack" data-testid="spacing-card">
+          <Form data-testid="spacing-form">
+            <Form.Item label="任务名称"><Input defaultValue="同步任务" /></Form.Item>
+            <Form.Item label="执行方式">
+              <Select aria-label="执行方式" defaultValue="auto" options={[{ value: "auto", label: "自动执行" }, { value: "manual", label: "手动执行" }]} />
+            </Form.Item>
+          </Form>
+          <Button icon="check" data-testid="spacing-button">保存设置</Button>
+          <Button theme={{ tokens: { paddingX: "24px", gap: "12px" } }} icon="star" data-testid="spacing-custom-button">独立内边距</Button>
+          <Table rowKey="id" data-testid="spacing-table" columns={[{ key: "name", dataIndex: "name", title: "任务" }, { key: "status", dataIndex: "status", title: "状态" }]}
+            data={[{ id: 1, name: "同步配置", status: "就绪" }, { id: 2, name: "备份文件", status: "等待" }]} />
+        </Card>
+      }
+    />
   </ThemeProvider>
 );
 
@@ -220,7 +247,7 @@ const SectionThemePanel: React.FC<SectionCtx> = () => (
       <>
         <p>
           ThemePanel 是可直接放进应用的主题快速控制面板。它读取最近的 ThemeProvider,
-          并通过 useTheme 修改 mode、命名主题、强调色、阴影、圆角、字体和密度。默认折叠的高级调整区可继续编辑 token / palette,
+          并通过 useTheme 修改 mode、命名主题、强调色、阴影、圆角、字体、密度及间距。默认折叠的高级调整区可继续编辑 token / palette,
           也可以基于当前主题快照保存新的命名主题。
         </p>
         <ul className="doc-usecase-list">
@@ -232,6 +259,27 @@ const SectionThemePanel: React.FC<SectionCtx> = () => (
       </>
     }
     demos={[
+      {
+        id: "spacing",
+        title: "间距与内边距管理",
+        description: "支持整体留白、内边距、内容间隔、外间距四种倍率；可选择按钮、表格等组件精调长度。数字失焦后转为 px，清空恢复默认。间距配置可随主题保存，刷新预览仍保留。",
+        span: 2,
+        code: `<ThemeProvider target="scope" storageKey="app:spacing">
+  <ThemePanel sections={["spacing", "advanced"]} />
+  <Card title="任务设置" bodyLayout="stack">
+    <Form>
+      <Form.Item label="任务名称"><Input defaultValue="同步任务" /></Form.Item>
+      <Form.Item label="执行方式">
+        <Select defaultValue="auto" options={[{ value: "auto", label: "自动执行" }, { value: "manual", label: "手动执行" }]} />
+      </Form.Item>
+    </Form>
+    <Button icon="check">保存设置</Button>
+    <Button theme={{ tokens: { paddingX: "24px", gap: "12px" } }}>独立内边距</Button>
+    <Table rowKey="id" columns={[{ key: "name", dataIndex: "name", title: "任务" }]} data={[{ id: 1, name: "同步配置" }]} />
+  </Card>
+</ThemeProvider>`,
+        render: () => <SpacingManagerDemo />,
+      },
       {
         id: "basic",
         title: "完整面板",
@@ -300,7 +348,7 @@ const [themes, setThemes] = React.useState<ThemePresets>({});
         rows: [
           { prop: "title", description: "面板标题;传 null 可隐藏标题文本", type: "ReactNode", default: `"主题"` },
           { prop: "description", description: "面板副标题", type: "ReactNode", default: `"快速调整当前 Lumina 主题"` },
-          { prop: "sections", description: "展示的控制区及顺序;advanced 区提供完整 token / palette 编辑,shadow 区同时控制 intensity / shadow-scale / shadow-float-scale", type: "ThemePanelSection[]" },
+          { prop: "sections", description: "显示哪些设置分区；spacing 管理全局及组件类型的间距，advanced 编辑 token / palette，shadow 控制阴影。默认包含 spacing。", type: "ThemePanelSection[]" },
           { prop: "modeOptions", description: "模式切换项", type: "ThemePanelModeOption[]" },
           { prop: "presetOptions", description: "命名主题预设卡片;不传时使用浅色/深色/瓷白/助手/助手暗 + theme.themes,也可完全由业务侧控制", type: "ThemePanelPresetOption[]" },
           { prop: "defaultCustomAccent", description: "自定义强调色初始值", type: "string", default: `"#845ef7"` },

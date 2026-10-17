@@ -1,3 +1,4 @@
+import { Row } from "./_shared";
 import * as React from "react";
 import {
   Cascader,
@@ -144,6 +145,7 @@ const SectionCascader: React.FC<SectionCtx> = () => {
     <DocPage
       whenToUse={<p>从一组关联数据集合中进行多级选择,例如选择省/市/区。触发器支持 ArrowDown 打开、Esc 关闭，以及 Delete / Backspace 清空。</p>}
       demos={[
+      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Cascader size=\"sm\" invalid options={[{value:\"a\",label:\"小号错误态\"}]} /><Cascader size=\"md\" options={[{value:\"b\",label:\"中号\"}]} />", render: () => (<Row><Cascader size="sm" invalid options={[{value:"a",label:"小号错误态"}]} /><Cascader size="md" options={[{value:"b",label:"中号"}]} /></Row>) },
         {
           id: "basic",
           title: "基础用法",
@@ -223,6 +225,8 @@ const SectionCascader: React.FC<SectionCtx> = () => {
         {
           title: "Cascader",
           rows: [
+          {"prop":"invalid","description":"显示校验错误并向实际交互控件输出 aria-invalid；显式 aria-invalid 优先","type":"boolean","default":"false"},
+          {"prop":"size","description":"统一尺寸阶梯","type":"\"sm\" | \"md\" | \"lg\"","default":"\"md\""},
             { prop: "options", description: "层级选项树", type: "CascaderOption[]", required: true },
             { prop: "options[].icon", description: "选项前置图标,可传内置图标名或自定义节点", type: "IconName | ReactNode" },
             { prop: "options[].text", description: "复杂 label 的独立默认搜索文本", type: "string" },

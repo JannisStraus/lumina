@@ -1,3 +1,4 @@
+import { Row } from "./_shared";
 import * as React from "react";
 import { Slider } from "lumina";
 import { DocPage } from "../docs";
@@ -10,6 +11,7 @@ const SectionSlider: React.FC<SectionCtx> = () => {
     <DocPage
       whenToUse={<p>需要在一段连续的数值区间内取值时使用,例如音量、亮度、价格区间。</p>}
       demos={[
+      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Slider size=\"sm\" defaultValue={30} ariaLabel=\"小号\" /><Slider size=\"md\" invalid defaultValue={50} ariaLabel=\"校验错误\" />", render: () => (<Row><Slider size="sm" defaultValue={30} ariaLabel="小号" /><Slider size="md" invalid defaultValue={50} ariaLabel="校验错误" /></Row>) },
         {
           id: "basic",
           title: "基础用法",
@@ -93,6 +95,8 @@ const SectionSlider: React.FC<SectionCtx> = () => {
         {
           title: "Slider",
           rows: [
+          {"prop":"invalid","description":"显示校验错误并向实际交互控件输出 aria-invalid；显式 aria-invalid 优先","type":"boolean","default":"false"},
+          {"prop":"size","description":"统一尺寸阶梯","type":"\"sm\" | \"md\" | \"lg\"","default":"\"md\""},
             { prop: "value / defaultValue", description: "受控/初始;range 模式下为 [number, number]", type: "number | [number, number]" },
             { prop: "onChange", description: "变更回调,range 模式返回元组", type: "(value) => void" },
             { prop: "min / max / step", description: "区间与步进;非法边界或非正步长会安全归一化", type: "number" },

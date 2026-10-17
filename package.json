@@ -1,6 +1,6 @@
 {
   "name": "@fangxinyan/lumina",
-  "version": "0.9.5",
+  "version": "0.10.0",
   "description": "Lumina — Neumorphic component library for Electron & React apps",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -336,7 +336,8 @@
       "types": "./dist/*.d.ts",
       "import": "./dist/*.js",
       "require": "./dist/*.cjs"
-    }
+    },
+    "./utilities": "./dist/utilities.css"
   },
   "files": [
     "dist",
@@ -357,7 +358,12 @@
     "test:unit": "vitest run --root . --environment jsdom",
     "gen:docs": "node scripts/gen-llms-doc.mjs",
     "verify:public-api": "node scripts/verify-public-api.mjs",
-    "prepublishOnly": "npm run typecheck && npm run test:unit && npm run gen:docs && npm run build:lib && npm run verify:public-api"
+    "prepublishOnly": "npm run gen:tokens && npm run typecheck && npm run test:unit && npm run gen:docs && npm run build:lib && npm run verify:public-api",
+    "gen:tokens": "node scripts/gen-tokens.mjs",
+    "verify:tokens": "node scripts/gen-tokens.mjs --check",
+    "predev": "npm run gen:tokens",
+    "prebuild": "npm run gen:tokens",
+    "prebuild:lib": "npm run gen:tokens"
   },
   "peerDependencies": {
     "react": ">=18",

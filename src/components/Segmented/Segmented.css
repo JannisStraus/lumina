@@ -1,0 +1,45 @@
+/* 分段控件共享结构；Radio 和 Tabs 通过私有变量映射继承各自组件主题。 */
+.lmn-segmented {
+  --segment-height: var(--ctrl-h);
+  --segment-pad-x: var(--ctrl-pad-x);
+  --segment-inset: calc(var(--gap-1) * var(--segment-spacing-scale) * var(--segment-padding-scale));
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: var(--segment-height);
+  padding: var(--segment-inset);
+  gap: calc(var(--gap-1) / 2 * var(--segment-spacing-scale) * var(--segment-gap-scale));
+  border-radius: var(--r-md);
+  background: var(--segment-bg);
+  box-shadow: var(--segment-neu-shadow-inset);
+}
+.lmn-segmented.sm { --segment-height: var(--ctrl-h-sm); --segment-pad-x: var(--ctrl-pad-x-sm); border-radius: var(--r-sm); }
+.lmn-segmented.lg { --segment-height: var(--ctrl-h-lg); --segment-pad-x: var(--ctrl-pad-x-lg); border-radius: var(--r-lg); }
+.lmn-segmented.block { display: flex; width: 100%; }
+.lmn-segmented.vertical { flex-direction: column; height: auto; }
+.lmn-segmented .segment {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 calc(var(--segment-pad-x) * var(--segment-spacing-scale) * var(--segment-padding-scale));
+  border: none;
+  border-radius: max(0px, calc(var(--r-md) - var(--segment-inset)));
+  background: transparent;
+  font: 500 var(--fs-md)/1 var(--font-sans);
+  color: var(--segment-fg-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.lmn-segmented.sm .segment { font-size: var(--fs-sm); border-radius: max(0px, calc(var(--r-sm) - var(--segment-inset))); }
+.lmn-segmented.lg .segment { font-size: var(--fs-lg); border-radius: max(0px, calc(var(--r-lg) - var(--segment-inset))); }
+.lmn-segmented.vertical .segment { min-height: calc(var(--segment-height) - 2 * var(--segment-inset)); }
+.lmn-segmented .segment.selected { background: var(--segment-bg); color: var(--segment-accent-ink); box-shadow: var(--segment-neu-shadow-control); }
+.lmn-segmented .segment.disabled { color: var(--segment-disabled-fg); background: var(--segment-disabled-bg); cursor: not-allowed; }
+.lmn-segmented .segment:focus-visible, .lmn-segmented .segment:has(.segment-native:focus-visible) { outline: 2px solid var(--segment-accent); outline-offset: -2px; }
+.lmn-segmented.invalid { outline: 2px solid var(--segment-danger); }
+.segment-native { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

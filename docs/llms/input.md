@@ -116,7 +116,7 @@ Input.TextArea 与 Textarea 使用同一套多行输入能力,也支持 allowCle
 | Input.Password | `Component` | — | 密码输入框,内置显隐切换 |
 | Input.TextArea | `typeof Textarea` | — | 多行文本别名 |
 | size | `"sm" | "md" | "lg"` | `"md"` | 尺寸 |
-| invalid | `boolean` | `false` | 错误态 |
+| invalid | `boolean` | `false` | 错误态，同时输出 aria-invalid；显式 ARIA 属性优先 |
 | disabled | `boolean` | `false` | 禁用 |
 
 
@@ -130,7 +130,7 @@ Input.TextArea 与 Textarea 使用同一套多行输入能力,也支持 allowCle
 | allowClear | `boolean` | `false` | 右上角显示清除按钮 |
 | maxLength | `number` | — | 最大字符数 |
 | showCount | `boolean` | `false` | 显示字数统计 |
-| invalid | `boolean` | `false` | 错误态 |
+| invalid | `boolean` | `false` | 错误态，同时输出 aria-invalid；显式 ARIA 属性优先 |
 
 
 ---

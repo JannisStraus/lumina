@@ -6,12 +6,12 @@
   font-family: var(--font-sans);
   color: var(--lmn-typography-fg, var(--fg));
   line-height: 1.7;
-  font-size: 14px;
+  font-size: var(--fs-lg);
 }
-.typo-root > * + * { margin-top: 0.85em; }
+.typo-root > * + * { margin-top: calc(0.85em * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-margin-scale, var(--margin-scale))); }
 .typo-root .typo-title + .typo-paragraph,
-.typo-root .typo-paragraph + .typo-paragraph { margin-top: 1em; }
-.typo-root .typo-title { margin-top: 1.2em; }
+.typo-root .typo-paragraph + .typo-paragraph { margin-top: calc(1em * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-margin-scale, var(--margin-scale))); }
+.typo-root .typo-title { margin-top: calc(1.2em * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-margin-scale, var(--margin-scale))); }
 .typo-root > .typo-title:first-child { margin-top: 0; }
 
 /* ---- Base ---- */
@@ -38,31 +38,31 @@
 .typo mark {
   background: color-mix(in oklch, var(--lmn-typography-warning, var(--warning)) 33%, transparent);
   color: inherit;
-  padding: 0 3px;
-  border-radius: 3px;
+  padding: 0 calc(3px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale)));
+  border-radius: var(--r-2xs);
 }
 
 .typo code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  padding: 1px 6px;
-  border-radius: 5px;
+  padding: calc(1px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale))) calc(6px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale)));
+  border-radius: var(--r-xs);
   background: var(--lmn-typography-bg-sunken, var(--bg-sunken));
   box-shadow: var(--lmn-typography-neu-shadow-inset, var(--neu-shadow-inset));
   color: var(--lmn-typography-accent-ink, var(--accent-ink));
-  margin: 0 2px;
+  margin: 0 calc(2px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-margin-scale, var(--margin-scale)));
 }
 
 .typo kbd {
   font-family: var(--font-mono);
   font-size: 0.82em;
-  padding: 1px 7px;
-  border-radius: 5px;
+  padding: calc(1px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale))) calc(7px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale)));
+  border-radius: var(--r-xs);
   background: var(--lmn-typography-bg-raised, var(--bg-raised));
   box-shadow: var(--lmn-typography-neu-shadow-subtle, var(--neu-shadow-subtle));
   border: 1px solid var(--lmn-typography-border, var(--border));
   color: var(--lmn-typography-fg, var(--fg));
-  margin: 0 2px;
+  margin: 0 calc(2px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-margin-scale, var(--margin-scale)));
   line-height: 1.4;
   display: inline-block;
 }
@@ -77,16 +77,16 @@
   color: var(--lmn-typography-fg, var(--fg));
   margin: 0;
 }
-.typo-title.h1 { font-size: 32px; letter-spacing: -0.02em; }
-.typo-title.h2 { font-size: 26px; letter-spacing: -0.015em; }
-.typo-title.h3 { font-size: 21px; }
-.typo-title.h4 { font-size: 17px; }
-.typo-title.h5 { font-size: 14px; }
+.typo-title.h1 { font-size: var(--fs-heading-lg); letter-spacing: -0.02em; }
+.typo-title.h2 { font-size: var(--fs-heading-md); letter-spacing: -0.015em; }
+.typo-title.h3 { font-size: var(--fs-heading-sm); }
+.typo-title.h4 { font-size: var(--fs-3xl); }
+.typo-title.h5 { font-size: var(--fs-lg); }
 
 /* ---- Paragraph ---- */
 .typo-paragraph {
   display: block;
-  font-size: 14px;
+  font-size: var(--fs-lg);
   line-height: 1.75;
   margin: 0;
   color: var(--lmn-typography-fg, var(--fg));
@@ -113,13 +113,13 @@
   text-underline-offset: 3px;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: calc(3px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-gap-scale, var(--gap-scale)));
 }
 .typo-link:hover { color: var(--lmn-typography-accent, var(--accent)); text-decoration: underline; }
 .typo-link:focus-visible {
-  outline: 2px solid var(--lmn-typography-accent-glow, var(--accent-glow));
+  outline: 2px solid var(--lmn-typography-accent, var(--accent));
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: var(--r-2xs);
 }
 .typo-link.disabled {
   color: var(--lmn-typography-fg-subtle, var(--fg-subtle));
@@ -130,7 +130,6 @@
 .typo-link-ext {
   display: inline-flex;
   align-items: center;
-  opacity: 0.7;
   transform: rotate(-45deg);
   transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
 }
@@ -143,8 +142,8 @@
   justify-content: center;
   width: 20px;
   height: 20px;
-  margin-left: 5px;
-  border-radius: 6px;
+  margin-left: calc(5px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-margin-scale, var(--margin-scale)));
+  border-radius: var(--r-xs);
   cursor: pointer;
   color: var(--lmn-typography-fg-subtle, var(--fg-subtle));
   line-height: 1;
@@ -166,7 +165,7 @@
   box-shadow: var(--lmn-typography-neu-shadow-subtle, var(--neu-shadow-subtle));
 }
 .typo-action:focus-visible {
-  outline: 2px solid var(--lmn-typography-accent-glow, var(--accent-glow));
+  outline: 2px solid var(--lmn-typography-accent, var(--accent));
   outline-offset: 1px;
 }
 .typo-copy.copied { color: var(--lmn-typography-success, var(--success)); }
@@ -175,10 +174,10 @@
 /* Editable text trigger overlays */
 .typo-edit-text-trigger {
   cursor: text;
-  border-radius: 4px;
+  border-radius: var(--r-2xs);
   transition: background var(--dur-fast) var(--ease);
-  padding: 0 2px;
-  margin: 0 -2px;
+  padding: 0 calc(2px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale)));
+  margin: 0 calc(-2px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-margin-scale, var(--margin-scale)));
 }
 .typo-edit-text-trigger:hover { background: color-mix(in oklch, var(--lmn-typography-accent, var(--accent)) 8%, transparent); }
 
@@ -187,7 +186,7 @@
 .typo-editor-wrap {
   display: inline-flex;
   align-items: center;
-  gap: var(--gap-1);
+  gap: calc(var(--gap-1) * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-gap-scale, var(--gap-scale)));
   width: 100%;
   max-width: 100%;
 }
@@ -211,7 +210,7 @@
   outline: none;
   width: 100%;
   border-radius: var(--r-sm);
-  padding: 6px 12px;
+  padding: calc(6px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale))) calc(12px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale)));
   resize: none;
   line-height: inherit;
   letter-spacing: inherit;
@@ -221,7 +220,7 @@
   font-family: inherit;
 }
 .typo-editor:focus {
-  box-shadow: var(--lmn-typography-neu-shadow-inset-strong, var(--neu-shadow-inset-strong)), 0 0 0 3px var(--lmn-typography-accent-glow, var(--accent-glow));
+  box-shadow: var(--lmn-typography-neu-shadow-inset-strong, var(--neu-shadow-inset-strong)), var(--lmn-typography-focus-ring, var(--focus-ring));
 }
 
 /* ---- Ellipsis ---- */
@@ -286,7 +285,7 @@
 }
 
 .typo-expand {
-  margin-left: 4px;
+  margin-left: calc(4px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-margin-scale, var(--margin-scale)));
   color: var(--lmn-typography-accent-ink, var(--accent-ink));
   cursor: pointer;
   font-size: 0.92em;
@@ -299,19 +298,19 @@
 .typo-expand:hover { color: var(--lmn-typography-accent, var(--accent)); text-decoration: underline; text-underline-offset: 3px; }
 .typo-suffix {
   flex: none;
-  margin-left: 0.25em;
+  margin-left: calc(0.25em * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-margin-scale, var(--margin-scale)));
 }
 
 .typo-ellipsis-tooltip {
   display: block;
   box-sizing: border-box;
   max-width: min(520px, calc(100vw - 32px));
-  padding: 7px 10px;
+  padding: calc(7px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale))) calc(10px * var(--lmn-typography-spacing-scale, var(--spacing-scale)) * var(--lmn-typography-padding-scale, var(--padding-scale)));
   border-radius: var(--r-sm);
   background: var(--lmn-typography-bg-sunken, var(--bg-sunken));
   color: var(--lmn-typography-fg, var(--fg));
   box-shadow: var(--lmn-typography-neu-shadow-control, var(--neu-shadow-control));
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 500;
   line-height: 1.55;
   white-space: normal;
@@ -324,5 +323,11 @@
   overflow-wrap: anywhere;
   pointer-events: auto;
   animation: fadeIn var(--dur) var(--ease);
-  z-index: 1000;
+  z-index: var(--z-dropdown);
 }
+
+/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
+.typo-action:focus-visible,
+.typo-expand:focus-visible,
+.typo-edit-text-trigger:focus-visible,
+.typo-link:focus-visible { outline: 2px solid var(--lmn-typography-accent, var(--accent)); outline-offset: 2px; }

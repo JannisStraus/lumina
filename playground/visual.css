@@ -1,0 +1,14 @@
+.visual-page { box-sizing: border-box; margin: 0 auto; max-width: 1200px; padding: var(--gap-6); font: var(--fs-lg)/1.5 var(--font-sans); background: var(--bg); color: var(--fg); }
+.visual-test *, .visual-test *::before, .visual-test *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
+.visual-page h1 { margin: 0 0 var(--gap-2); font-size: var(--fs-xl); }
+.visual-page h2 { margin: 0 0 var(--gap-3); font-size: var(--fs-md); }
+.visual-page p { color: var(--fg-muted); }
+.visual-page section { padding: var(--gap-4); margin-block: var(--gap-2); border-radius: var(--r-md); }
+.visual-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gap-4); }
+.visual-row > .input-wrap, .visual-row > .select, .visual-row > .cascader, .visual-row > .date-picker, .visual-row > .time-picker, .visual-row > .slider, .visual-row > .textarea-wrap, .visual-row > .progress { width: 170px; }
+.visual-nested { background: var(--bg); color: var(--fg); }
+.visual-catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-4); }
+.visual-case { min-width: 0; border: 1px solid var(--divider); }
+.visual-case-body { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-3); }
+.visual-case-body > .theme-panel { width: 100%; }
+@media (max-width: 800px) { .visual-catalog { grid-template-columns: 1fr; } }

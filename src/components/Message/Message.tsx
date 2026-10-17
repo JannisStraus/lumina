@@ -2,6 +2,7 @@ import "../../styles/tokens.css";
 import "../../styles/shared.css";
 import "./Message.css";
 import * as React from "react";
+import { warnDeprecated } from "../../utils/deprecation";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Icon } from "../Icon";
@@ -13,6 +14,10 @@ import {
   type ComponentThemeProps,
 } from "../Theme/ComponentTheme";
 
+/** 消息语义色，danger 对应旧 error。 */
+export type MessageTone = "info" | "success" | "warning" | "danger";
+
+/** 兼容旧消息类型名称。 */
 export type MessageType = "info" | "success" | "warning" | "error";
 
 export interface MessageConfig {
@@ -22,6 +27,9 @@ export interface MessageConfig {
   message?: React.ReactNode;
   /** Optional title shown above the body. */
   title?: React.ReactNode;
+  /** 语义色，优先于 type。 */
+  tone?: MessageTone;
+  /** @deprecated 请使用 tone。 */
   type?: MessageType;
   /** Auto-dismiss delay in ms. `0` keeps it until manually closed. */
   duration?: number;
@@ -122,11 +130,12 @@ const normalizeConfig = (
   durationOrTitle?: number | React.ReactNode,
   onClose?: () => void
 ): MessageConfig => {
-  if (isMessageConfig(content)) return { type, ...content };
+  const tone: MessageTone = type === "error" ? "danger" : type;
+  if (isMessageConfig(content)) return { tone: content.type === undefined ? tone : undefined, ...content };
 
   const node = content as React.ReactNode;
   if (typeof durationOrTitle === "number") {
-    return { type, content: node, duration: durationOrTitle, onClose };
+    return { tone, content: node, duration: durationOrTitle, onClose };
   }
 
   return { type, content: node, title: durationOrTitle, onClose };
@@ -147,6 +156,7 @@ function removeMessages(predicate: (item: MessageItem) => boolean): void {
 
 export const message: MessageApi = {
   open(config) {
+    if (config.type !== undefined) warnDeprecated("Message", "type", "tone");
     const generatedId = ++uid;
     const existing = config.key == null
       ? -1
@@ -155,7 +165,7 @@ export const message: MessageApi = {
     const next: MessageItem = {
       id,
       key: config.key,
-      type: config.type ?? "info",
+      type: config.tone ? (config.tone === "danger" ? "error" : config.tone) : config.type ?? "info",
       title: config.title,
       content: config.content ?? config.message,
       duration: config.duration ?? 3200,
@@ -224,7 +234,7 @@ const MessageContainerBase = React.forwardRef<HTMLDivElement, MessageContainerPr
   const portalTheme = useComponentPortalTheme("MessageContainer");
   const [list, setList] = React.useState<ListenerState>(items);
   const explicitZIndex = typeof style?.zIndex === "number" ? style.zIndex : undefined;
-  const overlayZIndex = useOverlayZIndex(list.length > 0, explicitZIndex);
+  const overlayZIndex = useOverlayZIndex(list.length > 0, explicitZIndex, "toast");
   React.useEffect(() => {
     listeners.add(setList);
     return () => {

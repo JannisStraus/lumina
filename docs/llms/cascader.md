@@ -10,6 +10,14 @@ import { Cascader } from "@fangxinyan/lumina";
 
 ## 示例
 
+### 统一尺寸与状态
+
+统一尺寸与主题变量，实例样式仍优先。
+
+```tsx
+<Cascader size="sm" invalid options={[{value:"a",label:"小号错误态"}]} /><Cascader size="md" options={[{value:"b",label:"中号"}]} />
+```
+
 ### 基础用法
 
 option.icon 支持 IconName 或 ReactNode；禁用节点不可通过列选择或搜索结果绕过选中。
@@ -55,6 +63,8 @@ showSearch 开启路径搜索,allowClear 提供一键清空；搜索框打开后
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| invalid | `boolean` | `false` | 显示校验错误并向实际交互控件输出 aria-invalid；显式 aria-invalid 优先 |
+| size | `"sm" | "md" | "lg"` | `"md"` | 统一尺寸阶梯 |
 | options \* | `CascaderOption[]` | — | 层级选项树 |
 | options[].icon | `IconName | ReactNode` | — | 选项前置图标,可传内置图标名或自定义节点 |
 | options[].text | `string` | — | 复杂 label 的独立默认搜索文本 |

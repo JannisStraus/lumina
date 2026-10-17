@@ -2,7 +2,7 @@
 .input-shell {
   display: inline-flex;
   flex-direction: column;
-  gap: 4px;
+  gap: calc(4px * var(--lmn-input-spacing-scale, var(--spacing-scale)) * var(--lmn-input-gap-scale, var(--gap-scale)));
   width: 100%;
 }
 .input-count {
@@ -18,18 +18,18 @@
   align-items: center;
   width: 100%;
   height: var(--ctrl-h);
-  padding: 0 var(--ctrl-pad-x);
+  padding: var(--lmn-input-padding, var(--lmn-input-padding-y, 0) var(--lmn-input-padding-x, calc(var(--ctrl-pad-x) * var(--lmn-input-spacing-scale, var(--spacing-scale)) * var(--lmn-input-padding-scale, var(--padding-scale)))));
   border-radius: var(--r-md);
   background: var(--lmn-input-bg, var(--bg));
   box-shadow: var(--lmn-input-neu-shadow-inset, var(--neu-shadow-inset));
   transition: box-shadow var(--dur) var(--ease);
-  gap: 8px;
+  gap: var(--lmn-input-gap, calc(8px * var(--lmn-input-spacing-scale, var(--spacing-scale)) * var(--lmn-input-gap-scale, var(--gap-scale))));
 }
-.input-wrap.sm { height: var(--field-h-sm); padding: 0 var(--ctrl-pad-x-sm); border-radius: var(--r-sm); gap: 6px; }
-.input-wrap.lg { height: var(--field-h-lg); padding: 0 var(--ctrl-pad-x); border-radius: var(--r-lg); gap: 10px; }
-.input-wrap:focus-within { box-shadow: var(--lmn-input-neu-shadow-inset, var(--neu-shadow-inset)), 0 0 0 2px var(--lmn-input-accent-glow, var(--accent-glow)); }
+.input-wrap.sm { height: var(--field-h-sm); padding: var(--lmn-input-padding, var(--lmn-input-padding-y, 0) var(--lmn-input-padding-x, calc(var(--ctrl-pad-x-sm) * var(--lmn-input-spacing-scale, var(--spacing-scale)) * var(--lmn-input-padding-scale, var(--padding-scale))))); border-radius: var(--r-sm); gap: var(--lmn-input-gap, calc(6px * var(--lmn-input-spacing-scale, var(--spacing-scale)) * var(--lmn-input-gap-scale, var(--gap-scale)))); }
+.input-wrap.lg { height: var(--field-h-lg); padding: var(--lmn-input-padding, var(--lmn-input-padding-y, 0) var(--lmn-input-padding-x, calc(var(--ctrl-pad-x-lg) * var(--lmn-input-spacing-scale, var(--spacing-scale)) * var(--lmn-input-padding-scale, var(--padding-scale))))); border-radius: var(--r-lg); gap: var(--lmn-input-gap, calc(10px * var(--lmn-input-spacing-scale, var(--spacing-scale)) * var(--lmn-input-gap-scale, var(--gap-scale)))); }
+.input-wrap:focus-within { box-shadow: var(--lmn-input-neu-shadow-inset, var(--neu-shadow-inset)), var(--lmn-input-focus-ring, var(--focus-ring)); }
 .input-wrap.invalid { box-shadow: var(--lmn-input-neu-shadow-inset, var(--neu-shadow-inset)), 0 0 0 2px color-mix(in oklch, var(--lmn-input-danger, var(--danger)) 30%, transparent); }
-.input-wrap.disabled { opacity: 0.6; cursor: not-allowed; }
+.input-wrap.disabled { cursor: not-allowed; }
 
 .input-wrap .lead,
 .input-wrap .trail {
@@ -71,7 +71,7 @@
   justify-content: center;
   width: 18px;
   height: 18px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--lmn-input-fg-subtle, var(--fg-subtle));
   background: transparent;
   cursor: pointer;
@@ -115,3 +115,11 @@
 .input-wrap.lg > .input { font-size: var(--fs-lg); }
 .input-wrap > .input::placeholder { color: var(--lmn-input-fg-subtle, var(--fg-subtle)); }
 .input-wrap.disabled > .input { cursor: not-allowed; }
+.input-wrap.disabled > .input { color: var(--lmn-input-disabled-fg, var(--disabled-fg)); }
+
+/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
+.input-clear:focus-visible,
+.input-password-toggle:focus-visible { outline: 2px solid var(--lmn-input-accent, var(--accent)); outline-offset: 2px; }
+
+/* 禁用通过语义颜色和浅阴影表达，保留内容不透明度。 */
+.input-wrap.disabled { color: var(--lmn-input-disabled-fg, var(--disabled-fg)); background: var(--lmn-input-disabled-bg, var(--disabled-bg)); box-shadow: var(--lmn-input-disabled-shadow, var(--disabled-shadow)); cursor: not-allowed; }

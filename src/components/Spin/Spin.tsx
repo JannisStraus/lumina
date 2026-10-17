@@ -2,9 +2,11 @@ import "../../styles/tokens.css";
 import "../../styles/shared.css";
 import "./Spin.css";
 import * as React from "react";
+import { warnDeprecated } from "../../utils/deprecation";
 import { withComponentTheme, type ComponentThemeProps } from "../Theme/ComponentTheme";
 
-export type SpinSize = "small" | "default" | "large" | number;
+/** 加载图标尺寸，旧名称仍可使用。 */
+export type SpinSize = "sm" | "md" | "lg" | "small" | "default" | "large" | number;
 
 export interface SpinProps extends React.HTMLAttributes<HTMLSpanElement>, ComponentThemeProps {
   size?: SpinSize;
@@ -21,11 +23,15 @@ export interface SpinProps extends React.HTMLAttributes<HTMLSpanElement>, Compon
 }
 
 const SIZE_PX: Record<Exclude<SpinSize, number>, number> = {
+  sm: 14,
+  md: 20,
+  lg: 32,
   small: 14,
   default: 20,
   large: 32,
 };
 
+/** 将尺寸名称或像素数解析为图标边长。 */
 const resolveSize = (size: SpinSize): number =>
   typeof size === "number" ? size : SIZE_PX[size];
 
@@ -33,7 +39,7 @@ type IndicatorProps = React.HTMLAttributes<HTMLSpanElement> & React.RefAttribute
 
 /** `Spin` — loading indicator. */
 const SpinBase = React.forwardRef<HTMLSpanElement, SpinProps>(({
-  size = "default",
+  size = "md",
   tone = "accent",
   tip,
   label,
@@ -43,6 +49,7 @@ const SpinBase = React.forwardRef<HTMLSpanElement, SpinProps>(({
   style,
   ...rest
 }, ref) => {
+  if (size === "small" || size === "default" || size === "large") warnDeprecated("Spin", `size=${size}`, `size=${size === "small" ? "sm" : size === "large" ? "lg" : "md"}`);
   const text = label ?? tip;
   const px = resolveSize(size);
   const indicatorClass = `spin ${variant} ${tone}`;

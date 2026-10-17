@@ -43,7 +43,7 @@ describe("完整样式入口", () => {
       /\.modal-body:last-child \{[\s\S]*?margin-bottom: calc\(var\(--gap-6\) \* -1\);/
     );
     expect(modalCss).toMatch(
-      /\.modal-foot \{[\s\S]*?min-height: var\(--lmn-modal-footer-min-height, var\(--ctrl-h\)\);[\s\S]*?margin-top: var\(--lmn-modal-footer-gap, var\(--gap-4\)\);[\s\S]*?align-items: center;/
+      /\.modal-foot \{[\s\S]*?min-height: var\(--lmn-modal-footer-min-height, var\(--ctrl-h\)\);[\s\S]*?margin-top: var\(--lmn-modal-footer-gap,[^;]*;[\s\S]*?align-items: center;/
     );
     expect(drawerCss).toContain("overflow: hidden");
     expect(drawerCss).toContain("padding: var(--overlay-shadow-safe-area)");

@@ -8,8 +8,10 @@ import {
   type ComponentThemeProps,
 } from "../Theme/ComponentTheme";
 
-export type ButtonVariant = "default" | "primary" | "ghost" | "danger";
-export type ButtonSize = "sm" | "md" | "lg";
+/** 按钮外观；soft 保留原 primary 的柔和强调色。 */
+export type ButtonVariant = "default" | "primary" | "soft" | "ghost" | "danger";
+/** 按钮使用统一的四档控件高度。 */
+export type ButtonSize = "xs" | "sm" | "md" | "lg";
 
 export interface ButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "type">,

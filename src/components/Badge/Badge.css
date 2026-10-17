@@ -3,20 +3,20 @@
   display: inline-flex;
   align-items: center; justify-content: center;
   min-width: 18px; height: 18px;
-  padding: 0 6px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--lmn-badge-padding, var(--lmn-badge-padding-y, 0) var(--lmn-badge-padding-x, calc(6px * var(--lmn-badge-spacing-scale, var(--spacing-scale)) * var(--lmn-badge-padding-scale, var(--padding-scale)))));
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
   font-weight: 700;
   background: var(--lmn-badge-danger, var(--danger));
   color: var(--lmn-badge-bg, var(--bg));
-  box-shadow: 0 1px 4px color-mix(in oklch, var(--lmn-badge-shadow-dark, var(--shadow-dark)) 35%, transparent);
+  box-shadow: var(--lmn-badge-neu-shadow-control, var(--neu-shadow-control));
   font-variant-numeric: tabular-nums;
 }
 .badge.dot { min-width: 10px; height: 10px; padding: 0; }
-.badge.accent  { background: var(--lmn-badge-accent, var(--accent));  box-shadow: 0 1px 4px var(--lmn-badge-accent-glow, var(--accent-glow)); }
-.badge.info    { background: var(--lmn-badge-info, var(--info));    box-shadow: 0 1px 4px color-mix(in oklch, var(--lmn-badge-info, var(--info)) 35%, transparent); }
-.badge.success { background: var(--lmn-badge-success, var(--success)); box-shadow: 0 1px 4px color-mix(in oklch, var(--lmn-badge-success, var(--success)) 35%, transparent); }
-.badge.warning { background: var(--lmn-badge-warning, var(--warning)); box-shadow: 0 1px 4px color-mix(in oklch, var(--lmn-badge-warning, var(--warning)) 35%, transparent); }
-.badge.neutral { background: var(--lmn-badge-fg-muted, var(--fg-muted)); box-shadow: 0 1px 4px color-mix(in oklch, var(--lmn-badge-shadow-dark, var(--shadow-dark)) 35%, transparent); }
+.badge.accent  { background: var(--lmn-badge-accent, var(--accent));  box-shadow: var(--lmn-badge-neu-shadow-control, var(--neu-shadow-control)); }
+.badge.info    { background: var(--lmn-badge-info, var(--info));    box-shadow: var(--lmn-badge-neu-shadow-control, var(--neu-shadow-control)); }
+.badge.success { background: var(--lmn-badge-success, var(--success)); box-shadow: var(--lmn-badge-neu-shadow-control, var(--neu-shadow-control)); }
+.badge.warning { background: var(--lmn-badge-warning, var(--warning)); box-shadow: var(--lmn-badge-neu-shadow-control, var(--neu-shadow-control)); }
+.badge.neutral { background: var(--lmn-badge-fg-muted, var(--fg-muted)); box-shadow: var(--lmn-badge-neu-shadow-control, var(--neu-shadow-control)); }
 .badge-wrap { position: relative; display: inline-block; }
 .badge-wrap > .badge { position: absolute; top: -4px; right: -4px; }

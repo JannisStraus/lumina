@@ -14,13 +14,13 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 .table th {
   text-align: left;
-  padding: 14px 18px;
+  padding: var(--lmn-table-item-padding, var(--lmn-table-item-padding-y, calc(14px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)))) var(--lmn-table-item-padding-x, calc(18px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)))));
   background: var(--lmn-table-bg, var(--bg));
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -38,7 +38,7 @@
 .table-sort-trigger.btn {
   height: auto;
   min-height: 24px;
-  padding: 2px 4px;
+  padding: calc(2px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale))) calc(4px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
@@ -48,17 +48,17 @@
 .table th .sort-ind {
   display: inline-flex;
   width: 16px; height: 16px;
-  border-radius: 6px;
+  border-radius: var(--r-xs);
   background: var(--lmn-table-bg, var(--bg));
   box-shadow: var(--lmn-table-neu-shadow-subtle, var(--neu-shadow-subtle));
   align-items: center; justify-content: center;
-  margin-left: 6px;
+  margin-left: calc(6px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-margin-scale, var(--margin-scale)));
   color: var(--lmn-table-fg-subtle, var(--fg-subtle));
   vertical-align: middle;
 }
 .table th.sorted .sort-ind { color: var(--lmn-table-accent, var(--accent)); box-shadow: var(--lmn-table-neu-shadow-inset, var(--neu-shadow-inset)); }
 .table td {
-  padding: 12px 18px;
+  padding: var(--lmn-table-item-padding, var(--lmn-table-item-padding-y, calc(12px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)))) var(--lmn-table-item-padding-x, calc(18px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)))));
   border-bottom: 1px solid var(--lmn-table-divider, var(--divider));
   vertical-align: middle;
 }
@@ -66,7 +66,7 @@
 .table tbody tr.clickable { cursor: pointer; }
 .table tbody tr.clickable:focus-visible td {
   background: color-mix(in oklch, var(--lmn-table-accent-soft, var(--accent-soft)) 55%, transparent);
-  box-shadow: inset 0 0 0 2px var(--lmn-table-accent-glow, var(--accent-glow));
+  box-shadow: var(--lmn-table-focus-ring, var(--focus-ring));
 }
 .table tbody tr.selected td { background: color-mix(in oklch, var(--lmn-table-accent-soft, var(--accent-soft)) 80%, transparent); color: var(--lmn-table-accent-ink, var(--accent-ink)); }
 .table tbody tr:last-child td { border-bottom: none; }
@@ -88,7 +88,7 @@
 .table.cards {
   border-collapse: separate;
   border-spacing: 0 14px;
-  padding: 12px;
+  padding: calc(12px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
   background: transparent;
   box-shadow: none;
 }
@@ -111,14 +111,14 @@
   background: transparent;
   border-bottom: none;
   padding-top: 0;
-  padding-bottom: 6px;
+  padding-bottom: calc(6px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
 }
 .table.cards tbody td {
   position: relative;
   z-index: 1;
   background: transparent;
   border-bottom: none;
-  padding: 14px 18px;
+  padding: var(--lmn-table-item-padding, var(--lmn-table-item-padding-y, calc(14px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)))) var(--lmn-table-item-padding-x, calc(18px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)))));
   box-shadow: none;
 }
 .table.cards tbody td:first-child {
@@ -135,8 +135,7 @@
 .table.cards.hoverable tbody tr:hover td { background: transparent; }
 .table.cards tbody tr.active-row .card-row-surface {
   box-shadow:
-    var(--lmn-table-neu-shadow-control, var(--neu-shadow-control)),
-    inset 0 0 0 2px var(--lmn-table-accent-glow, var(--accent-glow));
+    var(--lmn-table-neu-shadow-control, var(--neu-shadow-control));
 }
 .table.cards tbody tr.active-row td {
   color: var(--lmn-table-accent-ink, var(--accent-ink));
@@ -152,7 +151,7 @@
 .table-empty-content {
   box-sizing: border-box;
   width: 100%;
-  padding: 60px 20px;
+  padding: calc(60px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale))) calc(20px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
   text-align: center;
 }
 .table-wrap.scroll-x .table-empty-content {
@@ -178,17 +177,17 @@
 
 /* Expanded row panel */
 .table tbody tr.expanded-row td {
-  padding: 14px 18px;
+  padding: calc(14px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale))) calc(18px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
   border-bottom: 1px solid var(--lmn-table-divider, var(--divider));
   background: color-mix(in oklch, var(--lmn-table-bg-sunken, var(--bg-sunken)) 25%, transparent);
 }
 .expanded-panel {
-  padding: 14px 16px;
+  padding: calc(14px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale))) calc(16px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
   border-radius: var(--r-md);
   background: var(--lmn-table-bg, var(--bg));
   box-shadow: var(--lmn-table-neu-shadow-inset, var(--neu-shadow-inset));
   color: var(--lmn-table-fg, var(--fg));
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 
 /* Radio-style row selector */
@@ -203,7 +202,7 @@
   cursor: pointer;
   transition: box-shadow var(--dur-fast) var(--ease);
 }
-.table .row-check .radio-dot:disabled { opacity: 0.5; cursor: not-allowed; }
+.table .row-check .radio-dot:disabled { cursor: not-allowed; }
 .table .row-check .radio-dot.checked {
   box-shadow: var(--lmn-table-neu-shadow-control, var(--neu-shadow-control));
 }
@@ -218,12 +217,12 @@
 .table th.filterable .filter-ind {
   display: inline-flex;
   width: 18px; height: 18px;
-  border-radius: 5px;
+  border-radius: var(--r-xs);
   background: var(--lmn-table-bg, var(--bg));
   box-shadow: var(--lmn-table-neu-shadow-subtle, var(--neu-shadow-subtle));
   color: var(--lmn-table-fg-subtle, var(--fg-subtle));
   align-items: center; justify-content: center;
-  margin-left: 6px;
+  margin-left: calc(6px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-margin-scale, var(--margin-scale)));
   cursor: pointer;
   border: none;
   vertical-align: middle;
@@ -238,13 +237,13 @@
 
 /* Filter popover panel (portaled to body) */
 .table-filter-panel {
-  z-index: 1001;
+  z-index: var(--z-dropdown);
   min-width: 200px;
   max-width: 260px;
   background: var(--lmn-table-bg, var(--bg));
   border-radius: var(--r-md);
   box-shadow: var(--lmn-table-neu-shadow-float, var(--neu-shadow-float));
-  padding: 10px;
+  padding: var(--lmn-table-padding, var(--lmn-table-padding-y, calc(10px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)))) var(--lmn-table-padding-x, calc(10px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)))));
   animation: menuIn var(--dur) var(--ease);
 }
 .table-filter-options {
@@ -252,16 +251,16 @@
   flex-direction: column;
   max-height: 220px;
   overflow-y: auto;
-  gap: 4px;
-  padding: 4px;
+  gap: calc(4px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-gap-scale, var(--gap-scale)));
+  padding: calc(4px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
 }
 .table-filter-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
+  gap: calc(8px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-gap-scale, var(--gap-scale)));
+  padding: calc(6px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale))) calc(8px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
   border-radius: var(--r-sm);
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--lmn-table-fg, var(--fg));
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease);
@@ -272,18 +271,18 @@
 .table-filter-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 6px;
-  margin-top: 6px;
-  padding-top: 8px;
+  gap: calc(6px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-gap-scale, var(--gap-scale)));
+  margin-top: calc(6px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-margin-scale, var(--margin-scale)));
+  padding-top: calc(8px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
   border-top: 1px solid var(--lmn-table-divider, var(--divider));
 }
 .table-filter-actions .tf-btn {
   border: none;
-  padding: 6px 12px;
+  padding: calc(6px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale))) calc(12px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-padding-scale, var(--padding-scale)));
   border-radius: var(--r-sm);
   background: var(--lmn-table-bg, var(--bg));
   box-shadow: var(--lmn-table-neu-shadow-control, var(--neu-shadow-control));
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-family: inherit;
   color: var(--lmn-table-fg, var(--fg));
   cursor: pointer;
@@ -308,5 +307,5 @@
 
 /* Built-in pagination bar */
 .table-pagination {
-  margin-top: 12px;
+  margin-top: calc(12px * var(--lmn-table-spacing-scale, var(--spacing-scale)) * var(--lmn-table-margin-scale, var(--margin-scale)));
 }

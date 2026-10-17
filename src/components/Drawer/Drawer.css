@@ -4,7 +4,7 @@
   inset: 0;
   background: var(--drawer-mask-bg, var(--mask-bg));
   backdrop-filter: blur(4px);
-  z-index: 150;
+  z-index: var(--z-modal);
   animation: fadeIn var(--dur) var(--ease);
 }
 .drawer-overlay.hidden {
@@ -14,12 +14,12 @@
 .drawer {
   position: fixed;
   background: var(--lmn-drawer-bg, var(--bg));
-  padding: var(--gap-5);
-  z-index: 151;
+  padding: var(--lmn-drawer-padding, var(--lmn-drawer-padding-y, calc(var(--gap-5) * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-padding-scale, var(--padding-scale)))) var(--lmn-drawer-padding-x, calc(var(--gap-5) * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-padding-scale, var(--padding-scale)))));
+  z-index: var(--z-modal);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  --overlay-shadow-safe-area: calc(var(--lmn-drawer-shadow-offset, var(--shadow-offset)) + var(--lmn-drawer-shadow-blur, var(--shadow-blur)));
+  --overlay-shadow-safe-area: var(--lmn-drawer-body-padding, var(--overlay-body-padding, calc(var(--lmn-drawer-shadow-offset, var(--shadow-offset)) + var(--lmn-drawer-shadow-blur, var(--shadow-blur)))));
   --drawer-shadow-offset: calc(var(--lmn-drawer-shadow-offset, var(--shadow-offset)) * 4 * var(--shadow-float-scale));
   --drawer-shadow-blur: calc(var(--lmn-drawer-shadow-blur, var(--shadow-blur)) * 3.75 * var(--shadow-float-scale));
   --drawer-shadow-spread: calc(var(--lmn-drawer-shadow-offset, var(--shadow-offset)) * -3.3 * var(--shadow-float-scale));
@@ -62,21 +62,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--gap-3);
-  padding-bottom: var(--gap-4);
+  gap: var(--lmn-drawer-gap, calc(var(--gap-3) * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-gap-scale, var(--gap-scale))));
+  padding-bottom: calc(var(--gap-4) * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-padding-scale, var(--padding-scale)));
   border-bottom: 1px solid var(--lmn-drawer-divider, var(--divider));
 }
 .drawer-head-right {
   display: inline-flex;
   align-items: center;
-  gap: var(--gap-3);
+  gap: calc(var(--gap-3) * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-gap-scale, var(--gap-scale)));
 }
 .drawer-title {
-  font-size: 16px;
+  font-size: var(--fs-2xl);
   font-weight: 600;
 }
 .drawer-close {
-  width: 28px; height: 28px;
+  width: var(--ctrl-h-sm); height: var(--ctrl-h-sm);
   border: none;
   background: transparent;
   border-radius: var(--r-sm);
@@ -84,7 +84,7 @@
   place-items: center;
   color: var(--lmn-drawer-fg-subtle, var(--fg-subtle));
   cursor: pointer;
-  transition: all var(--dur-fast) var(--ease);
+  transition: box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 .drawer-close:hover {
   color: var(--lmn-drawer-fg, var(--fg));
@@ -95,23 +95,26 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
-  margin-inline: calc(var(--gap-5) * -1);
+  margin-inline: calc(var(--lmn-drawer-padding-x, calc(var(--gap-5) * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-padding-scale, var(--padding-scale)))) * -1);
   padding: var(--overlay-shadow-safe-area);
   overflow: auto;
 }
 .drawer-body:first-child {
-  margin-top: calc(var(--gap-5) * -1);
+  margin-top: calc(var(--lmn-drawer-padding-y, calc(var(--gap-5) * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-padding-scale, var(--padding-scale)))) * -1);
 }
 .drawer-body:last-child {
-  margin-bottom: calc(var(--gap-5) * -1);
+  margin-bottom: calc(var(--lmn-drawer-padding-y, calc(var(--gap-5) * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-padding-scale, var(--padding-scale)))) * -1);
 }
 .drawer-body.inset-none {
   padding: 0;
 }
 .drawer-foot {
   display: flex;
-  gap: 10px;
+  gap: var(--lmn-drawer-gap, calc(10px * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-gap-scale, var(--gap-scale))));
   justify-content: flex-end;
-  padding-top: var(--gap-4);
+  padding-top: calc(var(--gap-4) * var(--lmn-drawer-spacing-scale, var(--spacing-scale)) * var(--lmn-drawer-padding-scale, var(--padding-scale)));
   border-top: 1px solid var(--lmn-drawer-divider, var(--divider));
 }
+
+/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
+.drawer-close:focus-visible { outline: 2px solid var(--lmn-drawer-accent, var(--accent)); outline-offset: 2px; }

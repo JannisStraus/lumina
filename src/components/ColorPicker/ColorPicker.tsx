@@ -111,6 +111,8 @@ export interface ColorPickerProps
   onChangeComplete?: (hex: string) => void;
   /** Disable the trigger. */
   disabled?: boolean;
+  /** 表单错误态，输出到默认或自定义触发器。 */
+  invalid?: boolean;
   /** Size of the swatch trigger. */
   size?: "sm" | "md" | "lg";
   /** Where the panel appears relative to the trigger. */
@@ -339,6 +341,8 @@ const ColorPickerBase = React.forwardRef<ColorPickerTriggerElement, ColorPickerP
       onChange,
       onChangeComplete,
       disabled,
+      invalid = false,
+      "aria-invalid": ariaInvalid,
       size = "md",
       placement = "bottom",
       presets = DEFAULT_PRESETS,
@@ -544,6 +548,7 @@ const ColorPickerBase = React.forwardRef<ColorPickerTriggerElement, ColorPickerP
             ? { disabled: childElement.props.disabled ?? disabled }
             : {}),
           "aria-disabled": disabled || undefined,
+          "aria-invalid": ariaInvalid ?? childElement.props["aria-invalid"] ?? (invalid || undefined),
           "aria-haspopup": "dialog",
           "aria-expanded": open,
           "aria-controls": open ? panelId : undefined,
@@ -561,6 +566,7 @@ const ColorPickerBase = React.forwardRef<ColorPickerTriggerElement, ColorPickerP
         role={wrappedHasInteractiveChild ? undefined : "button"}
         tabIndex={wrappedHasInteractiveChild ? undefined : disabled ? -1 : tabIndex ?? 0}
         aria-disabled={disabled || undefined}
+        aria-invalid={ariaInvalid ?? (invalid || undefined)}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
@@ -586,6 +592,7 @@ const ColorPickerBase = React.forwardRef<ColorPickerTriggerElement, ColorPickerP
         {childElement
           ? React.cloneElement(childElement, {
               "aria-haspopup": "dialog",
+              "aria-invalid": ariaInvalid ?? childElement.props["aria-invalid"] ?? (invalid || undefined),
               "aria-expanded": open,
               "aria-controls": open ? panelId : undefined,
             } as ColorPickerCustomTriggerProps)
@@ -595,7 +602,7 @@ const ColorPickerBase = React.forwardRef<ColorPickerTriggerElement, ColorPickerP
 
     return (
       <div
-        className={`cp ${placement} ${open ? "open" : ""} ${className}`}
+        className={`cp ${placement} ${invalid ? "invalid" : ""} ${open ? "open" : ""} ${className}`}
         style={style}
       >
         {customTrigger ? (
@@ -608,6 +615,7 @@ const ColorPickerBase = React.forwardRef<ColorPickerTriggerElement, ColorPickerP
             ref={setTriggerRef}
             className={`cp-trigger ${size}`}
             disabled={disabled}
+            aria-invalid={ariaInvalid ?? (invalid || undefined)}
             tabIndex={tabIndex}
             onClick={(e) => {
               onClick?.(e);

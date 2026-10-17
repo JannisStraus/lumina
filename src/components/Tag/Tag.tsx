@@ -9,6 +9,8 @@ export type TagTone = "neutral" | "accent" | "info" | "success" | "warning" | "d
 
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement>, ComponentThemeProps {
   tone?: TagTone;
+  /** 标签高度，默认 xs 为 24px。 */
+  size?: "xs" | "sm" | "md" | "lg";
   solid?: boolean;
   /** Render a leading colored dot. */
   dot?: boolean;
@@ -25,6 +27,7 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement>, Compone
 /** `Tag` — small label/pill. */
 const TagBase = React.forwardRef<HTMLSpanElement, TagProps>(({
   tone = "neutral",
+  size = "xs",
   solid,
   dot,
   icon,
@@ -37,6 +40,7 @@ const TagBase = React.forwardRef<HTMLSpanElement, TagProps>(({
 }, ref) => {
   const cls = [
     "tag",
+    size,
     tone,
     solid && "solid",
     !bordered && !solid && "borderless",

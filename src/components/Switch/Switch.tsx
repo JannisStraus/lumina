@@ -12,7 +12,8 @@ export interface SwitchProps
   onChange?: (checked: boolean) => void;
   disabled?: boolean;
   label?: React.ReactNode;
-  size?: "sm" | "md";
+  /** 开关轨道尺寸。 */
+  size?: "sm" | "md" | "lg";
   /** Content rendered inside the track when checked (short text or icon). */
   checkedChildren?: React.ReactNode;
   /** Content rendered inside the track when unchecked. */
@@ -98,7 +99,7 @@ const SwitchBase = React.forwardRef<HTMLLabelElement, SwitchProps>(({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
-        aria-invalid={ariaInvalid}
+        aria-invalid={ariaInvalid ?? (invalid || undefined)}
         aria-required={ariaRequired}
       />
       <span aria-hidden="true" className="switch-track">

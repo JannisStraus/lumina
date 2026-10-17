@@ -14,14 +14,14 @@
 }
 .skeleton.pulse { animation: skel-pulse 1.4s ease-in-out infinite; }
 .skeleton.none  { animation: none; }
-.skeleton.circle { border-radius: 999px; }
+.skeleton.circle { border-radius: var(--r-pill); }
 @keyframes skel-wave  { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 @keyframes skel-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
 .skeleton-box {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--lmn-skeleton-gap, calc(16px * var(--lmn-skeleton-spacing-scale, var(--spacing-scale)) * var(--lmn-skeleton-gap-scale, var(--gap-scale))));
   width: 100%;
 }
 .skeleton-content {
@@ -29,11 +29,11 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--lmn-skeleton-gap, calc(12px * var(--lmn-skeleton-spacing-scale, var(--spacing-scale)) * var(--lmn-skeleton-gap-scale, var(--gap-scale))));
 }
 .skeleton-box .skeleton-title {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: calc(4px * var(--lmn-skeleton-spacing-scale, var(--spacing-scale)) * var(--lmn-skeleton-margin-scale, var(--margin-scale)));
 }
 .skeleton-box .skeleton-row {
   display: block;

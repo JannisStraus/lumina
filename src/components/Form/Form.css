@@ -1,25 +1,26 @@
 /* ============ Form ============ */
-.lumina-form { display: flex; flex-direction: column; gap: 18px; }
+.lumina-form { display: flex; flex-direction: column; gap: var(--lmn-form-gap, calc(18px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-gap-scale, var(--gap-scale)))); }
 .lumina-form.layout-inline {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--lmn-form-gap, calc(12px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-gap-scale, var(--gap-scale))));
 }
 .lumina-form.layout-inline .form-item { flex: 0 0 auto; }
 
 .form-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--lmn-form-item-gap, calc(6px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-gap-scale, var(--gap-scale))));
   min-width: 0;
 }
 .lumina-form.layout-horizontal .form-item {
   flex-direction: row;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--lmn-form-item-gap, calc(12px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-gap-scale, var(--gap-scale))));
 }
 .lumina-form.layout-horizontal .form-item-label {
+  /* 标签仍与固定高度控件对齐，布局留白倍率不改变文字的垂直基线。 */
   flex: 0 0 auto;
   min-width: 96px;
   padding-top: 10px;
@@ -28,37 +29,36 @@
 .lumina-form.layout-horizontal .form-item-control { flex: 1; min-width: 0; }
 
 .form-item-label {
-  font-size: 13px;
+  font-size: var(--fs-md);
   font-weight: 500;
   color: var(--lmn-form-fg, var(--fg));
-  padding-left: 2px;
+  padding-left: calc(2px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-padding-scale, var(--padding-scale)));
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: calc(4px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-gap-scale, var(--gap-scale)));
 }
 .form-item-required {
   color: var(--lmn-form-danger, var(--danger));
   font-weight: 600;
-  margin-right: 2px;
+  margin-right: calc(2px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-margin-scale, var(--margin-scale)));
 }
 .form-item-control { min-width: 0; }
 
 .form-item-error {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--lmn-form-danger, var(--danger));
-  padding-left: 2px;
+  padding-left: calc(2px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-padding-scale, var(--padding-scale)));
   animation: fadeIn var(--dur-fast) var(--ease);
 }
 .form-item-help {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--lmn-form-fg-subtle, var(--fg-subtle));
-  padding-left: 2px;
+  padding-left: calc(2px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-padding-scale, var(--padding-scale)));
 }
 .form-item-extra {
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   color: var(--lmn-form-fg-subtle, var(--fg-subtle));
-  padding-left: 2px;
-  opacity: 0.85;
+  padding-left: calc(2px * var(--lmn-form-spacing-scale, var(--spacing-scale)) * var(--lmn-form-padding-scale, var(--padding-scale)));
 }
 
 .form-item.has-error .input-wrap,

@@ -2,11 +2,11 @@
 .textarea-shell {
   display: inline-flex;
   flex-direction: column;
-  gap: 4px;
+  gap: calc(4px * var(--lmn-textarea-spacing-scale, var(--spacing-scale)) * var(--lmn-textarea-gap-scale, var(--gap-scale)));
   width: 100%;
 }
 .textarea-count {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--lmn-textarea-fg-subtle, var(--fg-subtle));
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -22,7 +22,7 @@
   justify-content: center;
   width: 18px;
   height: 18px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--lmn-textarea-fg-subtle, var(--fg-subtle));
   background: transparent;
   cursor: pointer;
@@ -36,19 +36,28 @@
 .textarea {
   width: 100%;
   min-height: 96px;
-  padding: 12px 14px;
+  padding: var(--lmn-textarea-padding, var(--lmn-textarea-padding-y, calc(12px * var(--lmn-textarea-spacing-scale, var(--spacing-scale)) * var(--lmn-textarea-padding-scale, var(--padding-scale)))) var(--lmn-textarea-padding-x, calc(14px * var(--lmn-textarea-spacing-scale, var(--spacing-scale)) * var(--lmn-textarea-padding-scale, var(--padding-scale)))));
   border: none;
   border-radius: var(--r-md);
   background: var(--lmn-textarea-bg, var(--bg));
   box-shadow: var(--lmn-textarea-neu-shadow-inset, var(--neu-shadow-inset));
   color: var(--lmn-textarea-fg, var(--fg));
-  font-size: 13px;
+  font-size: var(--fs-md);
   font-family: inherit;
   line-height: 1.55;
   resize: vertical;
   outline: none;
   transition: box-shadow var(--dur) var(--ease);
 }
-.textarea:focus { box-shadow: var(--lmn-textarea-neu-shadow-inset, var(--neu-shadow-inset)), 0 0 0 2px var(--lmn-textarea-accent-glow, var(--accent-glow)); }
+.textarea:focus { box-shadow: var(--lmn-textarea-neu-shadow-inset, var(--neu-shadow-inset)), var(--lmn-textarea-focus-ring, var(--focus-ring)); }
 .textarea.invalid { box-shadow: var(--lmn-textarea-neu-shadow-inset, var(--neu-shadow-inset)), 0 0 0 2px color-mix(in oklch, var(--lmn-textarea-danger, var(--danger)) 30%, transparent); }
 .textarea::placeholder { color: var(--lmn-textarea-fg-subtle, var(--fg-subtle)); }
+
+/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
+.textarea-clear:focus-visible { outline: 2px solid var(--lmn-textarea-accent, var(--accent)); outline-offset: 2px; }
+
+/* 禁用通过语义颜色和浅阴影表达，保留内容不透明度。 */
+.textarea:disabled { color: var(--lmn-textarea-disabled-fg, var(--disabled-fg)); background: var(--lmn-textarea-disabled-bg, var(--disabled-bg)); box-shadow: var(--lmn-textarea-disabled-shadow, var(--disabled-shadow)); cursor: not-allowed; }
+
+.textarea.sm { font-size: var(--fs-sm); padding: var(--lmn-textarea-padding, var(--lmn-textarea-padding-y, calc(var(--gap-2) * var(--lmn-textarea-spacing-scale, var(--spacing-scale)) * var(--lmn-textarea-padding-scale, var(--padding-scale)))) var(--lmn-textarea-padding-x, calc(var(--gap-2) * var(--lmn-textarea-spacing-scale, var(--spacing-scale)) * var(--lmn-textarea-padding-scale, var(--padding-scale))))); }
+.textarea.lg { font-size: var(--fs-lg); padding: var(--lmn-textarea-padding, var(--lmn-textarea-padding-y, calc(var(--gap-4) * var(--lmn-textarea-spacing-scale, var(--spacing-scale)) * var(--lmn-textarea-padding-scale, var(--padding-scale)))) var(--lmn-textarea-padding-x, calc(var(--gap-4) * var(--lmn-textarea-spacing-scale, var(--spacing-scale)) * var(--lmn-textarea-padding-scale, var(--padding-scale))))); }

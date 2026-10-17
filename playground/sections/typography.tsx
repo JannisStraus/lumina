@@ -29,7 +29,7 @@ const SectionTypography: React.FC<SectionCtx> = () => {
           code: `<Typography>
   <Typography.Title level={2}>Lumina 排版</Typography.Title>
   <Typography.Paragraph>...</Typography.Paragraph>
-  <Typography.Text type="secondary">次要文字</Typography.Text>
+  <Typography.Text tone="secondary">次要文字</Typography.Text>
   <Typography.Link href="..." external>外部链接</Typography.Link>
 </Typography>`,
           render: () => (
@@ -38,7 +38,7 @@ const SectionTypography: React.FC<SectionCtx> = () => {
               <Typography.Paragraph>
                 Typography 提供语义化的标题、段落、行内文字与链接，统一继承 Lumina 的拟态令牌。
               </Typography.Paragraph>
-              <Typography.Text type="secondary">次要文字 · secondary</Typography.Text>{" · "}
+              <Typography.Text tone="secondary">次要文字 · secondary</Typography.Text>{" · "}
               <Typography.Link href="https://www.npmjs.com/package/@fangxinyan/lumina" target="_blank" external>
                 npm 包页面
               </Typography.Link>
@@ -63,14 +63,14 @@ const SectionTypography: React.FC<SectionCtx> = () => {
         {
           id: "type",
           title: "语义色",
-          code: `<Typography.Text type="success">...</Typography.Text>`,
+          code: `<Typography.Text tone="success">...</Typography.Text>`,
           render: () => (
             <Row>
               <Typography.Text>default</Typography.Text>
-              <Typography.Text type="secondary">secondary</Typography.Text>
-              <Typography.Text type="success">success</Typography.Text>
-              <Typography.Text type="warning">warning</Typography.Text>
-              <Typography.Text type="danger">danger</Typography.Text>
+              <Typography.Text tone="secondary">secondary</Typography.Text>
+              <Typography.Text tone="success">success</Typography.Text>
+              <Typography.Text tone="warning">warning</Typography.Text>
+              <Typography.Text tone="danger">danger</Typography.Text>
               <Typography.Text disabled>disabled</Typography.Text>
             </Row>
           ),
@@ -160,13 +160,14 @@ const SectionTypography: React.FC<SectionCtx> = () => {
         {
           title: "Typography.Title",
           rows: [
+          {"prop":"type","description":"已弃用的 tone 别名；两者同时传入时 tone 优先","type":"TypographyType"},
             { prop: "level", description: "标题级别", type: "1 | 2 | 3 | 4 | 5", default: "1" },
           ],
         },
         {
           title: "通用 Props (Title / Text / Paragraph / Link)",
           rows: [
-            { prop: "type", description: "语义色", type: `"secondary" | "success" | "warning" | "danger"` },
+            { prop: "tone", description: "语义色", type: `"secondary" | "success" | "warning" | "danger"` },
             { prop: "disabled", description: "禁用态", type: "boolean", default: "false" },
             {
               prop: "mark / code / keyboard / underline / delete / strong / italic",

@@ -2,6 +2,7 @@ import "../../styles/tokens.css";
 import "../../styles/shared.css";
 import "./Collapse.css";
 import * as React from "react";
+import { warnDeprecated } from "../../utils/deprecation";
 import { Icon } from "../Icon";
 import { withComponentTheme, type ComponentThemeProps } from "../Theme/ComponentTheme";
 
@@ -31,7 +32,8 @@ export interface CollapseProps
   defaultActiveKey?: string | string[];
   onChange?: (keys: string[]) => void;
   ghost?: boolean;
-  size?: "small" | "middle" | "large";
+  /** 推荐 sm / md / lg；small / middle / large 是兼容别名。 */
+  size?: "sm" | "md" | "lg" | "small" | "middle" | "large";
   className?: string;
 }
 
@@ -96,10 +98,12 @@ const CollapseBase = React.forwardRef<HTMLDivElement, CollapseProps>(({
   defaultActiveKey,
   onChange,
   ghost = false,
-  size = "middle",
+  size = "md",
   className = "",
   ...rest
 }, ref) => {
+  const resolvedSize = size === "small" ? "sm" : size === "large" ? "lg" : size === "middle" ? "md" : size;
+  if (resolvedSize !== size) warnDeprecated("Collapse", `size=${size}`, `size=${resolvedSize}`);
   const baseId = React.useId();
   const singleOpen = accordion || !multiple;
   const [inner, setInner] = React.useState<string[]>(() => normalizeKeys(defaultActiveKey, singleOpen));
@@ -124,7 +128,7 @@ const CollapseBase = React.forwardRef<HTMLDivElement, CollapseProps>(({
   return (
     <div
       ref={ref}
-      className={`collapse ${ghost ? "ghost" : ""} ${size} ${className}`}
+      className={`collapse ${ghost ? "ghost" : ""} ${resolvedSize} ${className}`}
       {...rest}
     >
       {items.map((it, index) => {

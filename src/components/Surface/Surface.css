@@ -22,10 +22,10 @@
 .surface.bordered { border: 1px solid var(--lmn-surface-border, var(--border)); }
 
 .surface.pad-none { padding: 0; }
-.surface.pad-sm { padding: var(--gap-3); }
-.surface.pad-md { padding: var(--gap-5); }
-.surface.pad-lg { padding: var(--gap-8); }
-.surface.pad-xl { padding: var(--gap-10); }
+.surface.pad-sm { padding: var(--lmn-surface-padding, var(--lmn-surface-padding-y, calc(var(--gap-3) * var(--lmn-surface-spacing-scale, var(--spacing-scale)) * var(--lmn-surface-padding-scale, var(--padding-scale)))) var(--lmn-surface-padding-x, calc(var(--gap-3) * var(--lmn-surface-spacing-scale, var(--spacing-scale)) * var(--lmn-surface-padding-scale, var(--padding-scale))))); }
+.surface.pad-md { padding: var(--lmn-surface-padding, var(--lmn-surface-padding-y, calc(var(--gap-5) * var(--lmn-surface-spacing-scale, var(--spacing-scale)) * var(--lmn-surface-padding-scale, var(--padding-scale)))) var(--lmn-surface-padding-x, calc(var(--gap-5) * var(--lmn-surface-spacing-scale, var(--spacing-scale)) * var(--lmn-surface-padding-scale, var(--padding-scale))))); }
+.surface.pad-lg { padding: var(--lmn-surface-padding, var(--lmn-surface-padding-y, calc(var(--gap-8) * var(--lmn-surface-spacing-scale, var(--spacing-scale)) * var(--lmn-surface-padding-scale, var(--padding-scale)))) var(--lmn-surface-padding-x, calc(var(--gap-8) * var(--lmn-surface-spacing-scale, var(--spacing-scale)) * var(--lmn-surface-padding-scale, var(--padding-scale))))); }
+.surface.pad-xl { padding: var(--lmn-surface-padding, var(--lmn-surface-padding-y, calc(var(--gap-10) * var(--lmn-surface-spacing-scale, var(--spacing-scale)) * var(--lmn-surface-padding-scale, var(--padding-scale)))) var(--lmn-surface-padding-x, calc(var(--gap-10) * var(--lmn-surface-spacing-scale, var(--spacing-scale)) * var(--lmn-surface-padding-scale, var(--padding-scale))))); }
 
 .surface.radius-none { border-radius: 0; }
 .surface.radius-sm { border-radius: var(--r-sm); }

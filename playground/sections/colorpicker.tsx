@@ -23,6 +23,7 @@ const SectionColorPicker: React.FC<SectionCtx> = () => {
         </>
       }
       demos={[
+      { id: "invalid-state", title: "校验错误", code: "<ColorPicker invalid aria-label=\"校验错误颜色\" />", render: () => (<ColorPicker invalid aria-label="校验错误颜色" />) },
         {
           id: "basic",
           title: "基础用法",
@@ -121,6 +122,7 @@ const SectionColorPicker: React.FC<SectionCtx> = () => {
         {
           title: "ColorPicker",
           rows: [
+          { prop: "invalid", description: "错误态，同时输出 aria-invalid；显式 ARIA 属性优先", type: "boolean", default: "false" },
             { prop: "value / defaultValue", description: "十六进制颜色", type: "string", default: `"#845ef7"` },
             { prop: "onChange", description: "每次变化触发(拖拽 / 输入 / 预设点击)", type: "(hex: string) => void" },
             { prop: "onChangeComplete", description: "拖拽/输入结束触发", type: "(hex: string) => void" },

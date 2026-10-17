@@ -9,6 +9,7 @@ const SectionRadio: React.FC<SectionCtx> = () => {
     <DocPage
       whenToUse={<p>在多个互斥的选项中进行单项选择。</p>}
       demos={[
+      { id: "invalid-state", title: "校验错误", code: "<Radio.Group invalid options={[{value:\"a\",label:\"校验错误\"}]} />", render: () => (<Radio.Group invalid options={[{value:"a",label:"校验错误"}]} />) },
         {
           id: "basic",
           title: "基础用法",
@@ -119,6 +120,7 @@ const SectionRadio: React.FC<SectionCtx> = () => {
         {
           title: "Radio",
           rows: [
+          { prop: "invalid", description: "错误态，同时输出 aria-invalid；显式 ARIA 属性优先", type: "boolean", default: "false" },
             { prop: "checked / defaultChecked", description: "受控/初始选中", type: "boolean" },
             { prop: "onChange", description: "变更", type: "(checked: boolean) => void" },
             { prop: "label", description: "标签", type: "ReactNode" },

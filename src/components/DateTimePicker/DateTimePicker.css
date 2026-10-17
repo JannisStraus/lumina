@@ -7,7 +7,6 @@
 }
 
 .date-time-picker.disabled {
-  opacity: 0.55;
   pointer-events: none;
 }
 
@@ -25,21 +24,20 @@
 
 .date-time-picker-panel {
   position: fixed;
-  z-index: 1000;
+  z-index: var(--z-dropdown);
   width: 476px;
-  padding: var(--gap-2) var(--gap-3);
+  padding: var(--lmn-date-time-picker-padding, var(--lmn-date-time-picker-padding-y, calc(var(--gap-2) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale)))) var(--lmn-date-time-picker-padding-x, calc(var(--gap-3) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale)))));
   border-radius: var(--r-md);
   background: var(--lmn-date-time-picker-bg, var(--bg));
   box-shadow:
-    0 calc(var(--lmn-date-time-picker-shadow-offset, var(--shadow-offset)) * 1.1) calc(var(--lmn-date-time-picker-shadow-blur, var(--shadow-blur)) * 1.3) color-mix(in oklch, var(--lmn-date-time-picker-shadow-dark, var(--shadow-dark)) 72%, transparent),
-    inset 0 0 0 1px var(--lmn-date-time-picker-divider, var(--divider));
+    0 calc(var(--lmn-date-time-picker-shadow-offset, var(--shadow-offset)) * 1.1) calc(var(--lmn-date-time-picker-shadow-blur, var(--shadow-blur)) * 1.3) color-mix(in oklch, var(--lmn-date-time-picker-shadow-dark, var(--shadow-dark)) 72%, transparent), inset 0 0 0 1px var(--lmn-date-time-picker-divider, var(--divider));
   animation: menuIn var(--dur) var(--ease);
 }
 
 .date-time-picker-body {
   display: grid;
   grid-template-columns: 272px minmax(0, 168px);
-  gap: var(--gap-3);
+  gap: calc(var(--gap-3) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-gap-scale, var(--gap-scale)));
   align-items: start;
 }
 
@@ -51,33 +49,33 @@
 }
 
 .date-time-picker-panel .calendar-head {
-  padding: 0 0 var(--gap-1);
+  padding: 0 0 calc(var(--gap-1) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale)));
 }
 
 .date-time-picker-panel .calendar-title {
-  padding: var(--gap-1) var(--gap-2);
+  padding: calc(var(--gap-1) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale))) calc(var(--gap-2) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale)));
   font-size: var(--fs-sm);
 }
 
 .date-time-picker-panel .calendar-title-part {
-  padding: var(--gap-1) 6px;
+  padding: calc(var(--gap-1) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale))) calc(6px * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale)));
   font-size: var(--fs-sm);
 }
 
 .date-time-picker-panel .calendar-grid {
-  gap: 1px;
+  gap: calc(1px * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-gap-scale, var(--gap-scale)));
   min-height: 222px;
 }
 
 .date-time-picker-panel .calendar-dow {
-  padding: var(--gap-1) 0;
+  padding: calc(var(--gap-1) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale))) 0;
 }
 
 .date-time-picker-panel .calendar-cell {
   aspect-ratio: auto;
   height: 32px;
   font-size: var(--fs-xs);
-  border-radius: 7px;
+  border-radius: var(--r-xs);
 }
 
 .date-time-picker-panel .calendar-cell.today::after {
@@ -86,7 +84,7 @@
 
 .date-time-picker-panel .calendar-select-grid {
   min-height: 222px;
-  gap: var(--gap-1);
+  gap: calc(var(--gap-1) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-gap-scale, var(--gap-scale)));
 }
 
 .date-time-picker-panel .calendar-select-option {
@@ -101,7 +99,7 @@
 .date-time-picker-time-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 8px;
+  padding: calc(8px * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale)));
   border-radius: var(--r-sm);
   background: var(--lmn-date-time-picker-bg, var(--bg));
   box-shadow: inset 0 0 0 1px var(--lmn-date-time-picker-divider, var(--divider));
@@ -132,10 +130,10 @@
 .date-time-picker-time-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: calc(4px * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-gap-scale, var(--gap-scale)));
   height: 220px;
   overflow-y: auto;
-  padding: calc((220px - 28px) / 2) 5px;
+  padding: calc(calc((220px - 28px) / 2) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale))) calc(5px * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale)));
   scroll-padding: calc((220px - 28px) / 2) 0;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 20px, black calc(100% - 20px), transparent 100%);
@@ -152,7 +150,7 @@
   width: 100%;
   height: 28px;
   border: none;
-  border-radius: 7px;
+  border-radius: var(--r-xs);
   background: transparent;
   color: var(--lmn-date-time-picker-fg, var(--fg));
   cursor: pointer;
@@ -178,15 +176,14 @@
 .date-time-picker-time-option:disabled {
   color: var(--lmn-date-time-picker-fg-subtle, var(--fg-subtle));
   cursor: not-allowed;
-  opacity: 0.45;
 }
 
 .date-time-picker-footer {
   display: flex;
   align-items: center;
-  gap: var(--gap-2);
-  margin-top: var(--gap-2);
-  padding-top: var(--gap-2);
+  gap: calc(var(--gap-2) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-gap-scale, var(--gap-scale)));
+  margin-top: calc(var(--gap-2) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-margin-scale, var(--margin-scale)));
+  padding-top: calc(var(--gap-2) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale)));
   border-top: 1px solid var(--lmn-date-time-picker-divider, var(--divider));
 }
 
@@ -209,7 +206,7 @@
   }
 
   .date-time-picker-time {
-    margin-top: var(--gap-3);
+    margin-top: calc(var(--gap-3) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-margin-scale, var(--margin-scale)));
   }
 
   .date-time-picker-time-columns {
@@ -218,7 +215,12 @@
 
   .date-time-picker-time-list {
     height: 118px;
-    padding: calc((118px - 28px) / 2) 8px;
+    padding: calc(calc((118px - 28px) / 2) * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale))) calc(8px * var(--lmn-date-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-time-picker-padding-scale, var(--padding-scale)));
     scroll-padding: calc((118px - 28px) / 2) 0;
   }
 }
+
+/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
+.date-time-picker-panel button:focus-visible { outline: 2px solid var(--lmn-date-time-picker-accent, var(--accent)); outline-offset: 2px; }
+
+.date-time-picker.open .input-wrap { box-shadow: var(--lmn-date-time-picker-neu-shadow-inset-strong, var(--neu-shadow-inset-strong)), var(--lmn-date-time-picker-focus-ring, var(--focus-ring)); }

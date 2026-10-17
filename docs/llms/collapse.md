@@ -10,6 +10,14 @@ import { Collapse } from "@fangxinyan/lumina";
 
 ## 示例
 
+### 统一尺寸与状态
+
+统一尺寸与主题变量，实例样式仍优先。
+
+```tsx
+<Collapse size="sm" items={[{key:"a",label:"小号",children:"内容"}]}/><Collapse size="md" items={[{key:"a",label:"中号",children:"内容"}]}/>
+```
+
 ### 基础
 
 ```tsx
@@ -68,7 +76,7 @@ collapsible="disabled" 会禁用所有项的展开交互。
 | collapsible | `"header" | "icon" | "disabled"` | `"header"` | 展开触发区域 |
 | activeKey / defaultActiveKey | `string | string[]` | — | 受控/初始展开；单开模式会归一为至多一项 |
 | ghost | `boolean` | `false` | 无外框/阴影的轻量样式 |
-| size | `"small" | "middle" | "large"` | `"middle"` | 尺寸 |
+| size | `"sm" | "md" | "lg" | "small" | "middle" | "large"` | `"md"` | 尺寸 |
 | onChange | `(keys: string[]) => void` | — | 展开变更；单开模式仍统一返回长度不超过 1 的数组 |
 
 

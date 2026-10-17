@@ -5,8 +5,9 @@ import { Row } from "./_shared";
 import { defineSection, type SectionCtx } from "./_types";
 
 const buttonApi: ApiRow[] = [
-  { prop: "variant", description: "按钮风格", type: `"default" | "primary" | "ghost" | "danger"`, default: `"default"` },
-  { prop: "size", description: "按钮尺寸", type: `"sm" | "md" | "lg"`, default: `"md"` },
+  { prop: "variant", description: "按钮风格", type: `"default" | "primary" | "soft" | "ghost" | "danger"`, default: `"default"` },
+  { prop: "size", description: "按钮尺寸", type: `"xs" | "sm" | "md" | "lg"`, default: `"md"` },
+  { prop: "theme.tokens.paddingX / paddingY / gap", description: "精确设置水平内边距、垂直内边距与图文间隔；覆盖全局倍率。也可用 padding 简写覆盖两轴，实例 style 优先；图标按钮保持方形", type: "CSS length" },
   { prop: "icon", description: "前置图标,可传内置图标名或自定义节点", type: "IconName | ReactNode" },
   { prop: "trailingIcon", description: "后置图标,可传内置图标名或自定义节点", type: "IconName | ReactNode" },
   { prop: "iconOnly", description: "渲染为纯图标方形按钮", type: "boolean", default: "自动" },
@@ -20,8 +21,8 @@ const buttonApi: ApiRow[] = [
 const iconButtonApi: ApiRow[] = [
   { prop: "icon", description: "按钮图标,可传内置图标名或自定义节点", type: "IconName | ReactNode", required: true },
   { prop: "tip", description: "原生悬浮提示,也会作为缺省 aria-label", type: "string" },
-  { prop: "variant", description: "按钮风格", type: `"default" | "primary" | "ghost" | "danger"`, default: `"default"` },
-  { prop: "size", description: "按钮尺寸", type: `"sm" | "md" | "lg"`, default: `"md"` },
+  { prop: "variant", description: "按钮风格", type: `"default" | "primary" | "soft" | "ghost" | "danger"`, default: `"default"` },
+  { prop: "size", description: "按钮尺寸", type: `"xs" | "sm" | "md" | "lg"`, default: `"md"` },
   { prop: "loading", description: "加载态", type: "boolean", default: "false" },
   { prop: "disabled", description: "禁用", type: "boolean", default: "false" },
 ];
@@ -40,6 +41,7 @@ const SectionButton: React.FC<SectionCtx> = () => {
     />
   );
   const demos: DocDemoSpec[] = [
+      { id: "unified-contract", title: "实色主按钮与柔和变体", description: "primary 为实色强调底，soft 保留原先的柔和强调效果；xs 适合行内操作。", code: "<Button size=\"xs\">XS</Button><Button variant=\"primary\">主操作</Button><Button variant=\"soft\">柔和强调</Button>", render: () => (<Row><Button size="xs">XS</Button><Button variant="primary">主操作</Button><Button variant="soft">柔和强调</Button></Row>) },
     {
       id: "basic",
       title: "基础按钮",

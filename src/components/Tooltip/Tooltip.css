@@ -9,13 +9,13 @@
   box-sizing: border-box;
   background: var(--lmn-tooltip-bg-sunken, var(--bg-sunken));
   color: var(--lmn-tooltip-fg, var(--fg));
-  padding: 6px 10px;
+  padding: var(--lmn-tooltip-padding, var(--lmn-tooltip-padding-y, calc(6px * var(--lmn-tooltip-spacing-scale, var(--spacing-scale)) * var(--lmn-tooltip-padding-scale, var(--padding-scale)))) var(--lmn-tooltip-padding-x, calc(10px * var(--lmn-tooltip-spacing-scale, var(--spacing-scale)) * var(--lmn-tooltip-padding-scale, var(--padding-scale)))));
   border-radius: var(--r-sm);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 500;
   white-space: nowrap;
   box-shadow: var(--lmn-tooltip-neu-shadow-control, var(--neu-shadow-control));
   pointer-events: auto;
   animation: fadeIn var(--dur) var(--ease);
-  z-index: 1000;
+  z-index: var(--z-dropdown);
 }

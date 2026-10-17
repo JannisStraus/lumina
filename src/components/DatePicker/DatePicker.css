@@ -7,7 +7,6 @@
 }
 
 .date-picker.disabled {
-  opacity: 0.55;
   pointer-events: none;
 }
 
@@ -25,9 +24,9 @@
 
 .date-picker-panel {
   position: fixed;
-  z-index: 1000;
+  z-index: var(--z-dropdown);
   width: 344px;
-  padding: var(--gap-3);
+  padding: var(--lmn-date-picker-padding, var(--lmn-date-picker-padding-y, calc(var(--gap-3) * var(--lmn-date-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-picker-padding-scale, var(--padding-scale)))) var(--lmn-date-picker-padding-x, calc(var(--gap-3) * var(--lmn-date-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-picker-padding-scale, var(--padding-scale)))));
   border-radius: var(--r-md);
   background: var(--lmn-date-picker-bg, var(--bg));
   box-shadow: var(--lmn-date-picker-neu-shadow-float, var(--neu-shadow-float));
@@ -42,15 +41,15 @@
 }
 
 .date-picker-panel .calendar-head {
-  padding: 0 0 var(--gap-3);
+  padding: 0 0 calc(var(--gap-3) * var(--lmn-date-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-picker-padding-scale, var(--padding-scale)));
 }
 
 .date-picker-footer {
   display: flex;
   align-items: center;
-  gap: var(--gap-2);
-  margin-top: var(--gap-3);
-  padding-top: var(--gap-3);
+  gap: calc(var(--gap-2) * var(--lmn-date-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-picker-gap-scale, var(--gap-scale)));
+  margin-top: calc(var(--gap-3) * var(--lmn-date-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-picker-margin-scale, var(--margin-scale)));
+  padding-top: calc(var(--gap-3) * var(--lmn-date-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-date-picker-padding-scale, var(--padding-scale)));
   border-top: 1px solid var(--lmn-date-picker-divider, var(--divider));
 }
 
@@ -58,3 +57,8 @@
   flex: 1;
   min-width: 0;
 }
+
+/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
+.date-picker-panel button:focus-visible { outline: 2px solid var(--lmn-date-picker-accent, var(--accent)); outline-offset: 2px; }
+
+.date-picker.open .input-wrap { box-shadow: var(--lmn-date-picker-neu-shadow-inset-strong, var(--neu-shadow-inset-strong)), var(--lmn-date-picker-focus-ring, var(--focus-ring)); }

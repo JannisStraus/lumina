@@ -16,6 +16,8 @@ export interface PaginationProps
     ComponentThemeProps {
   /** Total number of items. */
   total: number;
+  /** 分页按钮与跳页控件的尺寸，默认 sm。 */
+  size?: "sm" | "md" | "lg";
   /** Items per page. */
   pageSize?: number;
   /** Current page (1-indexed). */
@@ -50,6 +52,7 @@ const clampPage = (value: number, pages: number): number =>
 /** `Pagination` — page number controls. */
 const PaginationBase = React.forwardRef<HTMLDivElement, PaginationProps>(({
   total,
+  size = "sm",
   pageSize = 10,
   page,
   defaultPage = 1,
@@ -113,7 +116,7 @@ const PaginationBase = React.forwardRef<HTMLDivElement, PaginationProps>(({
   };
 
   return (
-    <div ref={ref} className={`pagination ${className}`} role="navigation" aria-label="分页" {...rest}>
+    <div ref={ref} className={`pagination ${size} ${className}`} role="navigation" aria-label="分页" {...rest}>
       <InternalComponentThemePart components={["Select", "Input"]}>
         <span className="pg-info">
           共 {normalizedTotal} 条 · 第 {cur} / {pages} 页
@@ -157,7 +160,7 @@ const PaginationBase = React.forwardRef<HTMLDivElement, PaginationProps>(({
           <div className="pg-size-changer">
             <Select<number>
               value={normalizedPageSize}
-              size="sm"
+              size={size}
               options={pageSizeOptions.map((n) => ({ value: n, label: `${n} 条/页` }))}
               onChange={handleSizeChange}
             />
@@ -167,7 +170,7 @@ const PaginationBase = React.forwardRef<HTMLDivElement, PaginationProps>(({
           <label className="pg-jumper">
             <span className="pg-jumper-label">跳至</span>
             <Input
-              size="sm"
+              size={size}
               inputMode="numeric"
               className="pg-jumper-input"
               value={jumpDraft}

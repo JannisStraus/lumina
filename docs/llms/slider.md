@@ -10,6 +10,14 @@ import { Slider } from "@fangxinyan/lumina";
 
 ## 示例
 
+### 统一尺寸与状态
+
+统一尺寸与主题变量，实例样式仍优先。
+
+```tsx
+<Slider size="sm" defaultValue={30} ariaLabel="小号" /><Slider size="md" invalid defaultValue={50} ariaLabel="校验错误" />
+```
+
 ### 基础用法
 
 ```tsx
@@ -69,6 +77,8 @@ marks 配合 colors 可直观表达冷暖等语义。
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
+| invalid | `boolean` | `false` | 显示校验错误并向实际交互控件输出 aria-invalid；显式 aria-invalid 优先 |
+| size | `"sm" | "md" | "lg"` | `"md"` | 统一尺寸阶梯 |
 | value / defaultValue | `number | [number, number]` | — | 受控/初始;range 模式下为 [number, number] |
 | onChange | `(value) => void` | — | 变更回调,range 模式返回元组 |
 | min / max / step | `number` | — | 区间与步进;非法边界或非正步长会安全归一化 |

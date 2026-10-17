@@ -8,13 +8,13 @@
 .cascader-trigger {
   width: 100%;
   height: var(--ctrl-h);
-  padding: 0 36px 0 var(--ctrl-pad-x);
+  padding: var(--lmn-cascader-padding, var(--lmn-cascader-padding-y, 0) max(28px, calc(18px + var(--lmn-cascader-padding-x, calc(var(--cascader-pad-x, var(--ctrl-pad-x)) * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)))))) var(--lmn-cascader-padding-y, 0) var(--lmn-cascader-padding-x, calc(var(--cascader-pad-x, var(--ctrl-pad-x)) * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)))));
   border-radius: var(--r-md);
   background: var(--lmn-cascader-bg, var(--bg));
-  box-shadow: var(--lmn-cascader-neu-shadow-control, var(--neu-shadow-control));
+  box-shadow: var(--lmn-cascader-neu-shadow-inset, var(--neu-shadow-inset));
   display: inline-flex;
   align-items: center;
-  font-size: 13px;
+  font-size: var(--fs-md);
   font-family: inherit;
   cursor: pointer;
   position: relative;
@@ -38,26 +38,26 @@
   transform: translateY(-50%);
   width: 20px;
   height: 20px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--lmn-cascader-bg, var(--bg));
   box-shadow: var(--lmn-cascader-neu-shadow-control, var(--neu-shadow-control));
   display: inline-grid;
   place-items: center;
   color: var(--lmn-cascader-fg-subtle, var(--fg-subtle));
   opacity: 0;
-  transition: all var(--dur-fast) var(--ease);
+  transition: box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 .cascader:hover .cascader-clear { opacity: 1; }
 .cascader-clear:hover { color: var(--lmn-cascader-accent-ink, var(--accent-ink)); box-shadow: var(--lmn-cascader-neu-shadow-inset, var(--neu-shadow-inset)); }
 .cascader-panel {
-  z-index: 1000;
+  z-index: var(--z-dropdown);
   display: flex;
   background: var(--lmn-cascader-bg, var(--bg));
   border-radius: var(--r-md);
   box-shadow: var(--lmn-cascader-neu-shadow-float, var(--neu-shadow-float));
-  padding: 6px;
+  padding: var(--lmn-cascader-padding, var(--lmn-cascader-padding-y, calc(6px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)))) var(--lmn-cascader-padding-x, calc(6px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)))));
   animation: menuIn var(--dur) var(--ease);
-  gap: 4px;
+  gap: var(--lmn-cascader-gap, calc(4px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-gap-scale, var(--gap-scale))));
   max-width: calc(100vw - 16px);
   overflow-x: auto;
 }
@@ -67,30 +67,30 @@
 }
 .cascader-columns {
   display: flex;
-  gap: 4px;
+  gap: calc(4px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-gap-scale, var(--gap-scale)));
 }
 .cascader-search {
-  padding: 4px 2px 8px;
+  padding: calc(4px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale))) calc(2px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale))) calc(8px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)));
   border-bottom: 1px solid var(--lmn-cascader-divider, var(--divider));
 }
 .cascader-search-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: calc(4px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-gap-scale, var(--gap-scale)));
   max-height: var(--cascader-list-height, 280px);
   overflow-y: auto;
-  padding: 4px;
+  padding: calc(4px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)));
 }
 .cascader-search-item {
   border: none;
   background: transparent;
   color: var(--lmn-cascader-fg, var(--fg));
   border-radius: var(--r-sm);
-  padding: 8px 10px;
+  padding: calc(8px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale))) calc(10px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)));
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: calc(6px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-gap-scale, var(--gap-scale)));
+  font-size: var(--fs-md);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -102,33 +102,33 @@
 }
 .cascader-path-sep { color: var(--lmn-cascader-fg-subtle, var(--fg-subtle)); }
 .cascader-empty {
-  padding: 24px 12px;
+  padding: calc(24px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale))) calc(12px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)));
   text-align: center;
   color: var(--lmn-cascader-fg-muted, var(--fg-muted));
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 .cascader-col {
   min-width: 160px;
   max-height: var(--cascader-list-height, 280px);
   overflow-y: auto;
-  padding: 4px;
+  padding: calc(4px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)));
   border-radius: var(--r-sm);
 }
 .cascader-col + .cascader-col {
   border-left: 1px solid var(--lmn-cascader-divider, var(--divider));
-  margin-left: 2px;
-  padding-left: 6px;
+  margin-left: calc(2px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-margin-scale, var(--margin-scale)));
+  padding-left: calc(6px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)));
 }
 .cascader-item {
-  padding: 8px 10px;
+  padding: var(--lmn-cascader-item-padding, var(--lmn-cascader-item-padding-y, calc(8px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)))) var(--lmn-cascader-item-padding-x, calc(10px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-padding-scale, var(--padding-scale)))));
   border-radius: var(--r-sm);
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--lmn-cascader-fg, var(--fg));
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
-  transition: all var(--dur-fast) var(--ease);
+  gap: var(--lmn-cascader-gap, calc(8px * var(--lmn-cascader-spacing-scale, var(--spacing-scale)) * var(--lmn-cascader-gap-scale, var(--gap-scale))));
+  transition: box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   border: none;
   background: transparent;
   font-family: inherit;
@@ -166,3 +166,22 @@
 }
 .cascader-item .chev { margin-left: auto; color: var(--lmn-cascader-fg-subtle, var(--fg-subtle)); display: inline-flex; }
 .cascader-item.active .chev { color: var(--lmn-cascader-accent, var(--accent)); }
+
+/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
+.cascader-trigger:focus-visible,
+.cascader-clear:focus-visible,
+.cascader-menu button:focus-visible { outline: 2px solid var(--lmn-cascader-accent, var(--accent)); outline-offset: 2px; }
+
+/* 禁用通过语义颜色和浅阴影表达，保留内容不透明度。 */
+.cascader.disabled .cascader-trigger, .cascader-trigger:disabled, .cascader-menu-item:disabled { color: var(--lmn-cascader-disabled-fg, var(--disabled-fg)); background: var(--lmn-cascader-disabled-bg, var(--disabled-bg)); box-shadow: var(--lmn-cascader-disabled-shadow, var(--disabled-shadow)); cursor: not-allowed; }
+
+.cascader.open .cascader-trigger { box-shadow: var(--lmn-cascader-neu-shadow-inset-strong, var(--neu-shadow-inset-strong)), var(--lmn-cascader-focus-ring, var(--focus-ring)); }
+
+.cascader.sm .cascader-trigger { height: var(--ctrl-h-sm); font-size: var(--fs-sm); border-radius: var(--r-sm); }
+.cascader.lg .cascader-trigger { height: var(--ctrl-h-lg); font-size: var(--fs-lg); border-radius: var(--r-lg); }
+.cascader.invalid .cascader-trigger { box-shadow: var(--lmn-cascader-neu-shadow-inset, var(--neu-shadow-inset)), 0 0 0 2px var(--lmn-cascader-danger, var(--danger)); }
+.cascader-item:disabled { color: var(--lmn-cascader-disabled-fg, var(--disabled-fg)); }
+.cascader-item:focus-visible, .cascader-search-item:focus-visible { outline: 2px solid var(--lmn-cascader-accent, var(--accent)); outline-offset: -2px; }
+
+.cascader.sm { --cascader-pad-x: var(--ctrl-pad-x-sm); }
+.cascader.lg { --cascader-pad-x: var(--ctrl-pad-x-lg); }

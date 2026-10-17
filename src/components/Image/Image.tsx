@@ -6,6 +6,7 @@ import ReactDOM from "react-dom";
 import { Button, IconButton } from "../Button";
 import { Icon } from "../Icon";
 import { usePortalContainer } from "../../utils/portal";
+import { SPACING_TOKEN_KEYS } from "../Theme/spacing";
 import { OverlayZIndexProvider, useOverlayLayer, useOverlayZIndex } from "../../utils/overlayStack";
 import {
   InternalComponentThemePart,
@@ -87,6 +88,7 @@ const IMAGE_MIME_BY_EXT: Record<string, string> = {
 };
 const PREVIEW_THEME_ATTRS = ["data-theme", "data-theme-mode", "data-accent", "data-density"] as const;
 const PREVIEW_THEME_VARS = [
+  ...SPACING_TOKEN_KEYS.map((key) => `--${key}` as const),
   "--bg",
   "--bg-raised",
   "--fg",
@@ -789,13 +791,14 @@ export interface ImageGridProps
   className?: string;
 }
 
-/** `ImageGrid` — auto-fit grid of `Image` items. */
+/** 自动适应列宽的图片网格；默认间距跟随主题，显式 gap 保持独立。 */
 const ImageGridBase = React.forwardRef<HTMLDivElement, ImageGridProps>(({
   images,
   columns,
   itemHeight = 130,
   minItemWidth = 160,
-  gap = 14,
+  // 显式 gap 保持最高优先级，默认间隔跟随全局及组件留白倍率。
+  gap = "var(--lmn-image-gap, calc(14px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-gap-scale, var(--gap-scale))))",
   imageProps,
   className = "",
   style,

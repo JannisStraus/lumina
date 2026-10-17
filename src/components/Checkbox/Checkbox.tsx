@@ -26,6 +26,8 @@ export interface CheckboxProps
   form?: string;
   /** 是否显示错误态，可由 Form.Item 自动注入。 */
   invalid?: boolean;
+  /** 复选框尺寸，外层高度与同行控件一致。 */
+  size?: "sm" | "md" | "lg";
 }
 
 /** `Checkbox` — binary choice, supports indeterminate state. */
@@ -43,6 +45,7 @@ const CheckboxBase = React.forwardRef<HTMLLabelElement, CheckboxProps>(({
   required,
   form,
   invalid = false,
+  size = "md",
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   "aria-describedby": ariaDescribedBy,
@@ -67,6 +70,7 @@ const CheckboxBase = React.forwardRef<HTMLLabelElement, CheckboxProps>(({
 
   const cls = [
     "checkbox",
+    size,
     value && "checked",
     indeterminate && "indeterminate",
     disabled && "disabled",
@@ -93,7 +97,7 @@ const CheckboxBase = React.forwardRef<HTMLLabelElement, CheckboxProps>(({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
-        aria-invalid={ariaInvalid}
+        aria-invalid={ariaInvalid ?? (invalid || undefined)}
         aria-required={ariaRequired}
         aria-checked={indeterminate ? "mixed" : value}
       />

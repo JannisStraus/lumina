@@ -1,3 +1,4 @@
+import { Row } from "./_shared";
 import * as React from "react";
 import { Tabs } from "lumina";
 import { DocPage } from "../docs";
@@ -30,6 +31,7 @@ const SectionTabs: React.FC<SectionCtx> = () => (
   <DocPage
     whenToUse={<p>同一层级的内容分组,通过标签切换。</p>}
     demos={[
+      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Tabs size=\"sm\" variant=\"segmented\" items={[{key:\"a\",label:\"小号\"},{key:\"b\",label:\"更多\"}]} /><Tabs size=\"md\" items={[{key:\"a\",label:\"中号\"},{key:\"b\",label:\"更多\"}]} />", render: () => (<Row><Tabs size="sm" variant="segmented" items={[{key:"a",label:"小号"},{key:"b",label:"更多"}]} /><Tabs size="md" items={[{key:"a",label:"中号"},{key:"b",label:"更多"}]} /></Row>) },
       {
         id: "basic",
         title: "基础",
@@ -137,6 +139,7 @@ const SectionTabs: React.FC<SectionCtx> = () => (
       {
         title: "Tabs",
         rows: [
+          {"prop":"size","description":"统一尺寸阶梯","type":"\"sm\" | \"md\" | \"lg\"","default":"\"md\""},
           { prop: "items", description: "标签数据", type: "TabItem[]", required: true },
           { prop: "activeKey / defaultActiveKey", description: "受控/初始激活", type: "string" },
           { prop: "onChange", description: "切换", type: "(key: string) => void" },

@@ -15,6 +15,10 @@ export interface SliderBaseProps
   max?: number;
   step?: number;
   disabled?: boolean;
+  /** 滑轨与滑块尺寸。 */
+  size?: "sm" | "md" | "lg";
+  /** 表单错误态，同时输出 aria-invalid。 */
+  invalid?: boolean;
   showValue?: boolean;
   tone?: "accent" | "success" | "warning" | "danger";
   /** Custom gradient colors mapped from min→max. Overrides `tone` for fill & thumb. */
@@ -68,6 +72,9 @@ const SliderBase = React.forwardRef<HTMLDivElement, SliderProps>(
       max: maxProp = 100,
       step: stepProp = 1,
       disabled,
+      size = "md",
+      invalid = false,
+      "aria-invalid": ariaInvalid,
       showValue,
       tone = "accent",
       colors,
@@ -257,7 +264,8 @@ const SliderBase = React.forwardRef<HTMLDivElement, SliderProps>(
       <div
         ref={ref}
         {...rest}
-        className={`slider ${range ? "range" : ""} ${hasGradient ? "gradient" : tone} ${disabled ? "disabled" : ""} ${marks ? "has-marks" : ""} ${className}`}
+        aria-invalid={ariaInvalid ?? (invalid || undefined)}
+        className={`slider ${size} ${invalid ? "invalid" : ""} ${range ? "range" : ""} ${hasGradient ? "gradient" : tone} ${disabled ? "disabled" : ""} ${marks ? "has-marks" : ""} ${className}`}
       >
         <div className="slider-rail">
           <div
@@ -289,6 +297,7 @@ const SliderBase = React.forwardRef<HTMLDivElement, SliderProps>(
                 aria-valuemax={max}
                 aria-valuenow={n}
                 aria-disabled={disabled || undefined}
+                aria-invalid={ariaInvalid ?? (invalid || undefined)}
                 aria-label={Array.isArray(ariaLabel) ? ariaLabel[i] : ariaLabel}
                 onKeyDown={(e) => handleKey(i, e)}
                 onPointerDown={(e) => {

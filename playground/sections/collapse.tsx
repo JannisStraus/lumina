@@ -1,3 +1,4 @@
+import { Row } from "./_shared";
 import * as React from "react";
 import { Collapse } from "lumina";
 import { DocPage } from "../docs";
@@ -7,6 +8,7 @@ const SectionCollapse: React.FC<SectionCtx> = () => (
   <DocPage
     whenToUse={<p>纵向折叠面板,适合 FAQ、设置项分组等场景。关闭面板会从键盘焦点顺序中移除内部控件。</p>}
     demos={[
+      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Collapse size=\"sm\" items={[{key:\"a\",label:\"小号\",children:\"内容\"}]}/><Collapse size=\"md\" items={[{key:\"a\",label:\"中号\",children:\"内容\"}]}/>", render: () => (<Row><Collapse size="sm" items={[{key:"a",label:"小号",children:"内容"}]}/><Collapse size="md" items={[{key:"a",label:"中号",children:"内容"}]}/></Row>) },
       {
         id: "basic",
         title: "基础",
@@ -119,7 +121,7 @@ const SectionCollapse: React.FC<SectionCtx> = () => (
           { prop: "collapsible", description: "展开触发区域", type: `"header" | "icon" | "disabled"`, default: `"header"` },
           { prop: "activeKey / defaultActiveKey", description: "受控/初始展开；单开模式会归一为至多一项", type: "string | string[]" },
           { prop: "ghost", description: "无外框/阴影的轻量样式", type: "boolean", default: "false" },
-          { prop: "size", description: "尺寸", type: `"small" | "middle" | "large"`, default: `"middle"` },
+          { prop: "size", description: "尺寸", type: `"sm" | "md" | "lg" | "small" | "middle" | "large"`, default: `"md"` },
           { prop: "onChange", description: "展开变更；单开模式仍统一返回长度不超过 1 的数组", type: "(keys: string[]) => void" },
         ],
       },

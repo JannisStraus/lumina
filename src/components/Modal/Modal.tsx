@@ -182,7 +182,7 @@ const ModalBase = React.forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
   const panelRef = React.useRef<HTMLDivElement | null>(null);
   const titleId = React.useId();
   const descriptionId = React.useId();
-  const overlayZIndex = useOverlayZIndex(open, zIndex);
+  const overlayZIndex = useOverlayZIndex(open, zIndex, "modal");
   const [hasOpenedOnce, setHasOpenedOnce] = React.useState(open);
   React.useEffect(() => {
     if (open) setHasOpenedOnce(true);

@@ -5,13 +5,14 @@ import { Field, Row } from "./_shared";
 import { defineSection, type SectionCtx } from "./_types";
 
 const textareaApi: ApiRow[] = [
+  { prop: "size", description: "字号和内边距档位，不覆盖 rows", type: '"sm" | "md" | "lg"', default: '"md"' },
   { prop: "value / defaultValue", description: "受控值 / 初值", type: "string" },
   { prop: "onChange", description: "变更回调,传入 React 原生事件", type: "(event) => void" },
   { prop: "onValueChange", description: "值回调便捷写法", type: "(value: string, event) => void" },
   { prop: "allowClear", description: "右上角显示清除按钮", type: "boolean", default: "false" },
   { prop: "maxLength", description: "最大字符数,透传至原生 textarea", type: "number" },
   { prop: "showCount", description: "显示字数统计;有 maxLength 时显示 N / max", type: "boolean", default: "false" },
-  { prop: "invalid", description: "错误态", type: "boolean", default: "false" },
+  { prop: "invalid", description: "错误态，同时输出 aria-invalid；显式 ARIA 属性优先", type: "boolean", default: "false" },
   { prop: "disabled", description: "禁用", type: "boolean", default: "false" },
   { prop: "rows", description: "文本域可见行数,透传至原生 textarea", type: "number" },
   { prop: "className / style / id / data-* / aria-*", description: "透传至原生 textarea", type: "native attrs" },
@@ -31,6 +32,7 @@ const SectionTextarea: React.FC<SectionCtx> = () => {
         </p>
       }
       demos={[
+      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Textarea size=\"sm\" placeholder=\"小号\" rows={2} /><Textarea size=\"md\" placeholder=\"中号\" rows={2} />", render: () => (<Row><Textarea size="sm" placeholder="小号" rows={2} /><Textarea size="md" placeholder="中号" rows={2} /></Row>) },
         {
           id: "basic",
           title: "基础用法",
@@ -83,7 +85,7 @@ const SectionTextarea: React.FC<SectionCtx> = () => {
           id: "states",
           title: "错误与禁用",
           span: 2,
-          description: "invalid 只负责视觉状态;错误文案通常交给 Field 或 Form.Item 展示。",
+          description: "invalid 同时设置错误样式与 aria-invalid；错误文案由 Field 或 Form.Item 展示。",
           code: `<Textarea invalid defaultValue="太短" />
 <Textarea disabled defaultValue="只读说明..." />`,
           render: () => (

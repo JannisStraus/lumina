@@ -35,6 +35,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run verify:tokens
+
       - if: steps.validation.outputs.scope != 'select'
         run: npm run typecheck
 

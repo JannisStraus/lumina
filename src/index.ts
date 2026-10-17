@@ -7,6 +7,7 @@ export * from "./components/Textarea";
 export * from "./components/Switch";
 export * from "./components/Checkbox";
 export * from "./components/Radio";
+export * from "./components/Segmented";
 export * from "./components/Slider";
 export * from "./components/Select";
 export * from "./components/Tabs";
@@ -52,4 +53,4 @@ export * from "./components/ThemePanel";
 export * from "./components/Timeline";
 
 /** Package version — bumped by release scripts. */
-export const VERSION = "0.9.5";
+export const VERSION = "0.10.0";

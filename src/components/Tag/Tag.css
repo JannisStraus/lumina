@@ -2,11 +2,11 @@
 .tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--lmn-tag-gap, calc(6px * var(--lmn-tag-spacing-scale, var(--spacing-scale)) * var(--lmn-tag-gap-scale, var(--gap-scale))));
   height: 24px;
-  padding: 0 10px;
+  padding: var(--lmn-tag-padding, var(--lmn-tag-padding-y, 0) var(--lmn-tag-padding-x, calc(10px * var(--lmn-tag-spacing-scale, var(--spacing-scale)) * var(--lmn-tag-padding-scale, var(--padding-scale)))));
   border-radius: var(--r-pill);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 500;
   background: var(--lmn-tag-bg, var(--bg));
   box-shadow: var(--lmn-tag-neu-shadow-subtle, var(--neu-shadow-subtle));
@@ -17,13 +17,13 @@
 .tag.success { color: var(--lmn-tag-success, var(--success)); }
 .tag.warning { color: var(--lmn-tag-warning, var(--warning)); }
 .tag.danger  { color: var(--lmn-tag-danger, var(--danger)); }
-.tag.solid          { background: var(--lmn-tag-accent, var(--accent)); color: var(--lmn-tag-bg, var(--bg)); box-shadow: 0 2px 6px var(--lmn-tag-accent-glow, var(--accent-glow)); }
-.tag.solid.info     { background: var(--lmn-tag-info, var(--info));    color: var(--lmn-tag-bg, var(--bg)); box-shadow: 0 2px 6px color-mix(in oklch, var(--lmn-tag-info, var(--info)) 35%, transparent); }
-.tag.solid.success  { background: var(--lmn-tag-success, var(--success)); color: var(--lmn-tag-bg, var(--bg)); box-shadow: 0 2px 6px color-mix(in oklch, var(--lmn-tag-success, var(--success)) 35%, transparent); }
-.tag.solid.warning  { background: var(--lmn-tag-warning, var(--warning)); color: var(--lmn-tag-bg, var(--bg)); box-shadow: 0 2px 6px color-mix(in oklch, var(--lmn-tag-warning, var(--warning)) 35%, transparent); }
-.tag.solid.danger   { background: var(--lmn-tag-danger, var(--danger));  color: var(--lmn-tag-bg, var(--bg)); box-shadow: 0 2px 6px color-mix(in oklch, var(--lmn-tag-danger, var(--danger)) 35%, transparent); }
+.tag.solid          { background: var(--lmn-tag-accent, var(--accent)); color: var(--lmn-tag-bg, var(--bg)); box-shadow: var(--lmn-tag-neu-shadow-control, var(--neu-shadow-control)); }
+.tag.solid.info     { background: var(--lmn-tag-info, var(--info));    color: var(--lmn-tag-bg, var(--bg)); box-shadow: var(--lmn-tag-neu-shadow-control, var(--neu-shadow-control)); }
+.tag.solid.success  { background: var(--lmn-tag-success, var(--success)); color: var(--lmn-tag-bg, var(--bg)); box-shadow: var(--lmn-tag-neu-shadow-control, var(--neu-shadow-control)); }
+.tag.solid.warning  { background: var(--lmn-tag-warning, var(--warning)); color: var(--lmn-tag-bg, var(--bg)); box-shadow: var(--lmn-tag-neu-shadow-control, var(--neu-shadow-control)); }
+.tag.solid.danger   { background: var(--lmn-tag-danger, var(--danger));  color: var(--lmn-tag-bg, var(--bg)); box-shadow: var(--lmn-tag-neu-shadow-control, var(--neu-shadow-control)); }
 .tag.borderless { background: transparent; box-shadow: none; }
-.tag .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+.tag .dot { width: 6px; height: 6px; border-radius: var(--r-pill); background: currentColor; }
 .tag .tag-ico {
   color: currentColor;
   display: inline-flex;
@@ -38,5 +38,13 @@
   height: 1em;
   object-fit: contain;
 }
-.tag .x { cursor: pointer; color: var(--lmn-tag-fg-subtle, var(--fg-subtle)); margin-left: 2px; display: inline-flex; }
+.tag .x { cursor: pointer; color: var(--lmn-tag-fg-subtle, var(--fg-subtle)); margin-left: calc(2px * var(--lmn-tag-spacing-scale, var(--spacing-scale)) * var(--lmn-tag-margin-scale, var(--margin-scale))); display: inline-flex; }
 .tag .x:hover { color: var(--lmn-tag-fg, var(--fg)); }
+
+/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
+.tag .x:focus-visible { outline: 2px solid var(--lmn-tag-accent, var(--accent)); outline-offset: 2px; }
+
+.tag { height: var(--ctrl-h-xs); padding-block: 0; font-size: var(--fs-sm); }
+.tag.sm { height: var(--ctrl-h-sm); }
+.tag.md { height: var(--ctrl-h); }
+.tag.lg { height: var(--ctrl-h-lg); font-size: var(--fs-lg); }

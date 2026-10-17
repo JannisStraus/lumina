@@ -633,7 +633,7 @@ const SelectInner = <T extends string | number = string>(
         aria-autocomplete="list"
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        aria-invalid={ariaInvalid}
+        aria-invalid={ariaInvalid ?? (invalid || undefined)}
         aria-required={ariaRequired}
         aria-describedby={ariaDescribedBy}
         aria-haspopup="listbox"
@@ -880,7 +880,7 @@ const SelectInner = <T extends string | number = string>(
         aria-disabled={showsInlineSearchInput ? undefined : disabled || undefined}
         aria-label={showsInlineSearchInput ? undefined : ariaLabel}
         aria-labelledby={showsInlineSearchInput ? undefined : ariaLabelledBy}
-        aria-invalid={showsInlineSearchInput ? undefined : ariaInvalid}
+        aria-invalid={showsInlineSearchInput ? undefined : ariaInvalid ?? (invalid || undefined)}
         aria-required={showsInlineSearchInput ? undefined : ariaRequired}
         aria-describedby={showsInlineSearchInput ? undefined : ariaDescribedBy}
         aria-haspopup={showsInlineSearchInput ? undefined : "listbox"}

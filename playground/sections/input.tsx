@@ -18,7 +18,7 @@ const inputApi: ApiRow[] = [
   { prop: "Input.Password", description: "密码输入框,内置显隐切换", type: "Component" },
   { prop: "Input.TextArea", description: "多行文本别名", type: "typeof Textarea" },
   { prop: "size", description: "尺寸", type: `"sm" | "md" | "lg"`, default: `"md"` },
-  { prop: "invalid", description: "错误态", type: "boolean", default: "false" },
+  { prop: "invalid", description: "错误态，同时输出 aria-invalid；显式 ARIA 属性优先", type: "boolean", default: "false" },
   { prop: "disabled", description: "禁用", type: "boolean", default: "false" },
 ];
 
@@ -29,7 +29,7 @@ const textareaApi: ApiRow[] = [
   { prop: "allowClear", description: "右上角显示清除按钮", type: "boolean", default: "false" },
   { prop: "maxLength", description: "最大字符数", type: "number" },
   { prop: "showCount", description: "显示字数统计", type: "boolean", default: "false" },
-  { prop: "invalid", description: "错误态", type: "boolean", default: "false" },
+  { prop: "invalid", description: "错误态，同时输出 aria-invalid；显式 ARIA 属性优先", type: "boolean", default: "false" },
 ];
 
 const SectionInput: React.FC<SectionCtx> = () => {

@@ -125,7 +125,7 @@ const DrawerBase = React.forwardRef<HTMLDivElement, DrawerProps>((props, ref) =>
   const portalTheme = useComponentPortalTheme("Drawer");
   const panelRef = React.useRef<HTMLDivElement | null>(null);
   const titleId = React.useId();
-  const panelZIndex = useOverlayZIndex(open, zIndex);
+  const panelZIndex = useOverlayZIndex(open, zIndex, "modal");
   const [hasOpenedOnce, setHasOpenedOnce] = React.useState(open);
   React.useEffect(() => {
     if (open) setHasOpenedOnce(true);

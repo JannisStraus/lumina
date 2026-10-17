@@ -1,16 +1,17 @@
 /* ============ Switch ============ */
 .switch {
-  --w: 46px;
-  --h: 26px;
+  --w: 44px;
+  --h: 24px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 13px;
+  gap: var(--lmn-switch-gap, calc(10px * var(--lmn-switch-spacing-scale, var(--spacing-scale)) * var(--lmn-switch-gap-scale, var(--gap-scale))));
+  font-size: var(--fs-md);
   color: var(--lmn-switch-fg, var(--fg));
   cursor: pointer;
   user-select: none;
 }
-.switch.disabled { opacity: 0.5; cursor: not-allowed; }
+.switch.disabled { cursor: not-allowed; }
+.switch.disabled { color: var(--lmn-switch-disabled-fg, var(--disabled-fg)); }
 .switch-native {
   position: absolute;
   width: 1px;
@@ -25,18 +26,18 @@
   height: var(--h);
   border: none;
   padding: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--lmn-switch-bg, var(--bg));
   box-shadow: var(--lmn-switch-neu-shadow-inset, var(--neu-shadow-inset));
   cursor: inherit;
   flex-shrink: 0;
-  transition: all var(--dur) var(--ease);
+  transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .switch.invalid .switch-track {
   box-shadow: var(--lmn-switch-neu-shadow-inset, var(--neu-shadow-inset)), 0 0 0 2px color-mix(in oklch, var(--lmn-switch-danger, var(--danger)) 30%, transparent);
 }
 .switch.sm { --w: 36px; --h: 20px; }
-.switch.lg { --w: 58px; --h: 32px; }
+.switch.lg { --w: 52px; --h: 28px; }
 /* When checkedChildren / unCheckedChildren are present, widen the track to fit. */
 .switch.with-children { --w: 72px; }
 .switch.with-children.sm { --w: 60px; }
@@ -48,16 +49,16 @@
   left: 3px;
   width: calc(var(--h) - 6px);
   height: calc(var(--h) - 6px);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--lmn-switch-bg-raised, var(--bg-raised));
   box-shadow: var(--lmn-switch-neu-shadow-control, var(--neu-shadow-control));
-  transition: all var(--dur) var(--ease);
+  transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
   z-index: 1;
 }
 .switch.on .switch-thumb {
   transform: translateX(calc(var(--w) - var(--h)));
   background: var(--lmn-switch-accent, var(--accent));
-  box-shadow: 0 2px 8px var(--lmn-switch-accent-glow, var(--accent-glow)), 0 0 0 1px color-mix(in oklch, var(--lmn-switch-accent, var(--accent)) 40%, transparent);
+  box-shadow: var(--lmn-switch-neu-shadow-control, var(--neu-shadow-control));
 }
 
 /* Inline content (checkedChildren / unCheckedChildren) */
@@ -66,13 +67,13 @@
   inset: 0;
   display: flex;
   align-items: center;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 500;
   font-family: inherit;
   line-height: 1;
   pointer-events: none;
 }
-.switch.sm .switch-inner { font-size: 10px; }
+.switch.sm .switch-inner { font-size: var(--fs-xs); }
 .switch-inner-on,
 .switch-inner-off {
   position: absolute;
@@ -88,7 +89,7 @@
 .switch-inner-on {
   left: 8px;
   right: calc(var(--h) - 2px);
-  color: white;
+  color: var(--on-accent);
   opacity: 0;
   transform: translateX(-4px);
 }
@@ -104,3 +105,6 @@
 .switch.sm .switch-inner-off { right: 5px; left: calc(var(--h) - 2px); }
 .switch.on .switch-inner-on { opacity: 1; transform: translateX(0); }
 .switch.on .switch-inner-off { opacity: 0; transform: translateX(4px); }
+
+/* 禁用通过语义颜色和浅阴影表达，保留内容不透明度。 */
+.switch.disabled .switch-track, .switch.disabled .switch-thumb { color: var(--lmn-switch-disabled-fg, var(--disabled-fg)); background: var(--lmn-switch-disabled-bg, var(--disabled-bg)); box-shadow: var(--lmn-switch-disabled-shadow, var(--disabled-shadow)); cursor: not-allowed; }
