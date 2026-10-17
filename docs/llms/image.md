@@ -116,7 +116,7 @@ LayeredImage 将多张图片叠在同一个盒子里,适合头像 + 头像框、
 | columns | `number` | — | 固定列数,不传则自动填充 |
 | itemHeight | `number` | `130` | 默认图片高度 |
 | minItemWidth | `number | string` | `160` | 自动填充时的最小列宽 |
-| gap | `number | string` | `14px × 留白倍率` | 网格间距；未传时以 14px 为基值响应全局和组件间距倍率，显式值优先 |
+| gap | `number | string` | `14` | 网格间距 |
 | imageProps | `ImageProps` | — | 批量传给每个 Image 的属性 |
 
 

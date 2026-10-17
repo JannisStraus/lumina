@@ -1,7 +1,0 @@
-/* 显式导入 @fangxinyan/lumina/utilities 使用这些带命名空间的布局工具。 */
-.lmn-row { display: flex; align-items: center; gap: var(--gap-3); }
-.lmn-col { display: flex; flex-direction: column; gap: var(--gap-3); }
-.lmn-muted { color: var(--fg-muted); }
-.lmn-subtle { color: var(--fg-subtle); }
-.lmn-small { font-size: var(--fs-sm); }
-.lmn-mono { font-family: var(--font-mono); }

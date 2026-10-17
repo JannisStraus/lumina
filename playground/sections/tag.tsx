@@ -49,7 +49,6 @@ const SectionTag: React.FC<SectionCtx> = () => (
   <DocPage
     whenToUse={<p>标记关键词、状态或分类。</p>}
     demos={[
-      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Tag size=\"xs\">XS</Tag><Tag size=\"sm\">SM</Tag><Tag size=\"md\">MD</Tag>", render: () => (<Row><Tag size="xs">XS</Tag><Tag size="sm">SM</Tag><Tag size="md">MD</Tag></Row>) },
       {
         id: "tone",
         title: "语气",
@@ -152,7 +151,6 @@ const SectionTag: React.FC<SectionCtx> = () => (
       {
         title: "Tag",
         rows: [
-          {"prop":"size","description":"统一尺寸阶梯","type":"\"xs\" | \"sm\" | \"md\" | \"lg\"","default":"\"xs\""},
           { prop: "tone", description: "色调", type: `"neutral" | "accent" | "info" | "success" | "warning" | "danger"`, default: `"neutral"` },
           { prop: "solid", description: "实心填充", type: "boolean", default: "false" },
           { prop: "dot", description: "前置圆点", type: "boolean", default: "false" },

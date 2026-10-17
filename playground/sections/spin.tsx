@@ -8,17 +8,16 @@ const SectionSpin: React.FC<SectionCtx> = () => (
   <DocPage
     whenToUse={<p>表示任务正在进行中,用户需要等待。</p>}
     demos={[
-      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Spin size=\"sm\"/><Spin size=\"md\"/><Spin size=\"lg\"/>", render: () => (<Row><Spin size="sm"/><Spin size="md"/><Spin size="lg"/></Row>) },
       {
         id: "basic",
         title: "基础",
         code: `<Spin />
-<Spin size="lg" />
+<Spin size="large" />
 <Spin size={40} />`,
         render: () => (
           <Row gap={16}>
             <Spin />
-            <Spin size="lg" />
+            <Spin size="large" />
             <Spin size={40} />
           </Row>
         ),
@@ -71,7 +70,7 @@ const SectionSpin: React.FC<SectionCtx> = () => (
       {
         title: "Spin",
         rows: [
-          { prop: "size", description: "尺寸", type: `"sm" | "md" | "lg" | "small" | "default" | "large" | number`, default: `"md"` },
+          { prop: "size", description: "尺寸", type: `"small" | "default" | "large" | number`, default: `"default"` },
           { prop: "tone", description: "色调", type: `"accent" | "success" | "warning" | "danger" | "current"`, default: `"accent"` },
           { prop: "variant", description: "样式", type: `"ring" | "dots"`, default: `"ring"` },
           { prop: "tip / label", description: "文案", type: "ReactNode" },

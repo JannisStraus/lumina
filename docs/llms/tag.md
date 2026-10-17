@@ -10,14 +10,6 @@ import { Tag } from "@fangxinyan/lumina";
 
 ## 示例
 
-### 统一尺寸与状态
-
-统一尺寸与主题变量，实例样式仍优先。
-
-```tsx
-<Tag size="xs">XS</Tag><Tag size="sm">SM</Tag><Tag size="md">MD</Tag>
-```
-
 ### 语气
 
 ```tsx
@@ -73,7 +65,6 @@ removable + onRemove 实现关闭按钮。
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| size | `"xs" | "sm" | "md" | "lg"` | `"xs"` | 统一尺寸阶梯 |
 | tone | `"neutral" | "accent" | "info" | "success" | "warning" | "danger"` | `"neutral"` | 色调 |
 | solid | `boolean` | `false` | 实心填充 |
 | dot | `boolean` | `false` | 前置圆点 |

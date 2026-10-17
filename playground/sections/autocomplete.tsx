@@ -1,4 +1,3 @@
-import { Row } from "./_shared";
 import * as React from "react";
 import { AutoComplete } from "lumina";
 import { DocPage } from "../docs";
@@ -9,7 +8,6 @@ const SectionAutoComplete: React.FC<SectionCtx> = () => (
   <DocPage
     whenToUse={<p>输入或聚焦时展示建议下拉。不强制从选项中选,用户仍可自由输入；Tab / 失焦会关闭下拉。</p>}
     demos={[
-      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<AutoComplete invalid options={[{value:\"Lumina\"}]} placeholder=\"校验错误\" />", render: () => (<Row><AutoComplete invalid options={[{value:"Lumina"}]} placeholder="校验错误" /></Row>) },
       {
         id: "basic",
         title: "基础",
@@ -91,7 +89,6 @@ const SectionAutoComplete: React.FC<SectionCtx> = () => (
       {
         title: "AutoComplete",
         rows: [
-          {"prop":"invalid","description":"显示校验错误并向实际交互控件输出 aria-invalid；显式 aria-invalid 优先","type":"boolean","default":"false"},
           { prop: "value / defaultValue", description: "受控 / 初始值", type: "string" },
           { prop: "onChange", description: "文本变更", type: "(value, option?) => void" },
           { prop: "onSelect", description: "选中项回调", type: "(value, option) => void" },

@@ -10,12 +10,6 @@ import { Radio, RadioGroup } from "@fangxinyan/lumina";
 
 ## 示例
 
-### 校验错误
-
-```tsx
-<Radio.Group invalid options={[{value:"a",label:"校验错误"}]} />
-```
-
 ### 基础用法
 
 ```tsx
@@ -72,7 +66,6 @@ variant="segmented" 用同一组选项表达更紧凑的互斥切换。
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| invalid | `boolean` | `false` | 错误态，同时输出 aria-invalid；显式 ARIA 属性优先 |
 | checked / defaultChecked | `boolean` | — | 受控/初始选中 |
 | onChange | `(checked: boolean) => void` | — | 变更 |
 | label | `ReactNode` | — | 标签 |

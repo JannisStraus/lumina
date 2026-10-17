@@ -2,7 +2,6 @@ import "../../styles/tokens.css";
 import "../../styles/shared.css";
 import "./Radio.css";
 import * as React from "react";
-import { SegmentedControl } from "../Segmented/SegmentedControl";
 import {
   withComponentTheme,
   withInternalComponentThemePart,
@@ -44,8 +43,6 @@ export interface RadioProps
   defaultChecked?: boolean;
   onChange?: (checked: boolean) => void;
   disabled?: boolean;
-  /** 表单错误态，输出到原生单选输入。 */
-  invalid?: boolean;
   label?: React.ReactNode;
   className?: string;
   id?: string;
@@ -64,7 +61,6 @@ const RadioRoot = React.forwardRef<HTMLLabelElement, RadioProps>(({
   defaultChecked,
   onChange,
   disabled,
-  invalid = false,
   label,
   className = "",
   id,
@@ -109,7 +105,7 @@ const RadioRoot = React.forwardRef<HTMLLabelElement, RadioProps>(({
   return (
     <label
       ref={ref}
-      className={`radio ${value ? "checked" : ""} ${disabled ? "disabled" : ""} ${invalid ? "invalid" : ""} ${className}`}
+      className={`radio ${value ? "checked" : ""} ${disabled ? "disabled" : ""} ${className}`}
       {...rest}
     >
       <input
@@ -128,7 +124,7 @@ const RadioRoot = React.forwardRef<HTMLLabelElement, RadioProps>(({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
-        aria-invalid={ariaInvalid ?? (invalid || undefined)}
+        aria-invalid={ariaInvalid}
         aria-required={ariaRequired}
       />
       <span aria-hidden="true" className="radio-dot" />
@@ -153,8 +149,6 @@ export interface RadioGroupProps<T extends string | number = string>
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue">,
     ComponentThemeProps {
   options: RadioOption<T>[];
-  /** 分组错误态，同时传递给每个原生单选输入。 */
-  invalid?: boolean;
   value?: T;
   defaultValue?: T;
   onChange?: (value: T) => void;
@@ -176,7 +170,6 @@ type RadioGroupComponent = <T extends string | number = string>(
 
 const RadioGroupInner = <T extends string | number = string>({
   options,
-  invalid = false,
   value,
   defaultValue,
   onChange,
@@ -193,6 +186,7 @@ const RadioGroupInner = <T extends string | number = string>({
   const [inner, setInner] = React.useState<T | undefined>(defaultValue);
   const generatedName = React.useId();
   const groupRef = React.useRef<HTMLDivElement | null>(null);
+  const [thumb, setThumb] = React.useState({ left: 0, width: 0, ready: false });
   const isControlled = value !== undefined;
   const current = isControlled ? value : inner;
   const currentOption = options.find((option) => option.value === current);
@@ -234,23 +228,64 @@ const RadioGroupInner = <T extends string | number = string>({
     next.click();
   };
 
-  if (variant === "segmented") {
-    return <SegmentedControl ref={ref} {...rest} cssPrefix="radio" options={options}
-      value={value} defaultValue={defaultValue} onChange={onChange} name={groupName}
-      required={required} form={form} direction={resolvedDirection} size={size} invalid={invalid}
-      onKeyDown={onKeyDown} className={`radio-group segmented ${className}`} />;
-  }
+  React.useLayoutEffect(() => {
+    if (variant !== "segmented") return;
+    const group = groupRef.current;
+    if (!group) return;
+
+    const updateThumb = () => {
+      const active = group.querySelector<HTMLElement>(".radio.checked");
+      if (!active) {
+        setThumb((prev) => (prev.ready ? { left: prev.left, width: prev.width, ready: false } : prev));
+        return;
+      }
+      const next = {
+        left: active.offsetLeft,
+        width: active.offsetWidth,
+        ready: true,
+      };
+      setThumb((prev) =>
+        prev.left === next.left && prev.width === next.width && prev.ready === next.ready
+          ? prev
+          : next
+      );
+    };
+
+    updateThumb();
+    const frame = requestAnimationFrame(updateThumb);
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateThumb) : null;
+    if (observer) {
+      observer.observe(group);
+      group.querySelectorAll<HTMLElement>(".radio").forEach((item) => observer.observe(item));
+    }
+    window.addEventListener("resize", updateThumb);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener("resize", updateThumb);
+    };
+  }, [current, options, size, variant]);
 
   return (
     <div ref={setGroupRef} {...rest} role="radiogroup" onKeyDown={handleGroupKeyDown} className={`radio-group ${resolvedDirection} ${variant} ${size} ${className}`}>
+      {variant === "segmented" && (
+        <span
+          aria-hidden
+          className="radio-segment-thumb"
+          style={{
+            width: thumb.width,
+            transform: `translateX(${thumb.left}px)`,
+            opacity: thumb.ready ? 1 : 0,
+          }}
+        />
+      )}
       {options.map((opt) => (
         <InternalRadio
           key={String(opt.value)}
           label={opt.label}
           checked={current === opt.value}
           disabled={opt.disabled}
-          invalid={invalid}
-          aria-invalid={rest["aria-invalid"] ?? (invalid || undefined)}
           name={groupName}
           required={required}
           form={form}

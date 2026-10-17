@@ -6,7 +6,7 @@
   backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
-  z-index: var(--z-modal);
+  z-index: 200;
   animation: fadeIn var(--dur) var(--ease);
 }
 .modal-overlay.hidden {
@@ -16,13 +16,13 @@
   background: var(--lmn-modal-bg, var(--bg));
   border-radius: var(--r-xl);
   box-shadow: var(--lmn-modal-neu-shadow-float, var(--neu-shadow-float));
-  padding: var(--lmn-modal-padding, var(--lmn-modal-padding-y, calc(var(--gap-6) * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-padding-scale, var(--padding-scale)))) var(--lmn-modal-padding-x, calc(var(--gap-6) * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-padding-scale, var(--padding-scale)))));
+  padding: var(--gap-6);
   width: min(480px, 92vw);
   animation: modalIn var(--dur-slow) var(--ease);
   max-height: 86vh;
   display: flex;
   flex-direction: column;
-  --overlay-shadow-safe-area: var(--lmn-modal-body-padding, var(--overlay-body-padding, calc(var(--lmn-modal-shadow-offset, var(--shadow-offset)) + var(--lmn-modal-shadow-blur, var(--shadow-blur)))));
+  --overlay-shadow-safe-area: calc(var(--lmn-modal-shadow-offset, var(--shadow-offset)) + var(--lmn-modal-shadow-blur, var(--shadow-blur)));
 }
 @keyframes modalIn {
   from { opacity: 0; transform: translateY(8px) scale(0.97); }
@@ -33,22 +33,22 @@
   min-width: 0;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--lmn-modal-gap, calc(var(--gap-3) * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-gap-scale, var(--gap-scale))));
+  gap: var(--gap-3);
 }
 .modal-titles {
   display: flex;
   flex-direction: column;
-  gap: calc(4px * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-gap-scale, var(--gap-scale)));
+  gap: 4px;
 }
-.modal-title { font-size: var(--fs-3xl); font-weight: 600; }
-.modal-desc  { font-size: var(--fs-md); color: var(--lmn-modal-fg-muted, var(--fg-muted)); }
+.modal-title { font-size: 17px; font-weight: 600; }
+.modal-desc  { font-size: 13px; color: var(--lmn-modal-fg-muted, var(--fg-muted)); }
 .modal-body {
   min-width: 0;
   min-height: 0;
   margin-inline: calc(var(--overlay-shadow-safe-area) * -1);
   padding: var(--overlay-shadow-safe-area);
   color: var(--lmn-modal-fg-muted, var(--fg-muted));
-  font-size: var(--fs-md);
+  font-size: 13px;
   line-height: 1.6;
   flex: 1 1 auto;
   overflow-x: hidden;
@@ -63,27 +63,27 @@
   flex-shrink: 0;
 }
 .modal-body.inset-none {
-  margin-inline: calc(var(--lmn-modal-padding-x, calc(var(--gap-6) * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-padding-scale, var(--padding-scale)))) * -1);
+  margin-inline: calc(var(--gap-6) * -1);
   padding: 0;
 }
 .modal-body.inset-none:first-child {
-  margin-top: calc(var(--lmn-modal-padding-y, calc(var(--gap-6) * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-padding-scale, var(--padding-scale)))) * -1);
+  margin-top: calc(var(--gap-6) * -1);
 }
 .modal-body.inset-none:last-child {
-  margin-bottom: calc(var(--lmn-modal-padding-y, calc(var(--gap-6) * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-padding-scale, var(--padding-scale)))) * -1);
+  margin-bottom: calc(var(--gap-6) * -1);
 }
 .modal-foot {
   display: flex;
   flex: 0 0 auto;
   min-width: 0;
   min-height: var(--lmn-modal-footer-min-height, var(--ctrl-h));
-  margin-top: var(--lmn-modal-footer-gap, calc(var(--gap-4) * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-margin-scale, var(--margin-scale))));
+  margin-top: var(--lmn-modal-footer-gap, var(--gap-4));
   align-items: center;
-  gap: var(--lmn-modal-footer-action-gap, var(--lmn-modal-gap, calc(var(--gap-3) * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-gap-scale, var(--gap-scale)))));
+  gap: var(--lmn-modal-footer-action-gap, var(--gap-3));
   justify-content: flex-end;
 }
 .modal-close {
-  width: var(--ctrl-h-sm); height: var(--ctrl-h-sm);
+  width: 28px; height: 28px;
   border: none;
   background: transparent;
   border-radius: var(--r-sm);
@@ -91,7 +91,7 @@
   place-items: center;
   color: var(--lmn-modal-fg-subtle, var(--fg-subtle));
   cursor: pointer;
-  transition: box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  transition: all var(--dur-fast) var(--ease);
 }
 .modal-close:hover {
   color: var(--lmn-modal-fg, var(--fg));
@@ -101,7 +101,7 @@
 
 .modal-static-body {
   display: flex;
-  gap: calc(var(--gap-3) * var(--lmn-modal-spacing-scale, var(--spacing-scale)) * var(--lmn-modal-gap-scale, var(--gap-scale)));
+  gap: var(--gap-3);
   align-items: flex-start;
 }
 
@@ -125,6 +125,3 @@
   min-width: 0;
   color: var(--lmn-modal-fg-muted, var(--fg-muted));
 }
-
-/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
-.modal-close:focus-visible { outline: 2px solid var(--lmn-modal-accent, var(--accent)); outline-offset: 2px; }

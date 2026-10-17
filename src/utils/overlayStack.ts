@@ -58,7 +58,7 @@ const listeningDocuments = new Map<Document, number>();
 const scrollLocks = new Map<Document, ScrollLockState>();
 /** 仅在同步 focus 事件分发期间标记归还目标，不影响之后主动聚焦。 */
 const restoringFocusTargets = new WeakSet<HTMLElement>();
-let nextOverlayZIndex = 0;
+let nextOverlayZIndex = 1000;
 let nextLayerOrder = 0;
 
 /** 判断当前聚焦是否由浮层关闭后的焦点归还触发。 */
@@ -74,17 +74,6 @@ function restoreOverlayFocus(target: HTMLElement): void {
   } finally {
     restoringFocusTargets.delete(target);
   }
-}
-
-/** 全局浮层的四种语义基线；最终层级仍由打开顺序及逻辑父子关系决定。 */
-export type OverlayTier = "dropdown" | "modal" | "toast" | "command";
-const OVERLAY_BASE_LEVELS: Record<OverlayTier, number> = { dropdown: 1000, modal: 1100, toast: 10000, command: 1400 };
-
-/** 读取宿主覆盖的层级 token；服务端与未加载样式时使用默认基线。 */
-function readOverlayBase(tier: OverlayTier): number {
-  if (typeof document === "undefined") return OVERLAY_BASE_LEVELS[tier];
-  const value = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--z-${tier}`));
-  return Number.isFinite(value) ? value : OVERLAY_BASE_LEVELS[tier];
 }
 
 /** 将父浮层层级传递给其 React 子树（Portal 不会截断 Context）。 */
@@ -107,7 +96,7 @@ export function OverlayZIndexProvider({ zIndex, children }: OverlayZIndexProvide
 /**
  * 为每次打开的浮层分配递增层级，确保后打开的嵌套浮层位于前一层之上。
  */
-export function useOverlayZIndex(open: boolean, explicitZIndex?: number, tier: OverlayTier = "dropdown"): number {
+export function useOverlayZIndex(open: boolean, explicitZIndex?: number): number {
   const parentZIndex = React.useContext(OverlayZIndexContext);
   const allocatedZIndexRef = React.useRef<number>();
   const wasOpenRef = React.useRef(false);
@@ -124,7 +113,7 @@ export function useOverlayZIndex(open: boolean, explicitZIndex?: number, tier: O
     return allocatedZIndexRef.current ?? Math.max(nextOverlayZIndex, parentZIndex ?? 0);
   }
 
-  const floor = Math.max(parentZIndex ?? 0, readOverlayBase(tier));
+  const floor = parentZIndex ?? 0;
   if (!wasOpenRef.current || allocatedZIndexRef.current == null || allocatedZIndexRef.current <= floor) {
     nextOverlayZIndex = Math.max(nextOverlayZIndex, floor) + 10;
     allocatedZIndexRef.current = nextOverlayZIndex;

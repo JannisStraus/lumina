@@ -7,6 +7,7 @@
 }
 
 .time-picker.disabled {
+  opacity: 0.55;
   pointer-events: none;
 }
 
@@ -24,13 +25,14 @@
 
 .time-picker-panel {
   position: fixed;
-  z-index: var(--z-dropdown);
+  z-index: 1000;
   width: 300px;
-  padding: var(--lmn-time-picker-padding, var(--lmn-time-picker-padding-y, calc(10px * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-padding-scale, var(--padding-scale)))) var(--lmn-time-picker-padding-x, calc(10px * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-padding-scale, var(--padding-scale)))));
+  padding: 10px;
   border-radius: var(--r-md);
   background: var(--lmn-time-picker-bg, var(--bg));
   box-shadow:
-    0 calc(var(--lmn-time-picker-shadow-offset, var(--shadow-offset)) * 1.1) calc(var(--lmn-time-picker-shadow-blur, var(--shadow-blur)) * 1.3) color-mix(in oklch, var(--lmn-time-picker-shadow-dark, var(--shadow-dark)) 72%, transparent), inset 0 0 0 1px var(--lmn-time-picker-divider, var(--divider));
+    0 calc(var(--lmn-time-picker-shadow-offset, var(--shadow-offset)) * 1.1) calc(var(--lmn-time-picker-shadow-blur, var(--shadow-blur)) * 1.3) color-mix(in oklch, var(--lmn-time-picker-shadow-dark, var(--shadow-dark)) 72%, transparent),
+    inset 0 0 0 1px var(--lmn-time-picker-divider, var(--divider));
   animation: menuIn var(--dur) var(--ease);
 }
 
@@ -42,8 +44,8 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--lmn-time-picker-gap, 0);
-  padding: var(--lmn-time-picker-padding, var(--lmn-time-picker-padding-y, calc(8px * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-padding-scale, var(--padding-scale)))) var(--lmn-time-picker-padding-x, calc(8px * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-padding-scale, var(--padding-scale)))));
+  gap: 0;
+  padding: 8px;
   border-radius: var(--r-sm);
   background: var(--lmn-time-picker-bg, var(--bg));
   box-shadow: inset 0 0 0 1px var(--lmn-time-picker-divider, var(--divider));
@@ -76,10 +78,10 @@
 .time-picker-list {
   display: flex;
   flex-direction: column;
-  gap: calc(4px * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-gap-scale, var(--gap-scale)));
+  gap: 4px;
   height: 166px;
   overflow-y: auto;
-  padding: calc(calc((166px - 30px) / 2) * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-padding-scale, var(--padding-scale))) calc(8px * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-padding-scale, var(--padding-scale)));
+  padding: calc((166px - 30px) / 2) 8px;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -101,7 +103,7 @@
   width: 100%;
   height: 30px;
   border: none;
-  border-radius: var(--r-xs);
+  border-radius: 7px;
   background: transparent;
   color: var(--lmn-time-picker-fg, var(--fg));
   cursor: pointer;
@@ -127,14 +129,15 @@
 .time-picker-option:disabled {
   color: var(--lmn-time-picker-fg-subtle, var(--fg-subtle));
   cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .time-picker-footer {
   display: flex;
   align-items: center;
-  gap: calc(6px * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-gap-scale, var(--gap-scale)));
-  margin-top: calc(8px * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-margin-scale, var(--margin-scale)));
-  padding: calc(8px * var(--lmn-time-picker-spacing-scale, var(--spacing-scale)) * var(--lmn-time-picker-padding-scale, var(--padding-scale))) 0 0;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 0 0;
   border-top: 1px solid var(--lmn-time-picker-divider, var(--divider));
 }
 
@@ -146,8 +149,3 @@
 .time-picker-footer .btn {
   min-width: 54px;
 }
-
-/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
-.time-picker-panel button:focus-visible { outline: 2px solid var(--lmn-time-picker-accent, var(--accent)); outline-offset: 2px; }
-
-.time-picker.open .input-wrap { box-shadow: var(--lmn-time-picker-neu-shadow-inset-strong, var(--neu-shadow-inset-strong)), var(--lmn-time-picker-focus-ring, var(--focus-ring)); }

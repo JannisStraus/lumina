@@ -53,7 +53,6 @@ export type ComponentThemeName =
   | "Progress"
   | "Radio"
   | "RadioGroup"
-  | "Segmented"
   | "Select"
   | "Skeleton"
   | "Slider"
@@ -101,8 +100,8 @@ export type ModalThemeSlot =
 /** 按公共组件名称配置的主题覆盖。 */
 export type ComponentThemeOverrides = Partial<{
   [TName in ComponentThemeName]: TName extends "Modal"
-  ? ComponentThemeOverride<ModalThemeSlot>
-  : ComponentThemeOverride;
+    ? ComponentThemeOverride<ModalThemeSlot>
+    : ComponentThemeOverride;
 }>;
 
 /** 单个组件或组件子树使用的视觉主题。 */

@@ -1,27 +1,5 @@
-import type { ThemePreset } from "./themeConfigTypes";
-import type { AccentKey, AccentPalette, ThemeBaseMode, ThemeTokens } from "./themeTypes";
-
-/** Built-in accent palettes (light-mode values). */
-export const ACCENT_PRESETS: Record<AccentKey, AccentPalette> = {
-  sky: { accent: "oklch(68% 0.14 235)", ink: "oklch(42% 0.12 235)", soft: "oklch(92% 0.04 235)", glow: "oklch(68% 0.14 235 / 0.35)" },
-  coral: { accent: "oklch(72% 0.16 35)", ink: "oklch(48% 0.14 35)", soft: "oklch(94% 0.04 35)", glow: "oklch(72% 0.16 35 / 0.35)" },
-  mint: { accent: "oklch(72% 0.13 165)", ink: "oklch(46% 0.11 165)", soft: "oklch(93% 0.04 165)", glow: "oklch(72% 0.13 165 / 0.35)" },
-  violet: { accent: "oklch(66% 0.16 290)", ink: "oklch(44% 0.14 290)", soft: "oklch(93% 0.04 290)", glow: "oklch(66% 0.16 290 / 0.35)" },
-  amber: { accent: "oklch(76% 0.14 75)", ink: "oklch(50% 0.12 75)", soft: "oklch(94% 0.05 75)", glow: "oklch(76% 0.14 75 / 0.35)" },
-  rose: { accent: "oklch(68% 0.17 10)", ink: "oklch(46% 0.15 10)", soft: "oklch(93% 0.04 10)", glow: "oklch(68% 0.17 10 / 0.35)" },
-};
-
-/** Dark-mode overrides — ink/soft shift, and glow alpha is halved so the outer
- *  button bloom doesn't read as a bright ring on dark surfaces. */
-export const ACCENT_PRESETS_DARK: Record<AccentKey, Pick<AccentPalette, "ink" | "soft" | "glow">> = {
-  sky: { soft: "oklch(35% 0.08 235)", ink: "oklch(82% 0.10 235)", glow: "oklch(68% 0.14 235 / 0.18)" },
-  coral: { soft: "oklch(38% 0.09 35)", ink: "oklch(84% 0.10 35)", glow: "oklch(72% 0.16 35 / 0.18)" },
-  mint: { soft: "oklch(36% 0.08 165)", ink: "oklch(83% 0.10 165)", glow: "oklch(72% 0.13 165 / 0.18)" },
-  violet: { soft: "oklch(36% 0.09 290)", ink: "oklch(82% 0.11 290)", glow: "oklch(66% 0.16 290 / 0.18)" },
-  amber: { soft: "oklch(38% 0.08 75)", ink: "oklch(85% 0.10 75)", glow: "oklch(76% 0.14 75 / 0.18)" },
-  rose: { soft: "oklch(38% 0.09 10)", ink: "oklch(84% 0.11 10)", glow: "oklch(68% 0.17 10 / 0.18)" },
-};
-
+import type { ThemePreset } from "./Theme";
+import type { ThemeBaseMode, ThemeTokens } from "./themeTypes";
 
 /** Lumina 内置主题预设名称。 */
 export type BuiltInLuminaThemePresetKey =
@@ -53,15 +31,11 @@ export const LUMINA_THEME_PRESETS: BuiltInLuminaThemePresetMap = {
     font: "sf",
     tokens: {
       bg: "#e8eef5",
-      info: "oklch(68% 0.14 235)",
-      success: "oklch(68% 0.14 150)",
-      warning: "oklch(75% 0.14 75)",
-      danger: "oklch(64% 0.18 25)",
       "bg-raised": "#edf2f8",
       "bg-sunken": "#dde4ed",
       fg: "#3a4558",
-      "fg-muted": "#596579",
-      "fg-subtle": "#7a8597",
+      "fg-muted": "#7b8599",
+      "fg-subtle": "#9ca7ba",
       border: "rgba(130, 148, 175, 0.14)",
       divider: "rgba(130, 148, 175, 0.18)",
       "shadow-dark": "rgba(163, 177, 198, 0.55)",
@@ -79,15 +53,11 @@ export const LUMINA_THEME_PRESETS: BuiltInLuminaThemePresetMap = {
     font: "sf",
     tokens: {
       bg: "#1b2030",
-      info: "oklch(78% 0.12 235)",
-      success: "oklch(78% 0.14 150)",
-      warning: "oklch(82% 0.14 75)",
-      danger: "oklch(76% 0.16 25)",
       "bg-raised": "#242a3c",
       "bg-sunken": "#151a27",
       fg: "#d8deeb",
       "fg-muted": "#8b94ab",
-      "fg-subtle": "#78839a",
+      "fg-subtle": "#5f6a82",
       border: "rgba(0, 0, 0, 0.35)",
       divider: "rgba(255, 255, 255, 0.06)",
       "shadow-dark": "rgba(0, 0, 0, 0.55)",
@@ -113,8 +83,8 @@ export const LUMINA_THEME_PRESETS: BuiltInLuminaThemePresetMap = {
       "bg-raised": "#f5faf8",
       "bg-sunken": "#dfe8e5",
       fg: "#33434a",
-      "fg-muted": "#52656b",
-      "fg-subtle": "#77878c",
+      "fg-muted": "#75868c",
+      "fg-subtle": "#9aa8ad",
       border: "rgba(101, 134, 139, 0.13)",
       divider: "rgba(101, 134, 139, 0.18)",
       "shadow-dark": "rgba(143, 163, 168, 0.45)",
@@ -139,7 +109,7 @@ export const LUMINA_THEME_PRESETS: BuiltInLuminaThemePresetMap = {
       "bg-sunken": "#11141a",
       fg: "#edf1f7",
       "fg-muted": "#a3adbd",
-      "fg-subtle": "#7b879a",
+      "fg-subtle": "#667285",
       border: "rgba(255, 255, 255, 0.07)",
       divider: "rgba(255, 255, 255, 0.08)",
       "shadow-dark": "rgba(0, 0, 0, 0.58)",
@@ -164,7 +134,7 @@ export const LUMINA_THEME_PRESETS: BuiltInLuminaThemePresetMap = {
       "bg-sunken": "#171211",
       fg: "#f0e7df",
       "fg-muted": "#b09f93",
-      "fg-subtle": "#978476",
+      "fg-subtle": "#78695f",
       border: "rgba(255, 233, 212, 0.08)",
       divider: "rgba(255, 233, 212, 0.09)",
       "shadow-dark": "rgba(0, 0, 0, 0.54)",
@@ -190,8 +160,8 @@ export const LUMINA_THEME_PRESETS: BuiltInLuminaThemePresetMap = {
       "bg-raised": "#f9f9f9",
       "bg-sunken": "#d7dce8",
       fg: "#213547",
-      "fg-muted": "#57647a",
-      "fg-subtle": "#7a8597",
+      "fg-muted": "#68768a",
+      "fg-subtle": "#9aa6b8",
       border: "rgba(240, 247, 255, 0.72)",
       divider: "rgba(33, 53, 71, 0.12)",
       "shadow-dark": "#d1d5de",
@@ -218,7 +188,7 @@ export const LUMINA_THEME_PRESETS: BuiltInLuminaThemePresetMap = {
       "bg-sunken": "#20202b",
       fg: "#d4d7e0",
       "fg-muted": "#9ca1b0",
-      "fg-subtle": "#82899b",
+      "fg-subtle": "#6f7484",
       border: "#3e4455",
       divider: "rgba(255, 255, 255, 0.08)",
       "shadow-dark": "#1a1a24",
@@ -242,25 +212,25 @@ export function cloneLuminaThemePreset<K extends BuiltInLuminaThemePresetKey>(
   const preset = LUMINA_THEME_PRESETS[key];
   const components = preset.components
     ? Object.fromEntries(
-      Object.entries(preset.components).map(([name, override]) => [
-        name,
-        override
-          ? {
-            ...override,
-            colors: override.colors ? { ...override.colors } : undefined,
-            tokens: override.tokens ? { ...override.tokens } : undefined,
-            styles: override.styles
-              ? Object.fromEntries(
-                Object.entries(override.styles).map(([slot, style]) => [
-                  slot,
-                  style ? { ...style } : style,
-                ])
-              )
-              : undefined,
-          }
-          : override,
-      ])
-    )
+        Object.entries(preset.components).map(([name, override]) => [
+          name,
+          override
+            ? {
+                ...override,
+                colors: override.colors ? { ...override.colors } : undefined,
+                tokens: override.tokens ? { ...override.tokens } : undefined,
+                styles: override.styles
+                  ? Object.fromEntries(
+                      Object.entries(override.styles).map(([slot, style]) => [
+                        slot,
+                        style ? { ...style } : style,
+                      ])
+                    )
+                  : undefined,
+              }
+            : override,
+        ])
+      )
     : undefined;
   return {
     ...preset,

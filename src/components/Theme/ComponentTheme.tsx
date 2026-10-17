@@ -1,30 +1,14 @@
 import * as React from "react";
+import type { AccentKey, ResolvedThemeColors, ThemeBaseMode } from "./themeTypes";
 import type {
   ComponentTheme,
   ComponentThemeName,
   ComponentThemeOptions,
   ComponentThemeOverride,
+  ComponentThemeOverrides,
   ComponentThemeProps,
-  ComponentThemeScope
+  ComponentThemeScope,
 } from "./componentThemeTypes";
-import { readSpacingTokens } from "./spacing";
-import {
-  componentTokensToStyle,
-  DEFAULT_THEME_COLORS,
-  resolveVisualThemeSnapshot,
-  visualThemeToStyle,
-} from "./themeColors";
-import {
-  ComponentOverridesProvider,
-  OwnerPortalThemeProvider,
-  subscribeImperativeThemeChange,
-  useComponentOverrides,
-  useOwnerPortalTheme,
-  useVisualThemeSnapshot,
-  VisualThemeProvider,
-  type VisualThemeSnapshot,
-} from "./themeRuntime";
-import type { AccentKey, ResolvedThemeColors, ThemeBaseMode } from "./themeTypes";
 export type {
   ComponentTheme,
   ComponentThemeName,
@@ -32,8 +16,24 @@ export type {
   ComponentThemeOverride,
   ComponentThemeOverrides,
   ComponentThemeProps,
-  ComponentThemeScope
+  ComponentThemeScope,
 } from "./componentThemeTypes";
+import {
+  componentTokensToStyle,
+  DEFAULT_THEME_COLORS,
+  resolveVisualThemeSnapshot,
+  visualThemeToStyle,
+} from "./Theme";
+import {
+  ComponentOverridesProvider,
+  OwnerPortalThemeProvider,
+  VisualThemeProvider,
+  subscribeImperativeThemeChange,
+  useComponentOverrides,
+  useOwnerPortalTheme,
+  useVisualThemeSnapshot,
+  type VisualThemeSnapshot,
+} from "./themeRuntime";
 
 /** 浏览器中同步读取主题 DOM，服务端回退为普通副作用以避免 SSR 警告。 */
 const useIsomorphicLayoutEffect =
@@ -202,7 +202,7 @@ function getDefaultSnapshot(rootElement?: Element | null): VisualThemeSnapshot {
   const intensity = Number.isFinite(shadowDepth)
     ? (shadowDepth - 0.4) / 0.12
     : fallback.intensity;
-  return { ...fallback, intensity, colors, spacingTokens: readSpacingTokens(computed) };
+  return { ...fallback, intensity, colors };
 }
 
 /** 用 guaranteed-invalid 值阻断外层同组件实例的自定义短 token 继续继承。 */
@@ -350,13 +350,13 @@ export function ComponentThemeBoundary({
       : {};
   const prefixedStyle = active || shouldResetSelfTheme
     ? cssPrefixes.reduce<React.CSSProperties>((result, currentPrefix) => {
-      const prefix = `lmn-${currentPrefix}-`;
-      return {
-        ...result,
-        ...visualThemeToStyle(snapshot, prefix),
-        ...(active ? componentTokensToStyle(config.tokens, prefix) : null),
-      };
-    }, inheritedTokenResetStyle)
+        const prefix = `lmn-${currentPrefix}-`;
+        return {
+          ...result,
+          ...visualThemeToStyle(snapshot, prefix),
+          ...(active ? componentTokensToStyle(config.tokens, prefix) : null),
+        };
+      }, inheritedTokenResetStyle)
     : {};
   const subtreeStyle = active && scope === "subtree" ? visualThemeToStyle(snapshot) : {};
   const styles = override?.styles ?? {};
@@ -369,12 +369,11 @@ export function ComponentThemeBoundary({
     active || shouldResetSelfTheme
       ? active && scope === "subtree"
         ? {
-          "data-theme": snapshot.colorScheme,
-          "data-lumina-color-scheme": snapshot.colorScheme,
-        }
+            "data-theme": snapshot.colorScheme,
+            "data-lumina-color-scheme": snapshot.colorScheme,
+          }
         : { "data-lumina-color-scheme": snapshot.colorScheme }
       : {};
-  rootDataAttributes["data-lumina-component"] = component;
   if (component === "Icon" && active && hasExplicitIconForeground(config)) {
     rootDataAttributes["data-lumina-icon-color"] = "";
   }
@@ -382,19 +381,18 @@ export function ComponentThemeBoundary({
     active || inheritedVisualTheme !== null || hasLocalStaticTheme;
   const portalStyle = shouldApplyPortalTheme
     ? {
-      ...visualThemeToStyle(inheritedSnapshot),
-      ...prefixedStyle,
-      ...(scope === "subtree" ? subtreeStyle : {}),
-    }
+        ...visualThemeToStyle(inheritedSnapshot),
+        ...prefixedStyle,
+        ...(scope === "subtree" ? subtreeStyle : {}),
+      }
     : {};
-  const portalDataAttributes: Record<string, string | undefined> = shouldApplyPortalTheme
+  const portalDataAttributes = shouldApplyPortalTheme
     ? {
-      "data-theme": scope === "subtree" ? snapshot.colorScheme : inheritedSnapshot.colorScheme,
-      "data-lumina-color-scheme": snapshot.colorScheme,
-    }
+        "data-theme": scope === "subtree" ? snapshot.colorScheme : inheritedSnapshot.colorScheme,
+        "data-lumina-color-scheme": snapshot.colorScheme,
+      }
     : {};
 
-  portalDataAttributes["data-lumina-component"] = component;
   const state: ComponentThemeRenderState = {
     active,
     scope,
@@ -409,21 +407,21 @@ export function ComponentThemeBoundary({
   const consumedIndex = internalComponents.indexOf(component);
   const remainingInternalComponents = isOwnedInternalPart
     ? [
-      ...internalComponents.slice(0, consumedIndex),
-      ...internalComponents.slice(consumedIndex + 1),
-    ]
+        ...internalComponents.slice(0, consumedIndex),
+        ...internalComponents.slice(consumedIndex + 1),
+      ]
     : internalComponents;
   const ownerPortalTheme = active
     ? {
-      component,
-      cssPrefixes,
-      style: portalStyle,
-      colorScheme: snapshot.colorScheme,
-      inheritedColorScheme: inheritedSnapshot.colorScheme,
-      inheritedSnapshot,
-      subtree: scope === "subtree",
-      styles,
-    }
+        component,
+        cssPrefixes,
+        style: portalStyle,
+        colorScheme: snapshot.colorScheme,
+        inheritedColorScheme: inheritedSnapshot.colorScheme,
+        inheritedSnapshot,
+        subtree: scope === "subtree",
+        styles,
+      }
     : shouldResetSelfTheme
       ? null
       : inheritedOwner;
@@ -480,10 +478,11 @@ export function withInternalComponentThemePart<C extends React.ElementType>(
       </InternalComponentThemePart>
     )
   );
-  Wrapped.displayName = `InternalThemePart(${typeof Component === "string"
+  Wrapped.displayName = `InternalThemePart(${
+    typeof Component === "string"
       ? Component
       : Component.displayName ?? Component.name ?? "Component"
-    })`;
+  })`;
   return Wrapped as unknown as C;
 }
 
@@ -504,7 +503,6 @@ export function useComponentPortalTheme(component: ComponentThemeName | Componen
     return {
       style: owner.style,
       dataAttributes: {
-        "data-lumina-component": Array.isArray(component) ? component[0] : component,
         "data-theme": owner.subtree ? owner.colorScheme : owner.inheritedColorScheme,
         "data-lumina-color-scheme": owner.colorScheme,
       },
@@ -512,12 +510,11 @@ export function useComponentPortalTheme(component: ComponentThemeName | Componen
     };
   }
   if (!inherited) {
-    return { style: {}, dataAttributes: { "data-lumina-component": Array.isArray(component) ? component[0] : component }, styles: {} };
+    return { style: {}, dataAttributes: {}, styles: {} };
   }
   return {
     style: visualThemeToStyle(inherited),
     dataAttributes: {
-      "data-lumina-component": Array.isArray(component) ? component[0] : component,
       "data-theme": inherited.colorScheme,
       "data-lumina-color-scheme": inherited.colorScheme,
     },

@@ -10,7 +10,6 @@ const SectionSwitch: React.FC<SectionCtx> = () => {
     <DocPage
       whenToUse={<p>表示两种相互对立状态的切换,例如开/关、启用/禁用。</p>}
       demos={[
-      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Switch size=\"sm\" label=\"SM\"/><Switch size=\"md\" label=\"MD\"/><Switch size=\"lg\" label=\"LG\"/>", render: () => (<Row><Switch size="sm" label="SM"/><Switch size="md" label="MD"/><Switch size="lg" label="LG"/></Row>) },
         {
           id: "basic",
           title: "基础用法",
@@ -117,7 +116,7 @@ const SectionSwitch: React.FC<SectionCtx> = () => {
             { prop: "label", description: "右侧文案", type: "ReactNode" },
             { prop: "checkedChildren", description: "轨道内选中状态文本/图标", type: "ReactNode" },
             { prop: "unCheckedChildren", description: "轨道内未选中状态文本/图标", type: "ReactNode" },
-            { prop: "size", description: "尺寸", type: `"sm" | "md" | "lg"`, default: `"md"` },
+            { prop: "size", description: "尺寸", type: `"sm" | "md"`, default: `"md"` },
             { prop: "name / value", description: "原生表单字段名与开启时提交的值", type: "string" },
             { prop: "required / form", description: "原生必填约束与关联 form id", type: "boolean / string" },
             { prop: "invalid", description: "错误态，可由 Form.Item 自动注入", type: "boolean", default: "false" },

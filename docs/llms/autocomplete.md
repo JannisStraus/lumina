@@ -10,14 +10,6 @@ import { AutoComplete } from "@fangxinyan/lumina";
 
 ## 示例
 
-### 统一尺寸与状态
-
-统一尺寸与主题变量，实例样式仍优先。
-
-```tsx
-<AutoComplete invalid options={[{value:"Lumina"}]} placeholder="校验错误" />
-```
-
 ### 基础
 
 输入框使用 combobox / listbox 语义；方向键跳过禁用项，Enter 选择，Esc 或 Tab 关闭。
@@ -59,7 +51,6 @@ const [opts, setOpts] = useState([]);
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| invalid | `boolean` | `false` | 显示校验错误并向实际交互控件输出 aria-invalid；显式 aria-invalid 优先 |
 | value / defaultValue | `string` | — | 受控 / 初始值 |
 | onChange | `(value, option?) => void` | — | 文本变更 |
 | onSelect | `(value, option) => void` | — | 选中项回调 |

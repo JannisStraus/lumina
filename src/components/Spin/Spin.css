@@ -2,7 +2,7 @@
 .spin {
   width: 14px;
   height: 14px;
-  border-radius: var(--r-pill);
+  border-radius: 999px;
   border: 2px solid currentColor;
   border-right-color: transparent;
   animation: spin 0.8s linear infinite;
@@ -64,13 +64,14 @@
 .spin.dots i {
   width: 0.4em;
   height: 0.4em;
-  border-radius: var(--r-pill);
+  border-radius: 999px;
   background: radial-gradient(circle at 32% 28%,
     color-mix(in oklch, currentColor 40%, var(--lmn-spin-bg, var(--bg))),
     currentColor 62%,
     color-mix(in oklch, currentColor 82%, var(--lmn-spin-fg, var(--fg))) 100%);
   box-shadow:
-    0 0.06em 0.14em color-mix(in oklch, currentColor 45%, transparent), 0 0 0.35em color-mix(in oklch, currentColor 50%, transparent);
+    0 0.06em 0.14em color-mix(in oklch, currentColor 45%, transparent),
+    0 0 0.35em color-mix(in oklch, currentColor 50%, transparent);
   display: inline-block;
   animation: spin-dot-bounce 1.2s ease-in-out infinite;
 }
@@ -86,11 +87,11 @@
 .spin-wrap {
   display: inline-flex;
   align-items: center;
-  gap: var(--lmn-spin-gap, calc(8px * var(--lmn-spin-spacing-scale, var(--spacing-scale)) * var(--lmn-spin-gap-scale, var(--gap-scale))));
+  gap: 8px;
   color: var(--lmn-spin-fg-muted, var(--fg-muted));
 }
 
-.spin-label { font-size: var(--fs-sm); }
+.spin-label { font-size: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   .spin,

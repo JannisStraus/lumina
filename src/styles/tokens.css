@@ -1,20 +1,84 @@
-/* 自动生成：npm run gen:tokens；请编辑 tokens.source.css 或 Theme/presets.ts。 */
-/* 设计令牌源文件；默认调色板由 presets.ts 生成。 */
 /* ============================================================================
  * Lumina · Design Tokens
  * Override at :root or any ancestor element (e.g. <AppShell>) via data-* attrs.
  * ========================================================================== */
 
 :root {
+  /* ---- Surface (light) ---- */
+  --bg: #e8eef5;
+  --bg-raised: #edf2f8;
+  --bg-sunken: #dde4ed;
+  --fg: #3a4558;
+  --fg-muted: #7b8599;
+  --fg-subtle: #9ca7ba;
+  --border: rgba(130, 148, 175, 0.14);
+  --divider: rgba(130, 148, 175, 0.18);
+  --mask-bg: color-mix(in oklch, black 18%, transparent);
+
+  /* ---- Shadows ---- */
+  --shadow-dark: rgba(163, 177, 198, 0.55);
+  --shadow-light: rgba(255, 255, 255, 0.95);
 
   /* Distance multiplier — driven by ThemeProvider `intensity` (ThemePanel: 0..20 → 0.4..2.8). */
   --d: 1;
   --shadow-scale: 1;
   --shadow-float-scale: 1;
 
+  --shadow-blur: calc(12px * var(--d) * var(--shadow-scale));
+  --shadow-offset: calc(5px * var(--d) * var(--shadow-scale));
+  --shadow-inset-blur: calc(8px * var(--d) * var(--shadow-scale));
+  --shadow-inset-offset: calc(3px * var(--d) * var(--shadow-scale));
+
+  --neu-shadow-panel:
+    var(--shadow-offset) var(--shadow-offset) var(--shadow-blur) var(--shadow-dark),
+    calc(var(--shadow-offset) * -1) calc(var(--shadow-offset) * -1) var(--shadow-blur) var(--shadow-light);
+
+  --neu-shadow-control:
+    calc(var(--shadow-offset) * 0.5) calc(var(--shadow-offset) * 0.5) calc(var(--shadow-blur) * 0.6) var(--shadow-dark),
+    calc(var(--shadow-offset) * -0.5) calc(var(--shadow-offset) * -0.5) calc(var(--shadow-blur) * 0.6) var(--shadow-light);
+
+  --neu-shadow-lift:
+    calc(var(--shadow-offset) * 1.6) calc(var(--shadow-offset) * 1.6) calc(var(--shadow-blur) * 1.4) var(--shadow-dark),
+    calc(var(--shadow-offset) * -1.6) calc(var(--shadow-offset) * -1.6) calc(var(--shadow-blur) * 1.4) var(--shadow-light);
+
+  --neu-shadow-inset-strong:
+    inset var(--shadow-inset-offset) var(--shadow-inset-offset) var(--shadow-inset-blur) var(--shadow-dark),
+    inset calc(var(--shadow-inset-offset) * -1) calc(var(--shadow-inset-offset) * -1) var(--shadow-inset-blur) var(--shadow-light);
+
+  --neu-shadow-inset:
+    inset calc(var(--shadow-inset-offset) * 0.6) calc(var(--shadow-inset-offset) * 0.6) calc(var(--shadow-inset-blur) * 0.6) var(--shadow-dark),
+    inset calc(var(--shadow-inset-offset) * -0.6) calc(var(--shadow-inset-offset) * -0.6) calc(var(--shadow-inset-blur) * 0.6) var(--shadow-light);
+
+  --neu-shadow-subtle:
+    0.75px 0.75px 1.5px var(--shadow-dark),
+    -0.75px -0.75px 1.5px var(--shadow-light);
+
   /* Floating-overlay elevation.
      No top-left highlight — there's no continuous surface beneath an overlay
      panel, so the neumorphic light-reflection metaphor would read as a halo. */
+  --neu-shadow-float:
+    0 calc(var(--shadow-offset) * 1.8 * var(--shadow-float-scale)) calc(var(--shadow-blur) * 2.2 * var(--shadow-float-scale)) var(--shadow-dark),
+    0 calc(var(--shadow-offset) * 0.4 * var(--shadow-float-scale)) calc(var(--shadow-blur) * 0.7 * var(--shadow-float-scale)) var(--shadow-dark);
+
+  --neu-out: var(--neu-shadow-panel);
+  --neu-out-sm: var(--neu-shadow-control);
+  --neu-out-lg: var(--neu-shadow-lift);
+  --neu-in: var(--neu-shadow-inset-strong);
+  --neu-in-sm: var(--neu-shadow-inset);
+  --neu-flat: var(--neu-shadow-subtle);
+  --neu-float: var(--neu-shadow-float);
+
+  /* ---- Accent (default sky) ---- */
+  --accent: oklch(68% 0.14 235);
+  --accent-ink: oklch(42% 0.12 235);
+  --accent-soft: oklch(92% 0.04 235);
+  --accent-glow: oklch(68% 0.14 235 / 0.35);
+
+  /* ---- Semantic ---- */
+  --info:    oklch(68% 0.14 235);
+  --success: oklch(68% 0.14 150);
+  --warning: oklch(75% 0.14 75);
+  --danger:  oklch(64% 0.18 25);
 
   /* ---- Radius ---- */
   --r-xs: 8px;
@@ -25,11 +89,6 @@
   --r-pill: 999px;
 
   /* ---- Spacing ---- */
-  /* 库内留白倍率：总倍率与对应类别倍率相乘，不改变字号、控件高度或阴影。 */
-  --spacing-scale: 1;
-  --padding-scale: 1;
-  --gap-scale: 1;
-  --margin-scale: 1;
   --gap-1: 4px;
   --gap-2: 8px;
   --gap-3: 12px;
@@ -41,12 +100,13 @@
 
   /* ---- Control sizes (density) ---- */
   --ctrl-h: 40px;
-  --ctrl-h-sm: 32px;
-  --ctrl-h-lg: 48px;
-  --ctrl-pad-x: 16px;
+  --ctrl-h-sm: 30px;
+  --ctrl-h-lg: 52px;
+  --field-h-sm: 32px;
+  --field-h-lg: 48px;
+  --ctrl-pad-x: 18px;
   --ctrl-pad-x-sm: 12px;
-  --ctrl-pad-x-lg: 20px;
-  --ctrl-pad-y: 0px;
+  --ctrl-pad-x-lg: 24px;
 
   /* ---- Type ---- */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
@@ -65,23 +125,6 @@
   --dur-fast: 140ms;
   --dur: 220ms;
   --dur-slow: 360ms;
-  --ctrl-h-xs: 24px;
-  --ctrl-pad-x-xs: 8px;
-  --ctrl-icon-xs: 13px;
-  --ctrl-icon-sm: 14px;
-  --ctrl-icon-md: 16px;
-  --ctrl-icon-lg: 18px;
-  --r-2xs: 4px;
-  --fs-2xl: 16px;
-  --fs-3xl: 17px;
-  --fs-heading-sm: 21px;
-  --fs-heading-md: 26px;
-  --fs-heading-lg: 32px;
-  --on-accent: #fff;
-  --z-dropdown: 1000;
-  --z-modal: 1100;
-  --z-command: 1400;
-  --z-toast: 10000;
 }
 
 /* 尊重系统的减少动态效果偏好，同时保持组件状态切换事件可完成。 */
@@ -94,227 +137,84 @@
   }
 }
 
-/* 每个静态主题作用域重新求值，避免继承父作用域已解析的组合阴影。 */
-:root, [data-theme], [data-accent], [data-density] {
-
-  --neu-shadow-panel:
-    var(--shadow-offset) var(--shadow-offset) var(--shadow-blur) var(--shadow-dark),
-    calc(var(--shadow-offset) * -1) calc(var(--shadow-offset) * -1) var(--shadow-blur) var(--shadow-light), var(--edge-raised);
-
-  --neu-shadow-control:
-    calc(var(--shadow-offset) * 0.5) calc(var(--shadow-offset) * 0.5) calc(var(--shadow-blur) * 0.6) var(--shadow-dark),
-    calc(var(--shadow-offset) * -0.5) calc(var(--shadow-offset) * -0.5) calc(var(--shadow-blur) * 0.6) var(--shadow-light), var(--edge-raised);
-
-  --neu-shadow-lift:
-    calc(var(--shadow-offset) * 1.6) calc(var(--shadow-offset) * 1.6) calc(var(--shadow-blur) * 1.4) var(--shadow-dark),
-    calc(var(--shadow-offset) * -1.6) calc(var(--shadow-offset) * -1.6) calc(var(--shadow-blur) * 1.4) var(--shadow-light), var(--edge-raised);
-
-  --neu-shadow-inset-strong:
-    inset var(--shadow-inset-offset) var(--shadow-inset-offset) var(--shadow-inset-blur) var(--shadow-dark),
-    inset calc(var(--shadow-inset-offset) * -1) calc(var(--shadow-inset-offset) * -1) var(--shadow-inset-blur) var(--shadow-light), var(--edge-inset);
-
-  --neu-shadow-inset:
-    inset calc(var(--shadow-inset-offset) * 0.6) calc(var(--shadow-inset-offset) * 0.6) calc(var(--shadow-inset-blur) * 0.6) var(--shadow-dark),
-    inset calc(var(--shadow-inset-offset) * -0.6) calc(var(--shadow-inset-offset) * -0.6) calc(var(--shadow-inset-blur) * 0.6) var(--shadow-light), var(--edge-inset);
-
-  --neu-shadow-subtle:
-    0.75px 0.75px 1.5px var(--shadow-dark),
-    -0.75px -0.75px 1.5px var(--shadow-light), var(--edge-raised);
-  --neu-shadow-float:
-    0 calc(var(--shadow-offset) * 1.8 * var(--shadow-float-scale)) calc(var(--shadow-blur) * 2.2 * var(--shadow-float-scale)) var(--shadow-dark),
-    0 calc(var(--shadow-offset) * 0.4 * var(--shadow-float-scale)) calc(var(--shadow-blur) * 0.7 * var(--shadow-float-scale)) var(--shadow-dark);
-
-  --neu-out: var(--neu-shadow-panel);
-  --neu-out-sm: var(--neu-shadow-control);
-  --neu-out-lg: var(--neu-shadow-lift);
-  --neu-in: var(--neu-shadow-inset-strong);
-  --neu-in-sm: var(--neu-shadow-inset);
-  --neu-flat: var(--neu-shadow-subtle);
-  --neu-float: var(--neu-shadow-float);
-  --field-h-sm: var(--ctrl-h-sm);
-  --field-h-lg: var(--ctrl-h-lg);
-  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
-  --disabled-fg: var(--fg-subtle);
-  --disabled-bg: var(--bg-sunken);
-  --disabled-shadow: var(--neu-shadow-subtle);
-}
-
-:root, [data-theme="light"] {
+/* Explicit light reset for scoped ThemeProvider instances.
+   :root already has these defaults, but nested [data-theme="light"] must not
+   inherit a dark or custom parent surface. */
+:root[data-theme="light"],
+[data-theme="light"] {
   --bg: #e8eef5;
-  --info: oklch(68% 0.14 235);
-  --success: oklch(68% 0.14 150);
-  --warning: oklch(75% 0.14 75);
-  --danger: oklch(64% 0.18 25);
   --bg-raised: #edf2f8;
   --bg-sunken: #dde4ed;
   --fg: #3a4558;
-  --fg-muted: #596579;
-  --fg-subtle: #7a8597;
+  --fg-muted: #7b8599;
+  --fg-subtle: #9ca7ba;
   --border: rgba(130, 148, 175, 0.14);
   --divider: rgba(130, 148, 175, 0.18);
+  --mask-bg: color-mix(in oklch, black 18%, transparent);
   --shadow-dark: rgba(163, 177, 198, 0.55);
   --shadow-light: rgba(255, 255, 255, 0.95);
-  --shadow-scale: 1;
-  --shadow-float-scale: 1;
-  --accent: oklch(68% 0.14 235);
-  --accent-ink: oklch(42% 0.12 235);
-  --accent-soft: oklch(92% 0.04 235);
-  --accent-glow: oklch(68% 0.14 235 / 0.35);
-  --mask-bg: color-mix(in oklch, black 18%, transparent);
   --shadow-offset: calc(5px * var(--d) * var(--shadow-scale));
   --shadow-blur: calc(12px * var(--d) * var(--shadow-scale));
   --shadow-inset-offset: calc(3px * var(--d) * var(--shadow-scale));
   --shadow-inset-blur: calc(8px * var(--d) * var(--shadow-scale));
-  --edge-raised: inset 0 0 0 transparent;
-  --edge-inset: inset 0 0 0 transparent;
 }
 
+/* ---- Dark theme ----
+   深色模式的拟态不能照搬浅色思路:白色高光会变成刺眼的白圈。
+   这里做法:保留深色阴影给"下沉"深度,把"上凸高光"压到很低 alpha,
+   让整体更接近 flat-with-depth 而不是强烈的 3D 凸起。 */
+:root[data-theme="dark"],
 [data-theme="dark"] {
   --bg: #1b2030;
-  --info: oklch(78% 0.12 235);
-  --success: oklch(78% 0.14 150);
-  --warning: oklch(82% 0.14 75);
-  --danger: oklch(76% 0.16 25);
   --bg-raised: #242a3c;
   --bg-sunken: #151a27;
   --fg: #d8deeb;
   --fg-muted: #8b94ab;
-  --fg-subtle: #78839a;
+  --fg-subtle: #5f6a82;
   --border: rgba(0, 0, 0, 0.35);
   --divider: rgba(255, 255, 255, 0.06);
+  --mask-bg: color-mix(in oklch, black 55%, transparent);
+  /* 强 dark shadow 提供深度;light 高光几乎不可见,去掉白圈效果 */
   --shadow-dark: rgba(0, 0, 0, 0.55);
   --shadow-light: rgba(130, 145, 180, 0.06);
-  --shadow-scale: 1;
-  --shadow-float-scale: 1;
-  --accent: oklch(68% 0.14 235);
-  --accent-ink: oklch(82% 0.10 235);
-  --accent-soft: oklch(35% 0.08 235);
-  --accent-glow: oklch(68% 0.14 235 / 0.18);
-  --mask-bg: color-mix(in oklch, black 55%, transparent);
+  /* 同时收紧阴影尺寸,深色模式下拟态更内敛 */
   --shadow-offset: calc(3px * var(--d) * var(--shadow-scale));
   --shadow-blur: calc(8px * var(--d) * var(--shadow-scale));
   --shadow-inset-offset: calc(2px * var(--d) * var(--shadow-scale));
   --shadow-inset-blur: calc(5px * var(--d) * var(--shadow-scale));
-  --edge-raised: inset 0 1px 0 rgb(255 255 255 / 0.05);
-  --edge-inset: inset 0 0 0 1px rgb(0 0 0 / 0.28);
-}
-
-[data-accent="sky"] {
-  --accent: oklch(68% 0.14 235);
-  --accent-ink: oklch(42% 0.12 235);
-  --accent-soft: oklch(92% 0.04 235);
-  --accent-glow: oklch(68% 0.14 235 / 0.35);
-}
-
-[data-theme="dark"][data-accent="sky"] {
-  --accent: oklch(68% 0.14 235);
-  --accent-ink: oklch(82% 0.10 235);
-  --accent-soft: oklch(35% 0.08 235);
+  --accent-soft: oklch(35% 0.06 235);
+  --accent-ink: oklch(82% 0.09 235);
   --accent-glow: oklch(68% 0.14 235 / 0.18);
+  --info:    oklch(78% 0.12 235);
+  --success: oklch(78% 0.14 150);
+  --warning: oklch(82% 0.14 75);
+  --danger:  oklch(76% 0.16 25);
 }
 
-[data-accent="coral"] {
-  --accent: oklch(72% 0.16 35);
-  --accent-ink: oklch(48% 0.14 35);
-  --accent-soft: oklch(94% 0.04 35);
-  --accent-glow: oklch(72% 0.16 35 / 0.35);
-}
+/* 深色模式的 accent-glow 统一降低强度,避免按钮外圈过亮 */
+[data-theme="dark"][data-accent="sky"]    { --accent-soft: oklch(35% 0.08 235); --accent-ink: oklch(82% 0.10 235); --accent-glow: oklch(68% 0.14 235 / 0.18); }
+[data-theme="dark"][data-accent="coral"]  { --accent-soft: oklch(38% 0.09 35);  --accent-ink: oklch(84% 0.10 35);  --accent-glow: oklch(72% 0.16 35 / 0.18); }
+[data-theme="dark"][data-accent="mint"]   { --accent-soft: oklch(36% 0.08 165); --accent-ink: oklch(83% 0.10 165); --accent-glow: oklch(72% 0.13 165 / 0.18); }
+[data-theme="dark"][data-accent="violet"] { --accent-soft: oklch(36% 0.09 290); --accent-ink: oklch(82% 0.11 290); --accent-glow: oklch(66% 0.16 290 / 0.18); }
+[data-theme="dark"][data-accent="amber"]  { --accent-soft: oklch(38% 0.08 75);  --accent-ink: oklch(85% 0.10 75);  --accent-glow: oklch(76% 0.14 75 / 0.18); }
+[data-theme="dark"][data-accent="rose"]   { --accent-soft: oklch(38% 0.09 10);  --accent-ink: oklch(84% 0.11 10);  --accent-glow: oklch(68% 0.17 10 / 0.18); }
 
-[data-theme="dark"][data-accent="coral"] {
-  --accent: oklch(72% 0.16 35);
-  --accent-ink: oklch(84% 0.10 35);
-  --accent-soft: oklch(38% 0.09 35);
-  --accent-glow: oklch(72% 0.16 35 / 0.18);
-}
+/* ---- Accent palette ---- */
+[data-accent="sky"]    { --accent: oklch(68% 0.14 235); --accent-ink: oklch(42% 0.12 235); --accent-soft: oklch(92% 0.04 235); --accent-glow: oklch(68% 0.14 235 / 0.35); }
+[data-accent="coral"]  { --accent: oklch(72% 0.16 35);  --accent-ink: oklch(48% 0.14 35);  --accent-soft: oklch(94% 0.04 35);  --accent-glow: oklch(72% 0.16 35 / 0.35); }
+[data-accent="mint"]   { --accent: oklch(72% 0.13 165); --accent-ink: oklch(46% 0.11 165); --accent-soft: oklch(93% 0.04 165); --accent-glow: oklch(72% 0.13 165 / 0.35); }
+[data-accent="violet"] { --accent: oklch(66% 0.16 290); --accent-ink: oklch(44% 0.14 290); --accent-soft: oklch(93% 0.04 290); --accent-glow: oklch(66% 0.16 290 / 0.35); }
+[data-accent="amber"]  { --accent: oklch(76% 0.14 75);  --accent-ink: oklch(50% 0.12 75);  --accent-soft: oklch(94% 0.05 75);  --accent-glow: oklch(76% 0.14 75 / 0.35); }
+[data-accent="rose"]   { --accent: oklch(68% 0.17 10);  --accent-ink: oklch(46% 0.15 10);  --accent-soft: oklch(93% 0.04 10);  --accent-glow: oklch(68% 0.17 10 / 0.35); }
 
-[data-accent="mint"] {
-  --accent: oklch(72% 0.13 165);
-  --accent-ink: oklch(46% 0.11 165);
-  --accent-soft: oklch(93% 0.04 165);
-  --accent-glow: oklch(72% 0.13 165 / 0.35);
-}
+/* (dark-mode per-accent overrides are defined above, with --accent-glow included) */
 
-[data-theme="dark"][data-accent="mint"] {
-  --accent: oklch(72% 0.13 165);
-  --accent-ink: oklch(83% 0.10 165);
-  --accent-soft: oklch(36% 0.08 165);
-  --accent-glow: oklch(72% 0.13 165 / 0.18);
-}
-
-[data-accent="violet"] {
-  --accent: oklch(66% 0.16 290);
-  --accent-ink: oklch(44% 0.14 290);
-  --accent-soft: oklch(93% 0.04 290);
-  --accent-glow: oklch(66% 0.16 290 / 0.35);
-}
-
-[data-theme="dark"][data-accent="violet"] {
-  --accent: oklch(66% 0.16 290);
-  --accent-ink: oklch(82% 0.11 290);
-  --accent-soft: oklch(36% 0.09 290);
-  --accent-glow: oklch(66% 0.16 290 / 0.18);
-}
-
-[data-accent="amber"] {
-  --accent: oklch(76% 0.14 75);
-  --accent-ink: oklch(50% 0.12 75);
-  --accent-soft: oklch(94% 0.05 75);
-  --accent-glow: oklch(76% 0.14 75 / 0.35);
-}
-
-[data-theme="dark"][data-accent="amber"] {
-  --accent: oklch(76% 0.14 75);
-  --accent-ink: oklch(85% 0.10 75);
-  --accent-soft: oklch(38% 0.08 75);
-  --accent-glow: oklch(76% 0.14 75 / 0.18);
-}
-
-[data-accent="rose"] {
-  --accent: oklch(68% 0.17 10);
-  --accent-ink: oklch(46% 0.15 10);
-  --accent-soft: oklch(93% 0.04 10);
-  --accent-glow: oklch(68% 0.17 10 / 0.35);
-}
-
-[data-theme="dark"][data-accent="rose"] {
-  --accent: oklch(68% 0.17 10);
-  --accent-ink: oklch(84% 0.11 10);
-  --accent-soft: oklch(38% 0.09 10);
-  --accent-glow: oklch(68% 0.17 10 / 0.18);
-}
-
+/* ---- Density ---- */
 [data-density="compact"] {
-  --ctrl-h-xs: 20px;
-  --ctrl-h-sm: 28px;
-  --ctrl-h: 36px;
-  --ctrl-h-lg: 44px;
-  --gap-3: 8px;
-  --gap-4: 12px;
-  --gap-5: 14px;
-  --gap-6: 18px;
-  --gap-8: 24px;
+  --gap-3: 8px; --gap-4: 12px; --gap-5: 14px; --gap-6: 18px; --gap-8: 24px;
+  --ctrl-h: 34px; --ctrl-pad-x: 14px;
 }
-
-[data-density="comfortable"] {
-  --ctrl-h-xs: 24px;
-  --ctrl-h-sm: 32px;
-  --ctrl-h: 40px;
-  --ctrl-h-lg: 48px;
-  --gap-3: 12px;
-  --gap-4: 16px;
-  --gap-5: 20px;
-  --gap-6: 24px;
-  --gap-8: 32px;
-}
-
 [data-density="spacious"] {
-  --ctrl-h-xs: 28px;
-  --ctrl-h-sm: 36px;
-  --ctrl-h: 44px;
-  --ctrl-h-lg: 52px;
-  --gap-3: 16px;
-  --gap-4: 20px;
-  --gap-5: 26px;
-  --gap-6: 32px;
-  --gap-8: 44px;
+  --gap-3: 16px; --gap-4: 20px; --gap-5: 26px; --gap-6: 32px; --gap-8: 44px;
+  --ctrl-h: 46px; --ctrl-pad-x: 22px;
 }

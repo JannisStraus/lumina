@@ -16,7 +16,7 @@ import { Typography, Title, Text, Paragraph, Link } from "@fangxinyan/lumina";
 <Typography>
   <Typography.Title level={2}>Lumina 排版</Typography.Title>
   <Typography.Paragraph>...</Typography.Paragraph>
-  <Typography.Text tone="secondary">次要文字</Typography.Text>
+  <Typography.Text type="secondary">次要文字</Typography.Text>
   <Typography.Link href="..." external>外部链接</Typography.Link>
 </Typography>
 ```
@@ -30,7 +30,7 @@ import { Typography, Title, Text, Paragraph, Link } from "@fangxinyan/lumina";
 ### 语义色
 
 ```tsx
-<Typography.Text tone="success">...</Typography.Text>
+<Typography.Text type="success">...</Typography.Text>
 ```
 
 ### 文字修饰
@@ -76,7 +76,6 @@ import { Typography, Title, Text, Paragraph, Link } from "@fangxinyan/lumina";
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| type | `TypographyType` | — | 已弃用的 tone 别名；两者同时传入时 tone 优先 |
 | level | `1 | 2 | 3 | 4 | 5` | `1` | 标题级别 |
 
 
@@ -84,7 +83,7 @@ import { Typography, Title, Text, Paragraph, Link } from "@fangxinyan/lumina";
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| tone | `"secondary" | "success" | "warning" | "danger"` | — | 语义色 |
+| type | `"secondary" | "success" | "warning" | "danger"` | — | 语义色 |
 | disabled | `boolean` | `false` | 禁用态 |
 | mark / code / keyboard / underline / delete / strong / italic | `boolean` | `false` | 文字修饰 |
 | copyable | `boolean | CopyableConfig` | — | 显示复制按钮 |

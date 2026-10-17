@@ -2,7 +2,7 @@
 .avatar {
   --size: 40px;
   width: var(--size); height: var(--size);
-  border-radius: var(--r-pill);
+  border-radius: 999px;
   background: var(--lmn-avatar-bg, var(--bg));
   box-shadow: var(--lmn-avatar-neu-shadow-control, var(--neu-shadow-control));
   display: grid; place-items: center;
@@ -26,7 +26,7 @@
   bottom: 0; right: 0;
   width: 25%; height: 25%;
   min-width: 8px; min-height: 8px;
-  border-radius: var(--r-pill);
+  border-radius: 999px;
   background: var(--lmn-avatar-success, var(--success));
   box-shadow: 0 0 0 2px var(--lmn-avatar-bg, var(--bg));
 }

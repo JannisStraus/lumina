@@ -10,14 +10,6 @@ import { Tabs } from "@fangxinyan/lumina";
 
 ## 示例
 
-### 统一尺寸与状态
-
-统一尺寸与主题变量，实例样式仍优先。
-
-```tsx
-<Tabs size="sm" variant="segmented" items={[{key:"a",label:"小号"},{key:"b",label:"更多"}]} /><Tabs size="md" items={[{key:"a",label:"中号"},{key:"b",label:"更多"}]} />
-```
-
 ### 基础
 
 ```tsx
@@ -65,7 +57,6 @@ centered 让标签条在容器中水平居中。
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| size | `"sm" | "md" | "lg"` | `"md"` | 统一尺寸阶梯 |
 | items \* | `TabItem[]` | — | 标签数据 |
 | activeKey / defaultActiveKey | `string` | — | 受控/初始激活 |
 | onChange | `(key: string) => void` | — | 切换 |

@@ -12,7 +12,6 @@ const SectionCheckbox: React.FC<SectionCtx> = () => {
     <DocPage
       whenToUse={<p>在一组选项中进行多项选择,或单独切换某个开关项。</p>}
       demos={[
-      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Checkbox size=\"sm\" label=\"小号\" /><Checkbox size=\"md\" defaultChecked label=\"中号\" />", render: () => (<Row><Checkbox size="sm" label="小号" /><Checkbox size="md" defaultChecked label="中号" /></Row>) },
         {
           id: "basic",
           title: "基础用法",
@@ -99,7 +98,6 @@ const SectionCheckbox: React.FC<SectionCtx> = () => {
         {
           title: "Checkbox",
           rows: [
-          {"prop":"size","description":"统一尺寸阶梯","type":"\"sm\" | \"md\" | \"lg\"","default":"\"md\""},
             { prop: "checked / defaultChecked", description: "受控/初始", type: "boolean" },
             { prop: "indeterminate", description: "半选态", type: "boolean", default: "false" },
             { prop: "onChange", description: "变更", type: "(checked: boolean) => void" },

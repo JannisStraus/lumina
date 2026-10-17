@@ -5,20 +5,20 @@
   background: var(--lmn-list-bg, var(--bg));
   border-radius: var(--r-lg);
   box-shadow: var(--lmn-list-neu-shadow-inset, var(--neu-shadow-inset));
-  padding: var(--lmn-list-padding, var(--lmn-list-padding-y, calc(8px * var(--lmn-list-spacing-scale, var(--spacing-scale)) * var(--lmn-list-padding-scale, var(--padding-scale)))) var(--lmn-list-padding-x, calc(8px * var(--lmn-list-spacing-scale, var(--spacing-scale)) * var(--lmn-list-padding-scale, var(--padding-scale)))));
+  padding: 8px;
 }
 .list-item {
   display: flex;
   align-items: center;
-  gap: var(--lmn-list-gap, calc(12px * var(--lmn-list-spacing-scale, var(--spacing-scale)) * var(--lmn-list-gap-scale, var(--gap-scale))));
-  padding: var(--lmn-list-item-padding, var(--lmn-list-item-padding-y, calc(12px * var(--lmn-list-spacing-scale, var(--spacing-scale)) * var(--lmn-list-padding-scale, var(--padding-scale)))) var(--lmn-list-item-padding-x, calc(12px * var(--lmn-list-spacing-scale, var(--spacing-scale)) * var(--lmn-list-padding-scale, var(--padding-scale)))));
+  gap: 12px;
+  padding: 12px;
   border-radius: var(--r-sm);
-  transition: box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  transition: all var(--dur-fast) var(--ease);
 }
 .list-item-trigger {
   display: flex;
   align-items: center;
-  gap: calc(12px * var(--lmn-list-spacing-scale, var(--spacing-scale)) * var(--lmn-list-gap-scale, var(--gap-scale)));
+  gap: 12px;
   flex: 1;
   min-width: 0;
 }
@@ -35,11 +35,8 @@ button.list-item-trigger {
 .list-item.clickable:hover { background: var(--lmn-list-bg, var(--bg)); box-shadow: var(--lmn-list-neu-shadow-subtle, var(--neu-shadow-subtle)); }
 .list-item.selected { box-shadow: var(--lmn-list-neu-shadow-control, var(--neu-shadow-control)); background: var(--lmn-list-bg, var(--bg)); }
 .list.with-dividers .list-item + .list-item { border-top: 1px solid var(--lmn-list-divider, var(--divider)); border-radius: 0; }
-.list-item-meta { flex: 1; display: flex; flex-direction: column; gap: calc(2px * var(--lmn-list-spacing-scale, var(--spacing-scale)) * var(--lmn-list-gap-scale, var(--gap-scale))); min-width: 0; }
-.list-item-title { font-size: var(--fs-md); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.list-item-desc  { font-size: var(--fs-sm); color: var(--lmn-list-fg-muted, var(--fg-muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.list-item-actions { display: flex; gap: calc(6px * var(--lmn-list-spacing-scale, var(--spacing-scale)) * var(--lmn-list-gap-scale, var(--gap-scale))); align-items: center; flex-shrink: 0; }
+.list-item-meta { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.list-item-title { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-item-desc  { font-size: 12px; color: var(--lmn-list-fg-muted, var(--fg-muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-item-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
 .list-item-avatar { display: inline-flex; align-items: center; justify-content: center; color: var(--lmn-list-fg-muted, var(--fg-muted)); flex-shrink: 0; }
-
-/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
-.list-item-trigger:focus-visible { outline: 2px solid var(--lmn-list-accent, var(--accent)); outline-offset: -2px; }

@@ -1,4 +1,3 @@
-import { Row } from "./_shared";
 import * as React from "react";
 import { Pagination } from "lumina";
 import { DocPage } from "../docs";
@@ -20,7 +19,6 @@ const SectionPagination: React.FC<SectionCtx> = () => {
         </p>
       }
       demos={[
-      { id: "unified-contract", title: "统一尺寸与状态", description: "统一尺寸与主题变量，实例样式仍优先。", code: "<Pagination size=\"sm\" total={30} /><Pagination size=\"md\" total={30} />", render: () => (<Row><Pagination size="sm" total={30} /><Pagination size="md" total={30} /></Row>) },
         {
           id: "basic",
           title: "基础用法",
@@ -117,7 +115,6 @@ const SectionPagination: React.FC<SectionCtx> = () => {
         {
           title: "Pagination",
           rows: [
-          {"prop":"size","description":"统一尺寸阶梯","type":"\"sm\" | \"md\" | \"lg\"","default":"\"sm\""},
             { prop: "total", description: "数据总条数；负数或非有限值按 0 处理并取整数", type: "number", required: true },
             { prop: "pageSize", description: "每页条数；非正数或非有限值回退为 10 并取整数", type: "number", default: "10" },
             { prop: "page / defaultPage", description: "受控/初始页码；取整数并夹紧到 1..总页数", type: "number", default: "1" },

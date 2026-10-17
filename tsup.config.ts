@@ -40,7 +40,5 @@ export default defineConfig({
     });
     await fs.writeFile("dist/styles.css", out.css, "utf8");
     await fs.copyFile("src/styles/tokens.css", "dist/tokens.css");
-    await fs.copyFile("src/styles/base.css", "dist/base.css");
-    await fs.copyFile("src/styles/utilities.css", "dist/utilities.css");
   },
 });

@@ -2,7 +2,7 @@
 .cmdp-overlay {
   position: fixed;
   inset: 0;
-  z-index: var(--z-command);
+  z-index: 4000;
   background: var(--mask-bg);
   display: flex;
   justify-content: center;
@@ -29,23 +29,23 @@
 }
 
 .cmdp-search {
-  padding: var(--lmn-command-palette-padding, var(--lmn-command-palette-padding-y, calc(12px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)))) var(--lmn-command-palette-padding-x, calc(12px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)))) var(--lmn-command-palette-padding-y, calc(10px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)))));
+  padding: 12px 12px 10px;
 }
 
 .cmdp-list {
   overflow-y: auto;
-  padding: var(--lmn-command-palette-padding, var(--lmn-command-palette-padding-y, calc(6px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)))) var(--lmn-command-palette-padding-x, calc(6px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)))));
+  padding: 6px;
   flex: 1;
   min-height: 60px;
 }
 
-.cmdp-group + .cmdp-group { margin-top: calc(4px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-margin-scale, var(--margin-scale))); }
+.cmdp-group + .cmdp-group { margin-top: 4px; }
 .cmdp-group-head {
-  font-size: var(--fs-xs);
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--lmn-command-palette-fg-subtle, var(--fg-subtle));
-  padding: calc(8px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale))) calc(10px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale))) calc(4px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)));
+  padding: 8px 10px 4px;
   font-weight: 600;
 }
 
@@ -53,15 +53,15 @@
   display: grid;
   grid-template-columns: 20px 1fr auto;
   align-items: center;
-  gap: var(--lmn-command-palette-gap, calc(10px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-gap-scale, var(--gap-scale))));
+  gap: 10px;
   width: 100%;
-  padding: var(--lmn-command-palette-item-padding, var(--lmn-command-palette-item-padding-y, calc(9px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)))) var(--lmn-command-palette-item-padding-x, calc(10px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)))));
+  padding: 9px 10px;
   border: none;
   background: transparent;
   box-shadow: none;
   color: var(--lmn-command-palette-fg, var(--fg));
   font: inherit;
-  font-size: var(--fs-md);
+  font-size: 13px;
   text-align: left;
   border-radius: var(--r-sm);
   cursor: pointer;
@@ -90,52 +90,49 @@
   white-space: nowrap;
 }
 .cmdp-desc {
-  font-size: var(--fs-sm);
+  font-size: 11.5px;
   color: var(--lmn-command-palette-fg-subtle, var(--fg-subtle));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.cmdp-item.active:not(:disabled) .cmdp-desc { color: inherit; }
+.cmdp-item.active:not(:disabled) .cmdp-desc { color: inherit; opacity: 0.75; }
 
 .cmdp-shortcut {
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: 11px;
   color: var(--lmn-command-palette-fg-subtle, var(--fg-subtle));
 }
-.cmdp-item.active:not(:disabled) .cmdp-shortcut { color: inherit; }
+.cmdp-item.active:not(:disabled) .cmdp-shortcut { color: inherit; opacity: 0.8; }
 
 .cmdp-empty {
-  padding: calc(28px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale))) calc(16px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)));
+  padding: 28px 16px;
   text-align: center;
   color: var(--lmn-command-palette-fg-subtle, var(--fg-subtle));
-  font-size: var(--fs-md);
+  font-size: 13px;
 }
 
 .cmdp-footer {
   display: flex;
-  gap: calc(16px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-gap-scale, var(--gap-scale)));
-  padding: calc(8px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale))) calc(14px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)));
+  gap: 16px;
+  padding: 8px 14px;
   border-top: 1px solid var(--lmn-command-palette-divider, var(--divider));
   background: var(--lmn-command-palette-bg-sunken, var(--bg-sunken));
-  font-size: var(--fs-sm);
+  font-size: 11.5px;
   color: var(--lmn-command-palette-fg-subtle, var(--fg-subtle));
 }
-.cmdp-footer span { display: inline-flex; align-items: center; gap: calc(4px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-gap-scale, var(--gap-scale))); }
+.cmdp-footer span { display: inline-flex; align-items: center; gap: 4px; }
 
 .cmdp-kbd {
   display: inline-grid;
   place-items: center;
   min-width: 18px;
   height: 18px;
-  padding: 0 calc(5px * var(--lmn-command-palette-spacing-scale, var(--spacing-scale)) * var(--lmn-command-palette-padding-scale, var(--padding-scale)));
-  border-radius: var(--r-xs);
+  padding: 0 5px;
+  border-radius: 5px;
   background: var(--lmn-command-palette-bg, var(--bg));
   box-shadow: var(--lmn-command-palette-neu-shadow-subtle, var(--neu-shadow-subtle));
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: 10.5px;
   color: var(--lmn-command-palette-fg-muted, var(--fg-muted));
 }
-
-/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
-.cmdp-item:focus-visible { outline: 2px solid var(--lmn-command-palette-accent, var(--accent)); outline-offset: 2px; }

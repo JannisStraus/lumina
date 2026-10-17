@@ -1,9 +1,9 @@
 /* ============ Alert ============ */
 .alert {
   display: flex;
-  gap: var(--lmn-alert-gap, calc(12px * var(--lmn-alert-spacing-scale, var(--spacing-scale)) * var(--lmn-alert-gap-scale, var(--gap-scale))));
+  gap: 12px;
   align-items: flex-start;
-  padding: var(--lmn-alert-padding, var(--lmn-alert-padding-y, calc(14px * var(--lmn-alert-spacing-scale, var(--spacing-scale)) * var(--lmn-alert-padding-scale, var(--padding-scale)))) var(--lmn-alert-padding-x, calc(16px * var(--lmn-alert-spacing-scale, var(--spacing-scale)) * var(--lmn-alert-padding-scale, var(--padding-scale)))));
+  padding: 14px 16px;
   border-radius: var(--r-md);
   background: var(--lmn-alert-bg, var(--bg));
   box-shadow: var(--lmn-alert-neu-shadow-inset, var(--neu-shadow-inset));
@@ -13,7 +13,7 @@
   width: 20px; height: 20px;
   display: grid; place-items: center;
   flex-shrink: 0;
-  margin-top: calc(1px * var(--lmn-alert-spacing-scale, var(--spacing-scale)) * var(--lmn-alert-margin-scale, var(--margin-scale)));
+  margin-top: 1px;
   line-height: 0;
 }
 .alert-ico img {
@@ -27,8 +27,8 @@
 .alert.warning .alert-ico { color: var(--lmn-alert-warning, var(--warning)); }
 .alert.danger  .alert-ico { color: var(--lmn-alert-danger, var(--danger)); }
 .alert-body  { flex: 1; min-width: 0; }
-.alert-title { font-size: var(--fs-md); font-weight: 600; margin-bottom: calc(3px * var(--lmn-alert-spacing-scale, var(--spacing-scale)) * var(--lmn-alert-margin-scale, var(--margin-scale))); line-height: 1.4; }
-.alert-desc  { font-size: var(--fs-sm); color: var(--lmn-alert-fg-muted, var(--fg-muted)); line-height: 1.55; }
+.alert-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; line-height: 1.4; }
+.alert-desc  { font-size: 12px; color: var(--lmn-alert-fg-muted, var(--fg-muted)); line-height: 1.55; }
 .alert.no-title { align-items: center; }
 .alert.no-title .alert-ico { margin-top: 0; }
 .alert.no-icon { gap: 0; }
@@ -36,20 +36,18 @@
 .alert-action {
   display: flex;
   align-items: center;
-  gap: calc(6px * var(--lmn-alert-spacing-scale, var(--spacing-scale)) * var(--lmn-alert-gap-scale, var(--gap-scale)));
+  gap: 6px;
   flex-shrink: 0;
-  margin-left: calc(4px * var(--lmn-alert-spacing-scale, var(--spacing-scale)) * var(--lmn-alert-margin-scale, var(--margin-scale)));
+  margin-left: 4px;
 }
-.alert:has(.alert-close) .alert-action { margin-right: calc(26px * var(--lmn-alert-spacing-scale, var(--spacing-scale)) * var(--lmn-alert-margin-scale, var(--margin-scale))); }
+.alert:has(.alert-close) .alert-action { margin-right: 26px; }
 
 .alert-close {
   position: absolute; top: 10px; right: 10px;
-  width: 22px; height: 22px; border-radius: var(--r-xs);
+  width: 22px; height: 22px; border-radius: 7px;
   display: grid; place-items: center;
   color: var(--lmn-alert-fg-subtle, var(--fg-subtle));
   cursor: pointer;
   border: none; background: transparent;
 }
 .alert-close:hover { color: var(--lmn-alert-fg, var(--fg)); background: var(--lmn-alert-bg, var(--bg)); box-shadow: var(--lmn-alert-neu-shadow-subtle, var(--neu-shadow-subtle)); }
-
-.alert-close:focus-visible { outline: 2px solid var(--lmn-alert-accent, var(--accent)); outline-offset: 2px; }

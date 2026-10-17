@@ -205,7 +205,6 @@ const COMPONENT_ALIAS = {
   switch: ["Switch"],
   checkbox: ["Checkbox"],
   radio: ["Radio", "RadioGroup"],
-  segmented: ["Segmented", "Text"],
   slider: ["Slider"],
   select: ["Select"],
   cascader: ["Cascader"],

@@ -4,7 +4,7 @@
   position: relative;
   border-radius: var(--r-md);
   background: var(--lmn-image-bg, var(--bg));
-  padding: var(--lmn-image-padding, var(--lmn-image-padding-y, calc(6px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale)))) var(--lmn-image-padding-x, calc(6px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale)))));
+  padding: 6px;
   box-shadow: var(--lmn-image-neu-shadow-control, var(--neu-shadow-control));
   overflow: hidden;
   line-height: 0;
@@ -24,7 +24,7 @@
 .n-image-frame {
   position: relative;
   overflow: hidden;
-  border-radius: calc(var(--r-md) - var(--gap-1));
+  border-radius: calc(var(--r-md) - 4px);
   box-shadow: var(--lmn-image-neu-shadow-inset, var(--neu-shadow-inset));
   background: var(--lmn-image-bg-sunken, var(--bg-sunken));
 }
@@ -63,9 +63,9 @@
   top: 10px;
   right: 10px;
   display: flex;
-  gap: calc(4px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-gap-scale, var(--gap-scale)));
-  padding: calc(4px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale)));
-  border-radius: var(--r-pill);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
   background: color-mix(in oklch, black 32%, transparent);
   backdrop-filter: blur(14px) saturate(1.2);
   border: 1px solid color-mix(in oklch, white 18%, transparent);
@@ -80,7 +80,7 @@
   height: 26px;
   border: 0;
   padding: 0;
-  border-radius: var(--r-pill);
+  border-radius: 999px;
   display: grid;
   place-items: center;
   color: rgba(255,255,255,0.85);
@@ -90,7 +90,7 @@
 }
 .image-actions .ia-btn:hover {
   background: color-mix(in oklch, white 22%, transparent);
-  color: var(--on-accent);
+  color: white;
 }
 .image-hint {
   position: absolute;
@@ -98,12 +98,12 @@
   bottom: 10px;
   display: inline-flex;
   align-items: center;
-  gap: calc(4px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-gap-scale, var(--gap-scale)));
-  padding: calc(4px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale))) calc(10px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale)));
-  font-size: var(--fs-xs);
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
   font-weight: 500;
   color: rgba(255,255,255,0.95);
-  border-radius: var(--r-pill);
+  border-radius: 999px;
   background: color-mix(in oklch, black 38%, transparent);
   backdrop-filter: blur(12px) saturate(1.2);
   border: 1px solid color-mix(in oklch, white 16%, transparent);
@@ -120,8 +120,8 @@
   backdrop-filter: blur(16px);
   display: grid; place-items: center;
   overflow: hidden;
-  padding: calc(min(8vh, 72px) * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale))) calc(var(--gap-8) * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale))) calc(var(--gap-8) * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale)));
-  z-index: var(--z-modal);
+  padding: min(8vh, 72px) var(--gap-8) var(--gap-8);
+  z-index: 500;
   animation: fadeIn var(--dur) var(--ease);
 }
 .image-preview-overlay:focus {
@@ -136,16 +136,17 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: calc(var(--gap-2) * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-gap-scale, var(--gap-scale)));
+  gap: var(--gap-2);
   max-width: min(calc(100vw - 32px), 720px);
-  padding: calc(6px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale)));
+  padding: 6px;
   overflow-x: auto;
   color: var(--image-preview-toolbar-ink);
   border: 1px solid color-mix(in oklch, var(--lmn-image-accent, var(--accent)) 14%, var(--lmn-image-border, var(--border)));
   border-radius: var(--r-pill);
   background: color-mix(in oklch, var(--lmn-image-bg-raised, var(--bg-raised)) 92%, var(--lmn-image-accent-soft, var(--accent-soft)));
   box-shadow:
-    var(--lmn-image-neu-float, var(--neu-float));
+    var(--lmn-image-neu-float, var(--neu-float)),
+    0 0 0 1px color-mix(in oklch, var(--lmn-image-accent-glow, var(--accent-glow)) 22%, transparent);
   backdrop-filter: blur(18px) saturate(1.2);
   transform: translateX(-50%);
 }
@@ -177,14 +178,14 @@
 }
 .image-preview-ratio {
   min-width: 46px;
-  padding-inline: calc(10px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale)));
+  padding-inline: 10px;
   font-family: var(--font-mono);
 }
 .image-preview-toolbar-slot {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: calc(var(--gap-2) * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-gap-scale, var(--gap-scale)));
+  gap: var(--gap-2);
 }
 .image-preview-img {
   max-width: 80vw;
@@ -199,7 +200,7 @@
 
 @media (max-width: 640px) {
   .image-preview-overlay {
-    padding: calc(76px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale))) calc(var(--gap-4) * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale))) calc(var(--gap-4) * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale)));
+    padding: 76px var(--gap-4) var(--gap-4);
   }
   .image-preview-toolbar {
     top: var(--gap-4);
@@ -214,7 +215,7 @@
   position: relative;
   border-radius: var(--r-sm);
   background: var(--lmn-image-bg, var(--bg));
-  padding: calc(6px * var(--lmn-image-spacing-scale, var(--spacing-scale)) * var(--lmn-image-padding-scale, var(--padding-scale)));
+  padding: 6px;
   box-shadow: var(--lmn-image-neu-shadow-control, var(--neu-shadow-control));
   overflow: hidden;
   line-height: 0;
@@ -262,8 +263,3 @@
   width: 100%;
   height: 100%;
 }
-
-/* 组件自己的键盘轮廓不依赖全局阴影规则，也不覆盖错误态阴影。 */
-.n-image[tabindex]:focus-visible,
-.image-actions button:focus-visible,
-.image-preview button:focus-visible { outline: 2px solid var(--lmn-image-accent, var(--accent)); outline-offset: 2px; }

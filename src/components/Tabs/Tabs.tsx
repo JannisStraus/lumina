@@ -2,7 +2,6 @@ import "../../styles/tokens.css";
 import "../../styles/shared.css";
 import "./Tabs.css";
 import * as React from "react";
-import { SegmentedControl } from "../Segmented/SegmentedControl";
 import { withComponentTheme, type ComponentThemeProps } from "../Theme/ComponentTheme";
 
 export interface TabItem {
@@ -20,8 +19,6 @@ export interface TabsProps
   defaultActiveKey?: string;
   onChange?: (key: string) => void;
   variant?: "line" | "pill" | "segmented";
-  /** 标签栏高度尺寸。 */
-  size?: "sm" | "md" | "lg";
   /** Center-align the tab bar horizontally. */
   centered?: boolean;
   /** 标签条容器的附加类名。 */
@@ -44,7 +41,6 @@ const TabsBase = React.forwardRef<HTMLDivElement, TabsProps>(({
   defaultActiveKey,
   onChange,
   variant = "line",
-  size = "md",
   centered,
   tabBarClassName = "",
   contentClassName = "",
@@ -91,24 +87,13 @@ const TabsBase = React.forwardRef<HTMLDivElement, TabsProps>(({
       className={[
         "tabs",
         variant,
-        size,
         centered ? "centered" : "",
         fill ? "fill" : "",
         className,
       ].filter(Boolean).join(" ")}
       {...rest}
     >
-      {variant === "segmented" ? (
-        <SegmentedControl mode="tabs" cssPrefix="tabs" size={size}
-          options={items.map(item => ({ value: item.key, label: item.label, disabled: item.disabled }))}
-          value={current} onChange={select} className={["tabs-nav", tabBarClassName].filter(Boolean).join(" ")}
-          itemAttributes={(option, index) => ({
-            id: `${baseId}-tab-${index}`,
-            "aria-controls": items[index].content !== undefined ? `${baseId}-panel-${index}` : undefined,
-          })}
-        />
-      ) : (
-        <div className={["tabs-nav", tabBarClassName].filter(Boolean).join(" ")} role="tablist">
+      <div className={["tabs-nav", tabBarClassName].filter(Boolean).join(" ")} role="tablist">
         {items.map((it, index) => (
           <button
             ref={(node) => {
@@ -131,7 +116,6 @@ const TabsBase = React.forwardRef<HTMLDivElement, TabsProps>(({
           </button>
         ))}
       </div>
-      )}
       {active?.content !== undefined && (
         <div
           id={`${baseId}-panel-${activeIndex}`}

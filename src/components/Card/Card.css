@@ -6,7 +6,7 @@
   color: var(--lmn-card-fg, var(--fg));
   border-radius: var(--r-lg);
   box-shadow: var(--lmn-card-neu-shadow-panel, var(--neu-shadow-panel));
-  padding: var(--lmn-card-padding, var(--lmn-card-padding-y, calc(var(--gap-5) * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-padding-scale, var(--padding-scale)))) var(--lmn-card-padding-x, calc(var(--gap-5) * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-padding-scale, var(--padding-scale)))));
+  padding: var(--gap-5);
   position: relative;
 }
 .card.fill {
@@ -18,15 +18,16 @@
 .card.flat   { box-shadow: var(--lmn-card-neu-shadow-subtle, var(--neu-shadow-subtle)); }
 .card.sunken { box-shadow: var(--lmn-card-neu-shadow-inset-strong, var(--neu-shadow-inset-strong)); }
 .card.pad-none { padding: 0; }
-.card.pad-sm   { padding: var(--lmn-card-padding, var(--lmn-card-padding-y, calc(var(--gap-3) * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-padding-scale, var(--padding-scale)))) var(--lmn-card-padding-x, calc(var(--gap-3) * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-padding-scale, var(--padding-scale))))); }
-.card.pad-lg   { padding: var(--lmn-card-padding, var(--lmn-card-padding-y, calc(var(--gap-6) * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-padding-scale, var(--padding-scale)))) var(--lmn-card-padding-x, calc(var(--gap-6) * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-padding-scale, var(--padding-scale))))); }
+.card.pad-sm   { padding: var(--gap-3); }
+.card.pad-lg   { padding: var(--gap-6); }
 
 .card.hoverable {
   transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .card.interactive { cursor: pointer; }
-.card.interactive.disabled { cursor: not-allowed; }
+.card.interactive.disabled { cursor: not-allowed; opacity: 0.68; }
 .card.hoverable:hover {
+  transform: translateY(-3px);
   box-shadow: var(--lmn-card-neu-shadow-lift, var(--neu-shadow-lift));
 }
 .card.hoverable.flat:hover { box-shadow: var(--lmn-card-neu-shadow-control, var(--neu-shadow-control)); }
@@ -46,19 +47,19 @@
   white-space: nowrap;
 }
 .card:has(> .card-interactive-control:focus-visible) {
-  box-shadow: var(--lmn-card-neu-shadow-panel, var(--neu-shadow-panel)), var(--lmn-card-focus-ring, var(--focus-ring));
+  box-shadow: var(--lmn-card-neu-shadow-panel, var(--neu-shadow-panel)), 0 0 0 2px var(--lmn-card-accent-glow, var(--accent-glow));
 }
 
 .card-head {
   display: flex; align-items: flex-start; justify-content: space-between;
-  gap: calc(var(--gap-3) * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-gap-scale, var(--gap-scale))); margin-bottom: calc(var(--gap-4) * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-margin-scale, var(--margin-scale)));
+  gap: var(--gap-3); margin-bottom: var(--gap-4);
 }
-.card-titles { display: flex; flex-direction: column; gap: calc(2px * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-gap-scale, var(--gap-scale))); }
-.card-title { font-size: var(--fs-xl); font-weight: 600; }
-.card-desc  { font-size: var(--fs-sm); color: var(--lmn-card-fg-muted, var(--fg-muted)); }
-.card-actions { display: flex; gap: calc(6px * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-gap-scale, var(--gap-scale))); }
+.card-titles { display: flex; flex-direction: column; gap: 2px; }
+.card-title { font-size: 15px; font-weight: 600; }
+.card-desc  { font-size: 12px; color: var(--lmn-card-fg-muted, var(--fg-muted)); }
+.card-actions { display: flex; gap: 6px; }
 .card-body {
-  font-size: var(--fs-md);
+  font-size: 13px;
   min-width: 0;
   position: relative;
 }
@@ -66,7 +67,7 @@
 .card-body.body-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--lmn-card-gap, calc(var(--gap-3) * var(--lmn-card-spacing-scale, var(--spacing-scale)) * var(--lmn-card-gap-scale, var(--gap-scale))));
+  gap: var(--gap-3);
 }
 .card-body.body-fill {
   display: flex;
@@ -90,7 +91,8 @@
   place-items: center;
   background: var(--card-loading-bg);
   box-shadow:
-    inset calc(var(--lmn-card-shadow-inset-offset, var(--shadow-inset-offset)) * 0.45) calc(var(--lmn-card-shadow-inset-offset, var(--shadow-inset-offset)) * 0.45) calc(var(--lmn-card-shadow-inset-blur, var(--shadow-inset-blur)) * 0.45) color-mix(in oklch, var(--lmn-card-shadow-dark, var(--shadow-dark)) 55%, transparent), inset calc(var(--lmn-card-shadow-inset-offset, var(--shadow-inset-offset)) * -0.45) calc(var(--lmn-card-shadow-inset-offset, var(--shadow-inset-offset)) * -0.45) calc(var(--lmn-card-shadow-inset-blur, var(--shadow-inset-blur)) * 0.45) color-mix(in oklch, var(--lmn-card-shadow-light, var(--shadow-light)) 72%, transparent);
+    inset calc(var(--lmn-card-shadow-inset-offset, var(--shadow-inset-offset)) * 0.45) calc(var(--lmn-card-shadow-inset-offset, var(--shadow-inset-offset)) * 0.45) calc(var(--lmn-card-shadow-inset-blur, var(--shadow-inset-blur)) * 0.45) color-mix(in oklch, var(--lmn-card-shadow-dark, var(--shadow-dark)) 55%, transparent),
+    inset calc(var(--lmn-card-shadow-inset-offset, var(--shadow-inset-offset)) * -0.45) calc(var(--lmn-card-shadow-inset-offset, var(--shadow-inset-offset)) * -0.45) calc(var(--lmn-card-shadow-inset-blur, var(--shadow-inset-blur)) * 0.45) color-mix(in oklch, var(--lmn-card-shadow-light, var(--shadow-light)) 72%, transparent);
   color: var(--lmn-card-fg-muted, var(--fg-muted));
   z-index: 1;
 }

@@ -10,14 +10,6 @@ import { Checkbox } from "@fangxinyan/lumina";
 
 ## 示例
 
-### 统一尺寸与状态
-
-统一尺寸与主题变量，实例样式仍优先。
-
-```tsx
-<Checkbox size="sm" label="小号" /><Checkbox size="md" defaultChecked label="中号" />
-```
-
 ### 基础用法
 
 ```tsx
@@ -65,7 +57,6 @@ indeterminate 用来表示部分选中。
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| size | `"sm" | "md" | "lg"` | `"md"` | 统一尺寸阶梯 |
 | checked / defaultChecked | `boolean` | — | 受控/初始 |
 | indeterminate | `boolean` | `false` | 半选态 |
 | onChange | `(checked: boolean) => void` | — | 变更 |

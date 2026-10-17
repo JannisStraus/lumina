@@ -1,6 +1,5 @@
 import * as React from "react";
 import { DatePicker, DateTimePicker, TimePicker } from "../src";
-import { Segmented, Button, Switch, AutoComplete, Cascader, Slider, Text } from "../src";
 import type {
   AlertProps,
   AppShellProps,
@@ -243,23 +242,3 @@ export function pickerFocusContractSmoke(): React.ReactElement {
       value={null} open={false} onOpenChange={onOpenChange} />
   </>;
 }
-
-/** 间距配置类型与主题面板入口必须从根出口可用。 */
-export const spacingTokenSmoke: import("../src").ThemeSpacingTokens = {
-  "spacing-scale": "0.8", "padding-scale": "0.75", "ctrl-pad-x": "10px", "overlay-body-padding": "8px",
-};
-/** 主题管理器公开的 spacing 分区支持配置。 */
-export const spacingSectionSmoke: import("../src").ThemePanelSection = "spacing";
-
-/** 新增公共组件必须保留 DOM ref、原生属性和主题能力，数字 0 也必须是有效受控值。 */
-export const unifiedComponentSmoke = <>
-  <Segmented<number> ref={React.createRef<HTMLDivElement>()} options={[{ value: 0, label: "零" }]}
-    value={0} onChange={value => value.toFixed()} theme="mint" className="custom" style={{ padding: 0 }} id="segmented"
-    data-test="segment" aria-label="分段选择" name="mode" required />
-  <Button size="xs" variant="soft" />
-  <Switch size="lg" />
-  <AutoComplete options={[]} invalid />
-  <Cascader options={[]} invalid size="sm" />
-  <Slider invalid size="sm" />
-  <Text tone="success" type="danger">兼容旧属性</Text>
-</>;

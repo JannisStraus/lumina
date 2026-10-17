@@ -82,7 +82,6 @@ function verifyTypeSmoke() {
   const smokeSource = `import * as React from "react";
 import {
   Button,
-  Segmented,
   Calendar,
   Card,
   Checkbox,
@@ -722,8 +721,6 @@ void LUMINA_THEME_PRESETS.graphite;
 void cloneLuminaThemePreset("ember");
 const pickedLuminaThemes = pickLuminaThemePresets(["light", "dark"] as const);
 void pickedLuminaThemes.dark.tokens;
-
-const segmentedSmoke = <Segmented<number> options={[{ value: 0, label: "零" }]} value={0} onChange={value => value.toFixed()} ref={React.createRef<HTMLDivElement>()} className="consumer" style={{ padding: 0 }} data-check="yes" aria-label="分段" theme="mint" />;
 `;
 
   fs.writeFileSync(smokeFile, smokeSource, "utf8");

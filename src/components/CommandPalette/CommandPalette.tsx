@@ -122,7 +122,7 @@ const CommandPaletteBase = React.forwardRef<HTMLDivElement, CommandPaletteProps>
   const panelRef = React.useRef<HTMLDivElement | null>(null);
   const wasOpenRef = React.useRef(false);
   const listId = React.useId();
-  const overlayZIndex = useOverlayZIndex(open, undefined, "command");
+  const overlayZIndex = useOverlayZIndex(open);
 
   const filtered = React.useMemo(() => items.filter((it) => filter(it, query)), [items, query, filter]);
 

@@ -49,7 +49,7 @@ Peer deps: `react@>=18`, `react-dom@>=18`.
 
 ```tsx
 import { Button, Card, toast, ToastContainer } from "@fangxinyan/lumina";
-import "@fangxinyan/lumina/styles"; // 组件样式 + 设计令牌，不重置宿主页面
+import "@fangxinyan/lumina/styles"; // 全局样式 + 设计令牌
 
 export default function App() {
   return (
@@ -87,7 +87,7 @@ lumina/
 │   ├── components/       # 每个组件一个目录，包含 .tsx / .css / index.ts
 │   ├── styles/
 │   │   ├── tokens.css    # 设计令牌（主题 / 颜色 / 阴影 / 间距）
-│   │   ├── base.css      # Lumina 组件基础样式（不重置宿主页面）
+│   │   ├── base.css      # 基础样式（body / scrollbar / focus）
 │   │   ├── shared.css    # 共享动画 / 跨组件样式
 │   │   └── index.css     # 完整样式入口
 │   └── index.ts          # 公共出口

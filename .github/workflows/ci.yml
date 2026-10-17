@@ -34,7 +34,6 @@ jobs:
           REQUESTED_VALIDATION_SCOPE: ${{ inputs.validation_scope }}
 
       - run: npm ci
-      - run: npm run verify:tokens
       - if: steps.validation.outputs.scope != 'select'
         run: npm run typecheck
       - if: steps.validation.outputs.scope != 'select'

@@ -10,14 +10,6 @@ import { Pagination } from "@fangxinyan/lumina";
 
 ## 示例
 
-### 统一尺寸与状态
-
-统一尺寸与主题变量，实例样式仍优先。
-
-```tsx
-<Pagination size="sm" total={30} /><Pagination size="md" total={30} />
-```
-
 ### 基础用法
 
 ```tsx
@@ -83,7 +75,6 @@ import { Pagination } from "@fangxinyan/lumina";
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| size | `"sm" | "md" | "lg"` | `"sm"` | 统一尺寸阶梯 |
 | total \* | `number` | — | 数据总条数；负数或非有限值按 0 处理并取整数 |
 | pageSize | `number` | `10` | 每页条数；非正数或非有限值回退为 10 并取整数 |
 | page / defaultPage | `number` | `1` | 受控/初始页码；取整数并夹紧到 1..总页数 |

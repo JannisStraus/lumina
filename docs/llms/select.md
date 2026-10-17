@@ -218,7 +218,7 @@ loading 时显示 spinner,emptyContent 自定义空态。
 | listHeight | `number` | `260` | 菜单选项滚动区域最大高度 |
 | popupStyle | `CSSProperties` | — | Portal 菜单内联样式，可覆盖宽度或高度 |
 | size | `"sm" | "md" | "lg"` | `"md"` | 尺寸 |
-| invalid | `boolean` | `false` | 错误态，同时输出 aria-invalid；显式 ARIA 属性优先 |
+| invalid | `boolean` | `false` | 错误态 |
 | disabled | `boolean` | `false` | 禁用 |
 
 

@@ -1,6 +1,6 @@
 # 设计令牌 Design Tokens
 
-默认调色板以 `src/components/Theme/presets.ts` 为唯一来源；非颜色基础令牌在 `src/styles/tokens.source.css` 维护。运行 `npm run gen:tokens` 生成 `src/styles/tokens.css`，`npm run verify:tokens` 检查是否同步。覆写 `:root` 或任意祖先元素的 CSS 变量即可定制。
+所有令牌在 `src/styles/tokens.css` 定义。覆写 `:root` 或任意祖先元素的 CSS 变量即可定制。
 
 ## 主题切换
 
@@ -24,8 +24,8 @@
 | `--bg-raised` | `#edf2f8` | `#242a3c` |
 | `--bg-sunken` | `#dde4ed` | `#151a27` |
 | `--fg` | `#3a4558` | `#d8deeb` |
-| `--fg-muted` | `#596579` | `#8b94ab` |
-| `--fg-subtle` | `#7a8597` | `#78839a` |
+| `--fg-muted` | `#7b8599` | `#8b94ab` |
+| `--fg-subtle` | `#9ca7ba` | `#5f6a82` |
 | `--mask-bg` | `color-mix(in oklch, black 18%, transparent)` | `color-mix(in oklch, black 55%, transparent)` |
 
 ### 强调 Accent
@@ -104,29 +104,21 @@
 
 ## 控件尺寸 Control Size
 
-同一行的按钮、输入框、选择器和分段控件使用同一个 size。Textarea 的 size 控制字号与内边距，不覆盖 rows。
-
-| 档位 / Token | Comfortable | Compact | Spacious |
+| Token | Comfortable | Compact | Spacious |
 |---|---|---|---|
-| xs / `--ctrl-h-xs` | 24px | 20px | 28px |
-| sm / `--ctrl-h-sm` | 32px | 28px | 36px |
-| md / `--ctrl-h` | 40px | 36px | 44px |
-| lg / `--ctrl-h-lg` | 48px | 44px | 52px |
+| `--ctrl-h` | 40px | 34px | 46px |
+| `--ctrl-pad-x` | 18px | 14px | 22px |
 
-横向内边距 xs/sm/md/lg 分别为 8/12/16/20px，对应 `--ctrl-pad-x-xs`、`--ctrl-pad-x-sm`、`--ctrl-pad-x`、`--ctrl-pad-x-lg`。现有 spacing/padding 倍率继续作用于内边距，不改变高度。
-`--field-h-sm` 和 `--field-h-lg` 是 `--ctrl-h-sm` 和 `--ctrl-h-lg` 的兼容别名。
+固定尺寸变体也有独立 token,方便局部主题覆写：
 
-## 焦点、禁用与浮层
-
-| Token | 用途 |
-|---|---|
-| `--focus-ring` | 表面隔离环加强调色环；组件自己的 focus-visible 规则负责应用 |
-| `--disabled-fg` | 禁用前景，默认 fg-subtle |
-| `--disabled-bg` | 禁用表面，默认 bg-sunken |
-| `--disabled-shadow` | 禁用阴影，默认 neu-shadow-subtle |
-| `--z-dropdown` / `--z-modal` / `--z-command` / `--z-toast` | 1000 / 1100 / 1400 / 10000；动态浮层栈在基线上分配实际层级 |
-
-`--fg-muted` 用于辅助信息；`--fg-subtle` 仅用于占位、弱提示和禁用态，不承载正文。禁用态不降低整个组件的不透明度。
+| Token | 默认值 | 用途 |
+|---|---|---|
+| `--ctrl-h-sm` | `30px` | 小号按钮 / Select |
+| `--ctrl-h-lg` | `52px` | 大号按钮 |
+| `--field-h-sm` | `32px` | 小号输入类控件 |
+| `--field-h-lg` | `48px` | 大号输入类控件 |
+| `--ctrl-pad-x-sm` | `12px` | 小号控件横向内边距 |
+| `--ctrl-pad-x-lg` | `24px` | 大号控件横向内边距 |
 
 ## 动效 Motion
 
@@ -166,38 +158,3 @@
 /* 局部定制：在某个面板里使用更小的阴影 */
 .compact-zone { --d: 0.6; --ctrl-h: 30px; }
 ```
-
-## 样式入口迁移
-
-`@fangxinyan/lumina/styles` 仍包含 tokens、base、shared 和全部组件样式；base 仅约束 Lumina 组件树，不再重置宿主的 body、标题、按钮或焦点。宿主应自行设置页面字体和背景。
-
-通用布局类改为按需导入：
-
-```tsx
-import "@fangxinyan/lumina/styles";
-import "@fangxinyan/lumina/utilities";
-
-<div className="lmn-row">内容</div>
-```
-
-可用类为 lmn-row、lmn-col、lmn-muted、lmn-subtle、lmn-small、lmn-mono。旧 row/col/muted/small/mono 不再由组件库定义。旧阴影名称继续作为别名；新代码使用 neu-shadow-*。
-
-## 视觉回归
-
-运行 `npm run dev`，在 Codex 内置浏览器打开 `/visual.html`。页面包含 51 个组件样例、同档控件行和纯 `data-theme` 嵌套区域。`scripts/capture-visual.mjs` 接受已有的内置浏览器 tab，不创建独立浏览器：
-
-```js
-const { captureVisualMatrix, captureOverlayStates } = await import("file:///E:/project/Lumina/scripts/capture-visual.mjs");
-await captureVisualMatrix(tab, { outputDir: "E:/lumina-visual/baseline" });
-await captureOverlayStates(tab, { outputDir: "E:/lumina-visual/baseline" });
-```
-
-采集前固定视口（例如 1280×720），采集后恢复。矩阵覆盖浅色/深色与三档密度，自动断言控件同档等高和禁用控件不透明度为 1。浮层另采集真正打开的对话框、抽屉和命令面板。日期和样例内容固定，关闭动画及输入光标闪烁，截图放在仓库外的指定目录。
-
-修改后采集到另一个目录，再用 Python + Pillow 比较；Codex 的工作区依赖已包含 Pillow：
-
-```sh
-python scripts/compare-visual.py E:/lumina-visual/baseline E:/lumina-visual/current --max-ratio 0.0001
-```
-
-默认每通道容差为 6/255，用于吸收 GPU 模糊阴影的栅格化舍入差异，默认不允许任何像素超过该容差。上面的 Windows 命令显式允许至多 0.01% 的超差像素，处理少量圆角阴影边缘的栅格化波动；同档高度和禁用态断言仍严格执行。需要逐位相同可传 `--threshold 0 --max-ratio 0`。有意改变外观时先目视确认，再显式更新基线。缺图、图片尺寸不同或差异超过阈值都会使命令失败。此采集流程需 Codex 内置浏览器；CI 负责类型、行为、生成文件和构建检查，不另启 Playwright。

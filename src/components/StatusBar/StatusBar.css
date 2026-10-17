@@ -4,19 +4,19 @@
   align-items: center;
   position: relative;
   height: 26px;
-  padding: var(--lmn-status-bar-padding, var(--lmn-status-bar-padding-y, 0) var(--lmn-status-bar-padding-x, calc(10px * var(--lmn-status-bar-spacing-scale, var(--spacing-scale)) * var(--lmn-status-bar-padding-scale, var(--padding-scale)))));
+  padding: 0 10px;
   background: var(--lmn-status-bar-bg, var(--bg));
   border-top: 1px solid var(--lmn-status-bar-divider, var(--divider));
   color: var(--lmn-status-bar-fg-muted, var(--fg-muted));
-  font-size: var(--fs-sm);
+  font-size: 11.5px;
   user-select: none;
   flex-shrink: 0;
-  gap: var(--lmn-status-bar-gap, calc(8px * var(--lmn-status-bar-spacing-scale, var(--spacing-scale)) * var(--lmn-status-bar-gap-scale, var(--gap-scale))));
+  gap: 8px;
 }
 .statusbar-section {
   display: inline-flex;
   align-items: center;
-  gap: calc(2px * var(--lmn-status-bar-spacing-scale, var(--spacing-scale)) * var(--lmn-status-bar-gap-scale, var(--gap-scale)));
+  gap: 2px;
   min-width: 0;
 }
 .statusbar-section.left  { margin-right: auto; }
@@ -30,9 +30,9 @@
 .statusbar-item {
   display: inline-flex;
   align-items: center;
-  gap: calc(5px * var(--lmn-status-bar-spacing-scale, var(--spacing-scale)) * var(--lmn-status-bar-gap-scale, var(--gap-scale)));
+  gap: 5px;
   height: 20px;
-  padding: 0 calc(8px * var(--lmn-status-bar-spacing-scale, var(--spacing-scale)) * var(--lmn-status-bar-padding-scale, var(--padding-scale)));
+  padding: 0 8px;
   border: none;
   background: transparent;
   color: inherit;
@@ -66,5 +66,3 @@
     overflow: hidden;
   }
 }
-
-.statusbar-item.clickable:focus-visible { outline: 2px solid var(--lmn-status-bar-accent, var(--accent)); outline-offset: -2px; }

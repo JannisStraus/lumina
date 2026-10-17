@@ -10,27 +10,6 @@ import { ThemeProvider, ThemePanel, THEME_PANEL_DEFAULT_PRESET_OPTIONS, THEME_PA
 
 ## 示例
 
-### 间距与内边距管理
-
-支持整体留白、内边距、内容间隔、外间距四种倍率；可选择按钮、表格等组件精调长度。数字失焦后转为 px，清空恢复默认。间距配置可随主题保存，刷新预览仍保留。
-
-```tsx
-<ThemeProvider target="scope" storageKey="app:spacing">
-  <ThemePanel sections={["spacing", "advanced"]} />
-  <Card title="任务设置" bodyLayout="stack">
-    <Form>
-      <Form.Item label="任务名称"><Input defaultValue="同步任务" /></Form.Item>
-      <Form.Item label="执行方式">
-        <Select defaultValue="auto" options={[{ value: "auto", label: "自动执行" }, { value: "manual", label: "手动执行" }]} />
-      </Form.Item>
-    </Form>
-    <Button icon="check">保存设置</Button>
-    <Button theme={{ tokens: { paddingX: "24px", gap: "12px" } }}>独立内边距</Button>
-    <Table rowKey="id" columns={[{ key: "name", dataIndex: "name", title: "任务" }]} data={[{ id: 1, name: "同步配置" }]} />
-  </Card>
-</ThemeProvider>
-```
-
 ### 完整面板
 
 默认包含浅色、深色、瓷白、助手、助手暗五个主题卡片,并提供简洁/深度两档新建主题入口;高级调整区可编辑当前主题的 token、palette 和自定义字体,默认主题另存时可填写新主题名和副标题,非默认主题可直接改名、修改副标题后保存。
@@ -100,7 +79,7 @@ const [themes, setThemes] = React.useState<ThemePresets>({});
 | --- | --- | --- | --- |
 | title | `ReactNode` | `"主题"` | 面板标题;传 null 可隐藏标题文本 |
 | description | `ReactNode` | `"快速调整当前 Lumina 主题"` | 面板副标题 |
-| sections | `ThemePanelSection[]` | — | 显示哪些设置分区；spacing 管理全局及组件类型的间距，advanced 编辑 token / palette，shadow 控制阴影。默认包含 spacing。 |
+| sections | `ThemePanelSection[]` | — | 展示的控制区及顺序;advanced 区提供完整 token / palette 编辑,shadow 区同时控制 intensity / shadow-scale / shadow-float-scale |
 | modeOptions | `ThemePanelModeOption[]` | — | 模式切换项 |
 | presetOptions | `ThemePanelPresetOption[]` | — | 命名主题预设卡片;不传时使用浅色/深色/瓷白/助手/助手暗 + theme.themes,也可完全由业务侧控制 |
 | defaultCustomAccent | `string` | `"#845ef7"` | 自定义强调色初始值 |

@@ -10,19 +10,11 @@ import { Spin } from "@fangxinyan/lumina";
 
 ## 示例
 
-### 统一尺寸与状态
-
-统一尺寸与主题变量，实例样式仍优先。
-
-```tsx
-<Spin size="sm"/><Spin size="md"/><Spin size="lg"/>
-```
-
 ### 基础
 
 ```tsx
 <Spin />
-<Spin size="lg" />
+<Spin size="large" />
 <Spin size={40} />
 ```
 
@@ -56,7 +48,7 @@ import { Spin } from "@fangxinyan/lumina";
 
 | Prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| size | `"sm" | "md" | "lg" | "small" | "default" | "large" | number` | `"md"` | 尺寸 |
+| size | `"small" | "default" | "large" | number` | `"default"` | 尺寸 |
 | tone | `"accent" | "success" | "warning" | "danger" | "current"` | `"accent"` | 色调 |
 | variant | `"ring" | "dots"` | `"ring"` | 样式 |
 | tip / label | `ReactNode` | — | 文案 |
