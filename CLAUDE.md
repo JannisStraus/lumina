@@ -238,7 +238,8 @@ git push --follow-tags         # 推送 tag 后触发 .github/workflows/publish.
 
 - **正式发布以 GitHub Actions 为准**，工作流文件是 `.github/workflows/publish.yml`。
 - 触发方式：`push` 一个 `v*` tag，或在 GitHub Actions 页面手动 `workflow_dispatch`。
-- CI 发布前会执行：`npm ci` → `npm run typecheck` → `npm run gen:docs` → `npm run build:lib` → `npm publish --provenance --access public`。
+- CI 发布前会执行：`npm ci` → `npm run typecheck` → `npm run test:unit` → `npm run gen:docs` → `npm run build:lib` → `npm run verify:public-api` → `npm pack` → `npm publish --provenance --access public`。
+- `publish` 任务依赖 `.github/workflows/react-compat.yml`（`ci.yml` 也会调用）：用 React 18 类型构建 dist 后，换装 React 19 跑 `test:unit` 与 `verify:public-api`，确保 `peerDependencies` 声明的 `react >=18` 真实可用。新的 React 主版本发布后在其矩阵里追加。
 - 本地 `npm publish` **不是默认发布路径**；除非在排查 CI / registry 问题，否则不要把手工本地发布当成常规流程。
 - 如果改了发布脚本、npm 产物、`files` / `exports`、或发布前校验步骤，必须同步检查 `.github/workflows/publish.yml`，不要只改本地命令说明。
 

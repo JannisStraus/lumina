@@ -17,7 +17,15 @@ permissions:
   contents: read
 
 jobs:
+  react-compat:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/react-compat.yml
+    with:
+      validation_scope: ${{ inputs.validation_scope }}
+
   publish:
+    needs: react-compat
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

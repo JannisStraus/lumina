@@ -4,6 +4,7 @@ import "./Collapse.css";
 import * as React from "react";
 import { Icon } from "../Icon";
 import { withComponentTheme, type ComponentThemeProps } from "../Theme/ComponentTheme";
+import { inertProps } from "../../utils/inert";
 
 export interface CollapseItem {
   key: string;
@@ -71,9 +72,7 @@ const CollapsePanel: React.FC<CollapsePanelProps> = ({ open, id, labelledBy, chi
       aria-hidden={!open}
       aria-labelledby={labelledBy}
       role="region"
-      {...(!open
-        ? ({ inert: "" } as unknown as React.HTMLAttributes<HTMLDivElement>)
-        : {})}
+      {...inertProps(!open)}
     >
       <div ref={innerRef} className="collapse-body-inner">{children}</div>
     </div>

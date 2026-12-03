@@ -53,3 +53,8 @@ jobs:
       - if: steps.validation.outputs.scope == 'select'
         run: node scripts/check-select-package.mjs
       - run: npm run build
+
+  react-compat:
+    uses: ./.github/workflows/react-compat.yml
+    with:
+      validation_scope: ${{ inputs.validation_scope }}

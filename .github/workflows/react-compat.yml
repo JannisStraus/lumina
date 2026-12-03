@@ -1,0 +1,70 @@
+name: React compatibility
+
+on:
+  workflow_call:
+    inputs:
+      validation_scope:
+        description: '透传调用方的验证范围（full / select）；留空时按提交正文解析'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  react:
+    name: React ${{ matrix.react }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        react: ['19']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Resolve validation scope
+        id: validation
+        run: node scripts/resolve-validation-scope.mjs
+        env:
+          REQUESTED_VALIDATION_SCOPE: ${{ inputs.validation_scope }}
+
+      - run: npm ci
+
+      - run: npm run build:lib
+
+      - name: Install React ${{ matrix.react }}
+        run: >-
+          npm install --no-save --no-audit --no-fund
+          react@${{ matrix.react }} react-dom@${{ matrix.react }}
+          @types/react@${{ matrix.react }} @types/react-dom@${{ matrix.react }}
+
+      - name: Assert React ${{ matrix.react }} is installed
+        run: |
+          node -e '
+            const major = process.env.REACT_MAJOR;
+            for (const name of ["react", "react-dom", "@types/react", "@types/react-dom"]) {
+              const { version } = require(`${name}/package.json`);
+              console.log(`${name}@${version}`);
+              if (version.split(".")[0] !== major) throw new Error(`${name}@${version} 不是 React ${major}`);
+            }
+          '
+        env:
+          REACT_MAJOR: ${{ matrix.react }}
+
+      - if: steps.validation.outputs.scope != 'select'
+        run: npm run test:unit
+      - if: steps.validation.outputs.scope == 'select'
+        run: npx vitest run --root . --environment jsdom tests/select-responsive.test.tsx tests/select-remote-search.test.tsx
+      - if: steps.validation.outputs.scope == 'select'
+        run: npx vitest run --root . --environment jsdom tests/form-controls-regressions.test.tsx tests/picker-regressions.test.tsx -t Select
+
+      - if: steps.validation.outputs.scope != 'select'
+        run: npm run verify:public-api
+      - if: steps.validation.outputs.scope == 'select'
+        run: node scripts/check-select-package.mjs

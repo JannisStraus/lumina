@@ -221,6 +221,8 @@ npm run build             # Playground 生产构建
 
 修改本地质量门禁、生成文档或构建步骤时同步维护 CI。发布工作流至少执行 typecheck、test、docs 和库构建。
 
+`peerDependencies` 声明 `react >=18`，而 devDependencies 锁定 React 18，因此 `ci.yml` 与 `publish.yml` 都会调用可复用的 `.github/workflows/react-compat.yml`：先用 React 18 类型执行 `build:lib`，再 `npm install --no-save` 换装矩阵中的 React 主版本（当前为 19）及对应 `@types/react*`，然后运行 `test:unit` 与 `verify:public-api`（Select 定向范围下改跑对应的 Select 检查）。`publish` 任务依赖它通过。源码本身不要求在 `@types/react` 19 下通过 `typecheck`；新的 React 主版本发布后在矩阵里追加。
+
 仅在用户明确要求 Select 定向验证时，CI 和 Publish 的手动入口可选择 `validation_scope=select`：运行 `tsconfig.select.json`、Select 自适应/搜索测试、现有测试中的 Select 用例，以及构建后的 `scripts/check-select-package.mjs`。自动 CI 和 tag 发布通过提交正文的独立行 `Lumina-Validation: select` 选择相同范围；手动输入优先，未明确标记时仍使用完整验证。提交范围标记必须与用户授权一致，不能自行缩小默认验证范围。
 
 ### 构建与子路径

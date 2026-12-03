@@ -9,6 +9,7 @@ import { useResponsiveTags } from "./useResponsiveTags";
 import { useFloating } from "../../utils/useFloating";
 import { usePortalContainer } from "../../utils/portal";
 import { useOverlayLayer } from "../../utils/overlayStack";
+import { inertProps } from "../../utils/inert";
 import {
   InternalComponentThemePart,
   useComponentPortalTheme,
@@ -668,7 +669,7 @@ const SelectInner = <T extends string | number = string>(
                 data-select-tag={responsiveTags ? "" : undefined}
                 data-collapsed={responsiveTags && index >= responsiveLayout.count ? "true" : undefined}
                 aria-hidden={responsiveTags && index >= responsiveLayout.count ? true : undefined}
-                {...(responsiveTags && index >= responsiveLayout.count ? { inert: "" } : {})}
+                {...inertProps(responsiveTags && index >= responsiveLayout.count)}
                 tone="accent"
                 removable={!disabled}
                 onRemove={() => removeMultiValue(o.value)}
@@ -686,7 +687,7 @@ const SelectInner = <T extends string | number = string>(
             {overflow > 0 && <Tag className="select-tag-overflow" tone="neutral">+{overflow}</Tag>}
             {renderInlineSearchInput()}
             {responsiveTags && (
-              <span className="select-tag-measurements" aria-hidden="true" {...{ inert: "" }}>
+              <span className="select-tag-measurements" aria-hidden="true" {...inertProps(true)}>
                 {selected.map((option, index) => (
                   <Tag key={String(option.value)} tone="neutral" data-select-overflow="">+{index + 1}</Tag>
                 ))}

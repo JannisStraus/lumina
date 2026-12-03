@@ -115,6 +115,15 @@ describe("overlay and navigation regressions", () => {
     expect(dialog.style.maxWidth).toBe("92vw");
   });
 
+  it("does not auto-mount a fallback message container while the queue is empty", async () => {
+    vi.resetModules();
+    const fresh = await import("../src/components/Message");
+    const before = document.body.childElementCount;
+    fresh.message.clear();
+    fresh.message.dismiss("missing");
+    expect(document.body.childElementCount).toBe(before);
+  });
+
   it("reschedules a keyed message when duration changes", () => {
     vi.useFakeTimers();
     render(<MessageContainer />);

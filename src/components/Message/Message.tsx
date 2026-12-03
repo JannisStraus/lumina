@@ -99,7 +99,7 @@ function scheduleMessageTimer(item: MessageItem): void {
 
 /** 把最新消息列表通知给所有容器，必要时自动挂载默认容器。 */
 function emit() {
-  if (listeners.size === 0 && !autoMounted && typeof document !== "undefined") {
+  if (listeners.size === 0 && !autoMounted && items.length > 0 && typeof document !== "undefined") {
     autoMounted = true;
     const div = document.createElement("div");
     document.body.appendChild(div);
